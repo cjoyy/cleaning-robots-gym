@@ -1,0 +1,32 @@
+[
+  {
+    "id": "chevin77/s1-20x20-extend40m-s0",
+    "parent": "chevin77/s1-20x20-final7-ent003-np-s0-40m",
+    "parent_sha256": "0ec1a5a0f043bfe402d1d0facbd02019f8a58f26709d822b0ae55967b2ba8542",
+    "seed": 0,
+    "horizon": 4000,
+    "parent_dirt": 31.0,
+    "parent_depletions": 0.0,
+    "additional_timesteps": 40000000,
+    "learning_rate": 1e-06,
+    "entropy": 0.003,
+    "optimizer": "restored Adam",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "moochy/s1-20x20-extend40m-s2",
+    "parent": "moochy/s1-20x20-final7-ent003-np-s2-40m",
+    "parent_sha256": "ac6ebc9a2315fc648ee7a5666d925781883e718ce9716166c90d56db2d98aa63",
+    "seed": 2,
+    "horizon": 4000,
+    "parent_dirt": 4.0,
+    "parent_depletions": 0.0,
+    "additional_timesteps": 40000000,
+    "learning_rate": 1e-06,
+    "entropy": 0.003,
+    "optimizer": "restored Adam",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  }
+]

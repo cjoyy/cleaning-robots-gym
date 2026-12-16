@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "remaining_dirt": 5.0,
+    "depletions": 1.0,
+    "reward": -482.2404761904944
+  },
+  "final": {
+    "update": 250,
+    "imitation_loss": 0.3079214096069336,
+    "remaining_dirt": 7.0,
+    "depletions": 1.0,
+    "reward": -620.9840476190266
+  },
+  "history": [
+    {
+      "update": 0,
+      "remaining_dirt": 5.0,
+      "depletions": 1.0,
+      "reward": -482.2404761904944
+    },
+    {
+      "update": 50,
+      "imitation_loss": 0.18725723028182983,
+      "remaining_dirt": 5.0,
+      "depletions": 0.0,
+      "reward": -444.53857142858607
+    },
+    {
+      "update": 100,
+      "imitation_loss": 0.2978407144546509,
+      "remaining_dirt": 5.0,
+      "depletions": 0.0,
+      "reward": -442.3878571428715
+    },
+    {
+      "update": 150,
+      "imitation_loss": 0.2861703932285309,
+      "remaining_dirt": 5.0,
+      "depletions": 1.0,
+      "reward": -482.5195238095395
+    },
+    {
+      "update": 200,
+      "imitation_loss": 0.2554715871810913,
+      "remaining_dirt": 7.0,
+      "depletions": 0.0,
+      "reward": -575.3216666666488
+    },
+    {
+      "update": 250,
+      "imitation_loss": 0.3079214096069336,
+      "remaining_dirt": 7.0,
+      "depletions": 1.0,
+      "reward": -620.9840476190266
+    }
+  ]
+}

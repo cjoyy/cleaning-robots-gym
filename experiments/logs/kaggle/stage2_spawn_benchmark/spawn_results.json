@@ -1,0 +1,73 @@
+{
+  "grid": 14,
+  "stage": 2,
+  "backend": "dummy",
+  "n_envs": 8,
+  "cpu_affinity": 4,
+  "matched_logical_transitions": 4000,
+  "seeded_rng_order_changed": true,
+  "medians": {
+    "scalar": {
+      "steps_per_second": 2909.7709645605846,
+      "learn_seconds": 11.261378772,
+      "rollout_seconds": 9.262116981999895,
+      "update_seconds": 1.9791748270000653
+    },
+    "numpy": {
+      "steps_per_second": 3986.8982184471542,
+      "learn_seconds": 8.220275723500038,
+      "rollout_seconds": 6.262667033000014,
+      "update_seconds": 1.937816095999949
+    }
+  },
+  "runs": [
+    {
+      "backend": "dummy",
+      "seed": 0,
+      "setup_seconds": 0.2003750950000267,
+      "steps": 32768,
+      "rollout_seconds": 9.23258617199997,
+      "update_seconds": 1.997069313000111,
+      "learn_seconds": 11.250082453000005,
+      "steps_per_second": 2912.689763554748,
+      "policy_digest": "be67b808461531443057559ebe3faff2345d786886f8e4417f634a8696a0e056",
+      "spawn_variant": "scalar"
+    },
+    {
+      "backend": "dummy",
+      "seed": 0,
+      "setup_seconds": 0.005824029999985214,
+      "steps": 32768,
+      "rollout_seconds": 6.318969030999824,
+      "update_seconds": 1.98712273000001,
+      "learn_seconds": 8.325818501000072,
+      "steps_per_second": 3935.7091433189435,
+      "policy_digest": "2826e02b110c66226f02cefb9ec22dcd3a2c9d4f9309ff403d5e6ce7c047afc9",
+      "spawn_variant": "numpy"
+    },
+    {
+      "backend": "dummy",
+      "seed": 1,
+      "setup_seconds": 0.005623320000040621,
+      "steps": 32768,
+      "rollout_seconds": 6.2063650350002035,
+      "update_seconds": 1.8885094619998881,
+      "learn_seconds": 8.114732946000004,
+      "steps_per_second": 4038.0872935753646,
+      "policy_digest": "f60f87b349e39c1507ae505be2a73b213a48edc2b8e20e35083f33b9f5b71702",
+      "spawn_variant": "numpy"
+    },
+    {
+      "backend": "dummy",
+      "seed": 1,
+      "setup_seconds": 0.005582419999996091,
+      "steps": 32768,
+      "rollout_seconds": 9.291647791999821,
+      "update_seconds": 1.9612803410000197,
+      "learn_seconds": 11.272675090999996,
+      "steps_per_second": 2906.8521655664217,
+      "policy_digest": "2e89be605477408c4dfd5c76940a46cf9d4cab89d2885559bd3d1f6a056b122e",
+      "spawn_variant": "scalar"
+    }
+  ]
+}

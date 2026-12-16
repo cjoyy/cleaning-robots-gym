@@ -1,0 +1,118 @@
+[
+  {
+    "id": "chevin77/s1-roomscale-14x14-energy-s0",
+    "control": "chevin77/s1-roomscale-14x14-control-s0",
+    "seed": 0,
+    "grid": 14,
+    "variant": "energy",
+    "timesteps": 8000000,
+    "horizon": 2000,
+    "decay_fraction": 1.0,
+    "decay_end_timestep": 8000000,
+    "tail_weight": 0.0,
+    "energy": {
+      "move_energy": [
+        0.25,
+        0.25
+      ],
+      "clean_energy": [
+        0.5,
+        0.5
+      ],
+      "stay_energy": [
+        0.025,
+        0.025
+      ]
+    },
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "moochy/s1-roomscale-14x14-budget-s0",
+    "control": "chevin77/s1-roomscale-14x14-control-s0",
+    "seed": 0,
+    "grid": 14,
+    "variant": "budget",
+    "timesteps": 40000000,
+    "horizon": 2000,
+    "decay_fraction": 0.2,
+    "decay_end_timestep": 8000000,
+    "tail_weight": 0.0,
+    "energy": {
+      "move_energy": [
+        1.0,
+        1.0
+      ],
+      "clean_energy": [
+        2.0,
+        2.0
+      ],
+      "stay_energy": [
+        0.1,
+        0.1
+      ]
+    },
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "chevin77/s1-roomscale-20x20-energy-s0",
+    "control": "chevin77/s1-roomscale-20x20-control-s0",
+    "seed": 0,
+    "grid": 20,
+    "variant": "energy",
+    "timesteps": 16000000,
+    "horizon": 4000,
+    "decay_fraction": 1.0,
+    "decay_end_timestep": 16000000,
+    "tail_weight": 0.0,
+    "energy": {
+      "move_energy": [
+        0.1225,
+        0.1225
+      ],
+      "clean_energy": [
+        0.245,
+        0.245
+      ],
+      "stay_energy": [
+        0.01225,
+        0.01225
+      ]
+    },
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "moochy/s1-roomscale-20x20-budget-s0",
+    "control": "chevin77/s1-roomscale-20x20-control-s0",
+    "seed": 0,
+    "grid": 20,
+    "variant": "budget",
+    "timesteps": 80000000,
+    "horizon": 4000,
+    "decay_fraction": 0.2,
+    "decay_end_timestep": 16000000,
+    "tail_weight": 0.0,
+    "energy": {
+      "move_energy": [
+        1.0,
+        1.0
+      ],
+      "clean_energy": [
+        2.0,
+        2.0
+      ],
+      "stay_energy": [
+        0.1,
+        0.1
+      ]
+    },
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  }
+]

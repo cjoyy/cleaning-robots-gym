@@ -1,0 +1,15 @@
+{
+  "actual_timesteps": 40001536,
+  "training_seconds": 13336.747894207001,
+  "final_policy": {
+    "timesteps": 40001536,
+    "ent_coef": 0.002999999999999999,
+    "total_reward": -619.9311904761687,
+    "success_rate": 0.0,
+    "remaining_dirt": 7.0,
+    "depletions": 0.0
+  },
+  "completed_episodes": 20000,
+  "final_train_mean": -266.09787143,
+  "convergence_status": "not_certified; inspect all ten full-budget runs"
+}

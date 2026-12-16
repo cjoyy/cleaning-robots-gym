@@ -1,0 +1,14 @@
+{
+  "id": "chevin77/s1-roomscale-20x20-energy-s5",
+  "title": "s1-roomscale-20x20-energy-s5",
+  "code_file": "run.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

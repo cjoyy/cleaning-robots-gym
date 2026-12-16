@@ -1,0 +1,15 @@
+{
+  "actual_timesteps": 16001024,
+  "training_seconds": 5598.793076721,
+  "final_policy": {
+    "timesteps": 16001024,
+    "ent_coef": 0.002999999999999999,
+    "total_reward": -1214.7198870057568,
+    "success_rate": 0.0,
+    "remaining_dirt": 10.0,
+    "depletions": 1.0
+  },
+  "completed_episodes": 4000,
+  "final_train_mean": -562.8014972600001,
+  "convergence_status": "not_certified; paired two-seed pilot"
+}

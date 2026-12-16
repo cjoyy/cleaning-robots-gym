@@ -1,0 +1,37 @@
+[
+  {
+    "seed": 2,
+    "episodes": 20,
+    "successes_without_depletion": 20,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0
+  },
+  {
+    "seed": 4,
+    "episodes": 20,
+    "successes_without_depletion": 19,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.05
+  },
+  {
+    "seed": 6,
+    "episodes": 20,
+    "successes_without_depletion": 3,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.85
+  },
+  {
+    "seed": 7,
+    "episodes": 20,
+    "successes_without_depletion": 20,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0
+  },
+  {
+    "seed": 9,
+    "episodes": 20,
+    "successes_without_depletion": 7,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.65
+  }
+]

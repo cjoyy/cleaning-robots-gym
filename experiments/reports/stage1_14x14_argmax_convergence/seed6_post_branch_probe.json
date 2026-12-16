@@ -1,0 +1,559 @@
+{
+  "baseline": {
+    "dirt": 2.0,
+    "depletions": 0,
+    "residual": [
+      [
+        9,
+        8
+      ],
+      [
+        12,
+        1
+      ]
+    ]
+  },
+  "probes": [
+    {
+      "step": 350,
+      "pos": [
+        9,
+        5
+      ],
+      "battery": 25.675000000000075,
+      "target": [
+        9,
+        8
+      ],
+      "actions": [
+        "E",
+        "E",
+        "E",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 1.0,
+        "depletions": 0,
+        "residual": [
+          [
+            12,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 351,
+      "pos": [
+        9,
+        6
+      ],
+      "battery": 25.425000000000075,
+      "target": [
+        9,
+        8
+      ],
+      "actions": [
+        "E",
+        "E",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 1.0,
+        "depletions": 0,
+        "residual": [
+          [
+            12,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 352,
+      "pos": [
+        10,
+        6
+      ],
+      "battery": 25.175000000000075,
+      "target": [
+        9,
+        8
+      ],
+      "actions": [
+        "N",
+        "E",
+        "E",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 1.0,
+        "depletions": 0,
+        "residual": [
+          [
+            12,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 353,
+      "pos": [
+        10,
+        7
+      ],
+      "battery": 24.925000000000075,
+      "target": [
+        9,
+        8
+      ],
+      "actions": [
+        "N",
+        "E",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 1.0,
+        "depletions": 0,
+        "residual": [
+          [
+            12,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 354,
+      "pos": [
+        11,
+        7
+      ],
+      "battery": 24.675000000000075,
+      "target": [
+        9,
+        8
+      ],
+      "actions": [
+        "N",
+        "N",
+        "E",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 1.0,
+        "depletions": 0,
+        "residual": [
+          [
+            12,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 871,
+      "pos": [
+        13,
+        3
+      ],
+      "battery": 26.67500000000056,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "N",
+        "W",
+        "W",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 1.0,
+        "depletions": 0,
+        "residual": [
+          [
+            9,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "step": 357,
+      "pos": [
+        12,
+        8
+      ],
+      "battery": 23.675000000000075,
+      "target": [
+        9,
+        8
+      ],
+      "actions": [
+        "N",
+        "N",
+        "N",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 2.0,
+        "depletions": 0,
+        "residual": [
+          [
+            1,
+            8
+          ],
+          [
+            12,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "step": 528,
+      "pos": [
+        10,
+        1
+      ],
+      "battery": 27.425000000000246,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "S",
+        "S",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 3.0,
+        "depletions": 0,
+        "residual": [
+          [
+            9,
+            8
+          ],
+          [
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "step": 529,
+      "pos": [
+        11,
+        1
+      ],
+      "battery": 27.175000000000246,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "S",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 3.0,
+        "depletions": 0,
+        "residual": [
+          [
+            9,
+            8
+          ],
+          [
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "step": 530,
+      "pos": [
+        12,
+        1
+      ],
+      "battery": 26.925000000000246,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 3.0,
+        "depletions": 0,
+        "residual": [
+          [
+            9,
+            8
+          ],
+          [
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "step": 531,
+      "pos": [
+        12,
+        2
+      ],
+      "battery": 26.675000000000246,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "W",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 3.0,
+        "depletions": 0,
+        "residual": [
+          [
+            9,
+            8
+          ],
+          [
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "step": 532,
+      "pos": [
+        12,
+        3
+      ],
+      "battery": 26.425000000000246,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "W",
+        "W",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 3.0,
+        "depletions": 0,
+        "residual": [
+          [
+            9,
+            8
+          ],
+          [
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "step": 533,
+      "pos": [
+        12,
+        4
+      ],
+      "battery": 26.175000000000246,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "W",
+        "W",
+        "W",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 3.0,
+        "depletions": 0,
+        "residual": [
+          [
+            9,
+            8
+          ],
+          [
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "step": 773,
+      "pos": [
+        13,
+        2
+      ],
+      "battery": 26.9250000000005,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "N",
+        "W",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 3.0,
+        "depletions": 0,
+        "residual": [
+          [
+            9,
+            8
+          ],
+          [
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "step": 774,
+      "pos": [
+        14,
+        2
+      ],
+      "battery": 26.6750000000005,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "N",
+        "N",
+        "W",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 3.0,
+        "depletions": 0,
+        "residual": [
+          [
+            9,
+            8
+          ],
+          [
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "step": 345,
+      "pos": [
+        9,
+        1
+      ],
+      "battery": 27.175000000000075,
+      "target": [
+        12,
+        1
+      ],
+      "actions": [
+        "S",
+        "S",
+        "S",
+        "Clean"
+      ],
+      "outcome": {
+        "dirt": 5.0,
+        "depletions": 0,
+        "residual": [
+          [
+            1,
+            8
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            14,
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "followup_after_step351": {
+    "argmax": {
+      "dirt": 1.0,
+      "depletions": 0,
+      "residual": [
+        [
+          12,
+          1
+        ]
+      ]
+    },
+    "clean_probes": [
+      {
+        "step": 548,
+        "battery": 26.925000000000274,
+        "actual": "E",
+        "clean_probability": 0.1982383280992508,
+        "outcome": {
+          "dirt": 2.0,
+          "depletions": 0,
+          "residual": [
+            [
+              14,
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "step": 625,
+        "battery": 27.425000000000303,
+        "actual": "E",
+        "clean_probability": 0.22409293055534363,
+        "outcome": {
+          "dirt": 2.0,
+          "depletions": 0,
+          "residual": [
+            [
+              14,
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "step": 684,
+        "battery": 27.425000000000303,
+        "actual": "E",
+        "clean_probability": 0.22409293055534363,
+        "outcome": {
+          "dirt": 0.0,
+          "depletions": 0,
+          "residual": []
+        }
+      }
+    ]
+  }
+}

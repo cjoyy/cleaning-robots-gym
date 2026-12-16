@@ -1,0 +1,1069 @@
+{
+  "seed": 2,
+  "config": {
+    "map_seed": 2026,
+    "grid_size": 14,
+    "max_steps": 2000,
+    "dmax": 3.0,
+    "capacity": 100.0,
+    "movement_success_probability": 1.0,
+    "move_energy": [
+      0.25,
+      0.25
+    ],
+    "clean_energy": [
+      0.5,
+      0.5
+    ],
+    "stay_energy": [
+      0.025,
+      0.025
+    ],
+    "charge_gain": [
+      5.0,
+      5.0
+    ],
+    "cleaning_amount": [
+      1.0,
+      1.0
+    ],
+    "dirt_increment": [
+      0.0,
+      0.0
+    ],
+    "dirt_weights": [
+      1.0,
+      0.6,
+      0.3,
+      0.0
+    ],
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "initial_dirt_probs": [
+      0.45,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "move_cost": 0.005,
+    "blocked_move_penalty": 0.0,
+    "stay_cost": 0.0,
+    "clean_cost": 0.1,
+    "alpha_clean": 15.0,
+    "waste_penalty": 2.0,
+    "dock_clean_penalty": 2.0,
+    "charge_cost": 0.05,
+    "full_charge_penalty": 2.0,
+    "away_charge_penalty": 5.0,
+    "relocation_cost": 60.0,
+    "alpha_global": 20.0,
+    "reward_mode": "remaining",
+    "remaining_exponent": 1.0,
+    "global_completion_bonus": 0.0,
+    "observation_mode": "local",
+    "stagnation_beta": 0.0,
+    "stagnation_cap": 50,
+    "near_clean_fraction": 0.05,
+    "tail_weight": 0.0
+  },
+  "dock": [
+    1,
+    1
+  ],
+  "dock_reserve": 1.0,
+  "cases": {
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 6.0,
+      "depletions": 0,
+      "covered_cells": 136,
+      "first_zero_step": null,
+      "last_clean_step": 387,
+      "interventions": {},
+      "steps": 2000,
+      "residual": [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    "local_dirt": {
+      "initial_dirt": 157.0,
+      "final_dirt": 7.0,
+      "depletions": 0,
+      "covered_cells": 135,
+      "first_zero_step": null,
+      "last_clean_step": 399,
+      "interventions": {
+        "visible_dirt": 7
+      },
+      "steps": 2000,
+      "residual": [
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          11,
+          4
+        ]
+      ]
+    },
+    "dock_reserve": {
+      "initial_dirt": 157.0,
+      "final_dirt": 6.0,
+      "depletions": 0,
+      "covered_cells": 136,
+      "first_zero_step": null,
+      "last_clean_step": 387,
+      "interventions": {},
+      "steps": 2000,
+      "residual": [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    "both": {
+      "initial_dirt": 157.0,
+      "final_dirt": 7.0,
+      "depletions": 0,
+      "covered_cells": 135,
+      "first_zero_step": null,
+      "last_clean_step": 399,
+      "interventions": {
+        "visible_dirt": 7
+      },
+      "steps": 2000,
+      "residual": [
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          11,
+          4
+        ]
+      ]
+    }
+  },
+  "one_action_probes": [
+    {
+      "target": [
+        5,
+        3
+      ],
+      "based_on": {
+        "step": 10,
+        "pos": [
+          5,
+          2
+        ],
+        "battery": 96.75000011920929,
+        "original": 1,
+        "action": 1,
+        "reason": null,
+        "local_dirty_actions": [
+          1,
+          2
+        ],
+        "current_dirty": false,
+        "remaining_dirt": 153.0,
+        "depletion": false
+      },
+      "forced": "E",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "covered_cells": 137,
+        "first_zero_step": null,
+        "last_clean_step": 388,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        5,
+        3
+      ],
+      "based_on": {
+        "step": 15,
+        "pos": [
+          6,
+          3
+        ],
+        "battery": 94.74999904632568,
+        "original": 4,
+        "action": 4,
+        "reason": null,
+        "local_dirty_actions": [
+          0
+        ],
+        "current_dirty": true,
+        "remaining_dirt": 149.0,
+        "depletion": false
+      },
+      "forced": "N",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 12.0,
+        "depletions": 0,
+        "covered_cells": 131,
+        "first_zero_step": null,
+        "last_clean_step": 368,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        5,
+        3
+      ],
+      "based_on": {
+        "step": 16,
+        "pos": [
+          6,
+          3
+        ],
+        "battery": 94.24999952316284,
+        "original": 4,
+        "action": 4,
+        "reason": null,
+        "local_dirty_actions": [
+          0
+        ],
+        "current_dirty": true,
+        "remaining_dirt": 148.0,
+        "depletion": false
+      },
+      "forced": "N",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 12.0,
+        "depletions": 0,
+        "covered_cells": 131,
+        "first_zero_step": null,
+        "last_clean_step": 368,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        5,
+        4
+      ],
+      "based_on": {
+        "step": 19,
+        "pos": [
+          6,
+          4
+        ],
+        "battery": 93.00000071525574,
+        "original": 2,
+        "action": 2,
+        "reason": null,
+        "local_dirty_actions": [
+          0
+        ],
+        "current_dirty": false,
+        "remaining_dirt": 147.0,
+        "depletion": false
+      },
+      "forced": "N",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 18.0,
+        "depletions": 0,
+        "covered_cells": 128,
+        "first_zero_step": null,
+        "last_clean_step": 391,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        5,
+        4
+      ],
+      "based_on": {
+        "step": 281,
+        "pos": [
+          5,
+          5
+        ],
+        "battery": 22.499999403953552,
+        "original": 4,
+        "action": 4,
+        "reason": null,
+        "local_dirty_actions": [
+          0,
+          3
+        ],
+        "current_dirty": true,
+        "remaining_dirt": 21.0,
+        "depletion": false
+      },
+      "forced": "W",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "covered_cells": 137,
+        "first_zero_step": null,
+        "last_clean_step": 390,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            5,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        5,
+        4
+      ],
+      "based_on": {
+        "step": 282,
+        "pos": [
+          5,
+          5
+        ],
+        "battery": 21.99999988079071,
+        "original": 0,
+        "action": 0,
+        "reason": null,
+        "local_dirty_actions": [
+          0,
+          3
+        ],
+        "current_dirty": false,
+        "remaining_dirt": 21.0,
+        "depletion": false
+      },
+      "forced": "W",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "covered_cells": 138,
+        "first_zero_step": null,
+        "last_clean_step": 390,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            5,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        9,
+        8
+      ],
+      "based_on": {
+        "step": 266,
+        "pos": [
+          8,
+          8
+        ],
+        "battery": 28.00000011920929,
+        "original": 4,
+        "action": 4,
+        "reason": null,
+        "local_dirty_actions": [
+          1
+        ],
+        "current_dirty": true,
+        "remaining_dirt": 28.0,
+        "depletion": false
+      },
+      "forced": "S",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "covered_cells": 137,
+        "first_zero_step": null,
+        "last_clean_step": 390,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        9,
+        8
+      ],
+      "based_on": {
+        "step": 267,
+        "pos": [
+          8,
+          8
+        ],
+        "battery": 27.500000596046448,
+        "original": 4,
+        "action": 4,
+        "reason": null,
+        "local_dirty_actions": [
+          1
+        ],
+        "current_dirty": true,
+        "remaining_dirt": 27.0,
+        "depletion": false
+      },
+      "forced": "S",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "covered_cells": 137,
+        "first_zero_step": null,
+        "last_clean_step": 390,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        9,
+        8
+      ],
+      "based_on": {
+        "step": 268,
+        "pos": [
+          8,
+          8
+        ],
+        "battery": 26.999999582767487,
+        "original": 4,
+        "action": 4,
+        "reason": null,
+        "local_dirty_actions": [
+          1
+        ],
+        "current_dirty": true,
+        "remaining_dirt": 26.0,
+        "depletion": false
+      },
+      "forced": "S",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "covered_cells": 137,
+        "first_zero_step": null,
+        "last_clean_step": 390,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        11,
+        4
+      ],
+      "based_on": {
+        "step": 232,
+        "pos": [
+          12,
+          4
+        ],
+        "battery": 39.500000327825546,
+        "original": 1,
+        "action": 1,
+        "reason": null,
+        "local_dirty_actions": [
+          0,
+          1
+        ],
+        "current_dirty": false,
+        "remaining_dirt": 41.0,
+        "depletion": false
+      },
+      "forced": "N",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "covered_cells": 146,
+        "first_zero_step": null,
+        "last_clean_step": 431,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        12,
+        7
+      ],
+      "based_on": {
+        "step": 38,
+        "pos": [
+          11,
+          7
+        ],
+        "battery": 85.4999989271164,
+        "original": 4,
+        "action": 4,
+        "reason": null,
+        "local_dirty_actions": [
+          1,
+          2
+        ],
+        "current_dirty": true,
+        "remaining_dirt": 135.0,
+        "depletion": false
+      },
+      "forced": "S",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 15.0,
+        "depletions": 0,
+        "covered_cells": 130,
+        "first_zero_step": null,
+        "last_clean_step": 381,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            2,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        12,
+        7
+      ],
+      "based_on": {
+        "step": 39,
+        "pos": [
+          11,
+          7
+        ],
+        "battery": 84.99999940395355,
+        "original": 4,
+        "action": 4,
+        "reason": null,
+        "local_dirty_actions": [
+          1,
+          2
+        ],
+        "current_dirty": true,
+        "remaining_dirt": 134.0,
+        "depletion": false
+      },
+      "forced": "S",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 13.0,
+        "depletions": 0,
+        "covered_cells": 136,
+        "first_zero_step": null,
+        "last_clean_step": 381,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "target": [
+        12,
+        7
+      ],
+      "based_on": {
+        "step": 40,
+        "pos": [
+          11,
+          7
+        ],
+        "battery": 84.49999988079071,
+        "original": 2,
+        "action": 2,
+        "reason": null,
+        "local_dirty_actions": [
+          1,
+          2
+        ],
+        "current_dirty": false,
+        "remaining_dirt": 134.0,
+        "depletion": false
+      },
+      "forced": "S",
+      "final": {
+        "initial_dirt": 157.0,
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "covered_cells": 149,
+        "first_zero_step": null,
+        "last_clean_step": 432,
+        "interventions": {
+          "one_action": 1
+        },
+        "steps": 2000,
+        "residual": [
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            11,
+            4
+          ]
+        ]
+      }
+    }
+  ]
+}

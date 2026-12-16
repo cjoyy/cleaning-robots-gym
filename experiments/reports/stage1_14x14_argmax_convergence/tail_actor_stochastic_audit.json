@@ -1,0 +1,26 @@
+[
+  {
+    "seed": 4,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_no_depletion": 8,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.2
+  },
+  {
+    "seed": 6,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_no_depletion": 0,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 1.0
+  },
+  {
+    "seed": 9,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_no_depletion": 7,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.3
+  }
+]

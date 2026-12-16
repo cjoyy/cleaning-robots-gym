@@ -1,0 +1,7 @@
+# Stage 1 14×14: discount and GAE ablation
+
+The existing 14×14 final7 entropy 0.003 NumPy runs are the control (`gamma=0.995`, `gae_lambda=0.995`). This batch retrains from scratch on the same fixed map and training seeds 4, 6, and 9. It tests `gamma=0.999` alone, `gae_lambda=0.999` alone, and both together. Each run keeps 40 million transitions, horizon 2,000, eight environments, rollout 256 per environment, entropy 0.03→0.003, learning rate 1e-4→1e-6, `move_cost=0.005`, `stay_cost=0`, local observations, battery costs, and all other reward settings unchanged.
+
+The primary result is final dirt and depletion from the **last model** under deterministic argmax evaluation. Also inspect unvisited residual cells, `Stay` frequency, reward curve, and intermediate checkpoints. Checkpoints are saved every 5 million transitions for diagnosis only; they are not substituted for the last model. A positive result on these three selected seeds would need confirmation on the other training seeds and held-out maps before any robustness claim.
+
+The experiment manifests are in `batch.json`; the exact submitted code, notebook, task, and launch arguments are in `../../kaggle/s1-14x14-final7-ent003-np-{variant}-s{seed}-40m/`. The source is the baseline NumPy implementation with only the PPO `gamma` literal changed for gamma variants; GAE is set through its existing launch argument. The nine notebooks were submitted to Kaggle on 2026-12-12.

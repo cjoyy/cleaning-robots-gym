@@ -1,0 +1,916 @@
+{
+  "7": [
+    {
+      "seed": 0,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 103,
+      "last_clean": 103,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 397,
+        "stay": 205,
+        "move": 157,
+        "moved": 157,
+        "clean": 0,
+        "charge": 35,
+        "dock_stay": 0,
+        "dock_returns": 7,
+        "unique_positions": 22,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 397,
+        "stay": 205,
+        "move": 157,
+        "moved": 157,
+        "clean": 0,
+        "charge": 35,
+        "dock_stay": 0,
+        "dock_returns": 7,
+        "unique_positions": 22,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "E",
+        "E",
+        "E",
+        "Stay",
+        "Stay",
+        "Stay",
+        "Stay",
+        "Stay",
+        "Stay",
+        "Stay"
+      ],
+      "final_pos": [
+        7,
+        4
+      ],
+      "final_battery": 36.49999999999971
+    },
+    {
+      "seed": 1,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 84,
+      "last_clean": 84,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 416,
+        "stay": 0,
+        "move": 343,
+        "moved": 343,
+        "clean": 0,
+        "charge": 73,
+        "dock_stay": 0,
+        "dock_returns": 14,
+        "unique_positions": 31,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 416,
+        "stay": 0,
+        "move": 343,
+        "moved": 343,
+        "clean": 0,
+        "charge": 73,
+        "dock_stay": 0,
+        "dock_returns": 14,
+        "unique_positions": 31,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "W",
+        "N",
+        "W",
+        "W",
+        "N",
+        "W",
+        "N",
+        "W",
+        "Charge",
+        "Charge"
+      ],
+      "final_pos": [
+        7,
+        4
+      ],
+      "final_battery": 38.0
+    },
+    {
+      "seed": 2,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 86,
+      "last_clean": 86,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 414,
+        "stay": 357,
+        "move": 36,
+        "moved": 34,
+        "clean": 0,
+        "charge": 21,
+        "dock_stay": 0,
+        "dock_returns": 2,
+        "unique_positions": 20,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 414,
+        "stay": 357,
+        "move": 36,
+        "moved": 34,
+        "clean": 0,
+        "charge": 21,
+        "dock_stay": 0,
+        "dock_returns": 2,
+        "unique_positions": 20,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "N",
+        "W",
+        "W",
+        "Charge",
+        "Charge",
+        "Charge",
+        "Charge",
+        "Charge",
+        "Charge",
+        "Charge"
+      ],
+      "final_pos": [
+        4,
+        7
+      ],
+      "final_battery": 41.29999999999949
+    },
+    {
+      "seed": 3,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 84,
+      "last_clean": 84,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 416,
+        "stay": 360,
+        "move": 39,
+        "moved": 39,
+        "clean": 0,
+        "charge": 17,
+        "dock_stay": 0,
+        "dock_returns": 2,
+        "unique_positions": 22,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 416,
+        "stay": 360,
+        "move": 39,
+        "moved": 39,
+        "clean": 0,
+        "charge": 17,
+        "dock_stay": 0,
+        "dock_returns": 2,
+        "unique_positions": 22,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "W",
+        "N",
+        "N",
+        "N",
+        "W",
+        "W",
+        "W",
+        "W",
+        "Charge",
+        "Charge"
+      ],
+      "final_pos": [
+        7,
+        4
+      ],
+      "final_battery": 25.99999999999949
+    },
+    {
+      "seed": 4,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 99,
+      "last_clean": 99,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 401,
+        "stay": 0,
+        "move": 332,
+        "moved": 332,
+        "clean": 0,
+        "charge": 69,
+        "dock_stay": 0,
+        "dock_returns": 14,
+        "unique_positions": 26,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 401,
+        "stay": 0,
+        "move": 332,
+        "moved": 332,
+        "clean": 0,
+        "charge": 69,
+        "dock_stay": 0,
+        "dock_returns": 14,
+        "unique_positions": 26,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "N",
+        "N",
+        "Charge",
+        "Charge",
+        "Charge",
+        "Charge"
+      ],
+      "final_pos": [
+        6,
+        4
+      ],
+      "final_battery": 32.0
+    },
+    {
+      "seed": 5,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 84,
+      "last_clean": 84,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 416,
+        "stay": 395,
+        "move": 13,
+        "moved": 13,
+        "clean": 0,
+        "charge": 8,
+        "dock_stay": 0,
+        "dock_returns": 1,
+        "unique_positions": 13,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 416,
+        "stay": 395,
+        "move": 13,
+        "moved": 13,
+        "clean": 0,
+        "charge": 8,
+        "dock_stay": 0,
+        "dock_returns": 1,
+        "unique_positions": 13,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "W",
+        "N",
+        "N",
+        "N",
+        "W",
+        "W",
+        "W",
+        "W",
+        "Charge",
+        "Charge"
+      ],
+      "final_pos": [
+        6,
+        1
+      ],
+      "final_battery": 3.49999999999966
+    },
+    {
+      "seed": 6,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 85,
+      "last_clean": 85,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 415,
+        "stay": 0,
+        "move": 344,
+        "moved": 344,
+        "clean": 0,
+        "charge": 71,
+        "dock_stay": 0,
+        "dock_returns": 15,
+        "unique_positions": 31,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 415,
+        "stay": 0,
+        "move": 344,
+        "moved": 344,
+        "clean": 0,
+        "charge": 71,
+        "dock_stay": 0,
+        "dock_returns": 15,
+        "unique_positions": 31,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "W",
+        "N",
+        "W",
+        "W",
+        "N",
+        "W",
+        "N",
+        "W",
+        "Charge",
+        "Charge"
+      ],
+      "final_pos": [
+        1,
+        1
+      ],
+      "final_battery": 32.0
+    },
+    {
+      "seed": 7,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 86,
+      "last_clean": 86,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 414,
+        "stay": 0,
+        "move": 339,
+        "moved": 339,
+        "clean": 0,
+        "charge": 75,
+        "dock_stay": 0,
+        "dock_returns": 8,
+        "unique_positions": 25,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 414,
+        "stay": 0,
+        "move": 339,
+        "moved": 339,
+        "clean": 0,
+        "charge": 75,
+        "dock_stay": 0,
+        "dock_returns": 8,
+        "unique_positions": 25,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "N",
+        "W",
+        "W",
+        "Charge",
+        "Charge",
+        "Charge",
+        "Charge",
+        "Charge",
+        "Charge",
+        "Charge"
+      ],
+      "final_pos": [
+        1,
+        5
+      ],
+      "final_battery": 44.0
+    },
+    {
+      "seed": 8,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 84,
+      "last_clean": 84,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 416,
+        "stay": 360,
+        "move": 39,
+        "moved": 39,
+        "clean": 0,
+        "charge": 17,
+        "dock_stay": 0,
+        "dock_returns": 2,
+        "unique_positions": 22,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 416,
+        "stay": 360,
+        "move": 39,
+        "moved": 39,
+        "clean": 0,
+        "charge": 17,
+        "dock_stay": 0,
+        "dock_returns": 2,
+        "unique_positions": 22,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "W",
+        "W",
+        "N",
+        "W",
+        "N",
+        "W",
+        "N",
+        "W",
+        "Charge",
+        "Charge"
+      ],
+      "final_pos": [
+        7,
+        4
+      ],
+      "final_battery": 25.99999999999949
+    },
+    {
+      "seed": 9,
+      "horizon": 500,
+      "initial_dirt": 36,
+      "first_zero": 84,
+      "last_clean": 84,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 416,
+        "stay": 360,
+        "move": 39,
+        "moved": 39,
+        "clean": 0,
+        "charge": 17,
+        "dock_stay": 0,
+        "dock_returns": 2,
+        "unique_positions": 22,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 416,
+        "stay": 360,
+        "move": 39,
+        "moved": 39,
+        "clean": 0,
+        "charge": 17,
+        "dock_stay": 0,
+        "dock_returns": 2,
+        "unique_positions": 22,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "W",
+        "N",
+        "N",
+        "N",
+        "W",
+        "W",
+        "W",
+        "W",
+        "Charge",
+        "Charge"
+      ],
+      "final_pos": [
+        7,
+        4
+      ],
+      "final_battery": 25.99999999999951
+    }
+  ],
+  "14": [
+    {
+      "seed": 0,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": 494,
+      "last_clean": 494,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 1506,
+        "stay": 0,
+        "move": 1434,
+        "moved": 1434,
+        "clean": 0,
+        "charge": 72,
+        "dock_stay": 0,
+        "dock_returns": 24,
+        "unique_positions": 83,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 1506,
+        "stay": 0,
+        "move": 1434,
+        "moved": 1434,
+        "clean": 0,
+        "charge": 72,
+        "dock_stay": 0,
+        "dock_returns": 24,
+        "unique_positions": 83,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "E",
+        "S",
+        "E",
+        "E",
+        "E",
+        "S",
+        "E",
+        "E",
+        "E",
+        "N"
+      ],
+      "final_pos": [
+        8,
+        5
+      ],
+      "final_battery": 22.75
+    },
+    {
+      "seed": 1,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": 710,
+      "last_clean": 710,
+      "dirt_at_500": 2.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 1290,
+        "stay": 492,
+        "move": 758,
+        "moved": 758,
+        "clean": 0,
+        "charge": 40,
+        "dock_stay": 0,
+        "dock_returns": 15,
+        "unique_positions": 91,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 1290,
+        "stay": 492,
+        "move": 758,
+        "moved": 758,
+        "clean": 0,
+        "charge": 40,
+        "dock_stay": 0,
+        "dock_returns": 15,
+        "unique_positions": 91,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "N",
+        "W",
+        "W",
+        "N",
+        "W",
+        "W",
+        "W",
+        "W",
+        "Stay",
+        "Stay"
+      ],
+      "final_pos": [
+        6,
+        5
+      ],
+      "final_battery": 24.100000000001003
+    },
+    {
+      "seed": 2,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": null,
+      "last_clean": 408,
+      "dirt_at_500": 1.0,
+      "final_dirt": 1.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 1592,
+        "stay": 0,
+        "move": 1517,
+        "moved": 1517,
+        "clean": 0,
+        "charge": 75,
+        "dock_stay": 0,
+        "dock_returns": 19,
+        "unique_positions": 68,
+        "depletions": 0
+      },
+      "after_zero": null,
+      "first_10_after_zero": null,
+      "final_pos": [
+        2,
+        11
+      ],
+      "final_battery": 17.75
+    },
+    {
+      "seed": 3,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": 390,
+      "last_clean": 390,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 1610,
+        "stay": 515,
+        "move": 1040,
+        "moved": 1040,
+        "clean": 0,
+        "charge": 55,
+        "dock_stay": 0,
+        "dock_returns": 22,
+        "unique_positions": 62,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 1610,
+        "stay": 515,
+        "move": 1040,
+        "moved": 1040,
+        "clean": 0,
+        "charge": 55,
+        "dock_stay": 0,
+        "dock_returns": 22,
+        "unique_positions": 62,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "N",
+        "N",
+        "N",
+        "W",
+        "W",
+        "W",
+        "Stay",
+        "Stay",
+        "Stay",
+        "Stay"
+      ],
+      "final_pos": [
+        12,
+        3
+      ],
+      "final_battery": 28.375000000000732
+    },
+    {
+      "seed": 4,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": null,
+      "last_clean": 362,
+      "dirt_at_500": 2.0,
+      "final_dirt": 2.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 1638,
+        "stay": 1387,
+        "move": 233,
+        "moved": 233,
+        "clean": 0,
+        "charge": 18,
+        "dock_stay": 0,
+        "dock_returns": 6,
+        "unique_positions": 40,
+        "depletions": 0
+      },
+      "after_zero": null,
+      "first_10_after_zero": null,
+      "final_pos": [
+        10,
+        8
+      ],
+      "final_battery": 30.82500000000197
+    },
+    {
+      "seed": 5,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": 590,
+      "last_clean": 590,
+      "dirt_at_500": 2.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 1410,
+        "stay": 0,
+        "move": 1343,
+        "moved": 1343,
+        "clean": 0,
+        "charge": 67,
+        "dock_stay": 0,
+        "dock_returns": 22,
+        "unique_positions": 106,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 1410,
+        "stay": 0,
+        "move": 1343,
+        "moved": 1343,
+        "clean": 0,
+        "charge": 67,
+        "dock_stay": 0,
+        "dock_returns": 22,
+        "unique_positions": 106,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "S",
+        "S",
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "N"
+      ],
+      "final_pos": [
+        8,
+        8
+      ],
+      "final_battery": 17.5
+    },
+    {
+      "seed": 6,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": null,
+      "last_clean": 574,
+      "dirt_at_500": 8.0,
+      "final_dirt": 2.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 1426,
+        "stay": 1097,
+        "move": 305,
+        "moved": 305,
+        "clean": 0,
+        "charge": 24,
+        "dock_stay": 0,
+        "dock_returns": 6,
+        "unique_positions": 53,
+        "depletions": 0
+      },
+      "after_zero": null,
+      "first_10_after_zero": null,
+      "final_pos": [
+        7,
+        1
+      ],
+      "final_battery": 28.42500000000097
+    },
+    {
+      "seed": 7,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": null,
+      "last_clean": 389,
+      "dirt_at_500": 1.0,
+      "final_dirt": 1.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 1611,
+        "stay": 0,
+        "move": 1536,
+        "moved": 1536,
+        "clean": 0,
+        "charge": 75,
+        "dock_stay": 0,
+        "dock_returns": 19,
+        "unique_positions": 73,
+        "depletions": 0
+      },
+      "after_zero": null,
+      "first_10_after_zero": null,
+      "final_pos": [
+        1,
+        2
+      ],
+      "final_battery": 17.75
+    },
+    {
+      "seed": 8,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": 435,
+      "last_clean": 435,
+      "dirt_at_500": 0.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "after_last_clean": {
+        "steps": 1565,
+        "stay": 0,
+        "move": 1490,
+        "moved": 1490,
+        "clean": 0,
+        "charge": 75,
+        "dock_stay": 0,
+        "dock_returns": 25,
+        "unique_positions": 47,
+        "depletions": 0
+      },
+      "after_zero": {
+        "steps": 1565,
+        "stay": 0,
+        "move": 1490,
+        "moved": 1490,
+        "clean": 0,
+        "charge": 75,
+        "dock_stay": 0,
+        "dock_returns": 25,
+        "unique_positions": 47,
+        "depletions": 0
+      },
+      "first_10_after_zero": [
+        "N",
+        "W",
+        "W",
+        "N",
+        "N",
+        "N",
+        "N",
+        "N",
+        "N",
+        "W"
+      ],
+      "final_pos": [
+        11,
+        10
+      ],
+      "final_battery": 22.75
+    },
+    {
+      "seed": 9,
+      "horizon": 2000,
+      "initial_dirt": 157.0,
+      "first_zero": null,
+      "last_clean": 327,
+      "dirt_at_500": 5.0,
+      "final_dirt": 5.0,
+      "depletions": 1,
+      "after_last_clean": {
+        "steps": 1673,
+        "stay": 556,
+        "move": 1061,
+        "moved": 1061,
+        "clean": 0,
+        "charge": 56,
+        "dock_stay": 0,
+        "dock_returns": 14,
+        "unique_positions": 63,
+        "depletions": 0
+      },
+      "after_zero": null,
+      "first_10_after_zero": null,
+      "final_pos": [
+        2,
+        6
+      ],
+      "final_battery": 12.60000000000079
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "moochy/s1-14x14-final7-ent003-np-distill-s9-250u",
+  "title": "s1-14x14-final7-ent003-np-distill-s9-250u",
+  "code_file": "run.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "moochy/s1-14x14-final7-ent003-np-s9-40m"
+  ]
+}

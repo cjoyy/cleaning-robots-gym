@@ -1,0 +1,51 @@
+{
+  "seed": 6,
+  "gamma": 0.995,
+  "gae_lambda": 0.995,
+  "parent_sha256": "8da8542da1efe4eee63b0a4754933a3bd40f695d30ddb6357bd922154fbff3de",
+  "rank_coef": 0.05,
+  "branch_coef": 0.0,
+  "coverage": true,
+  "learning_rate": 1e-05,
+  "entropy": 0.003,
+  "optimizer": "fresh Adam",
+  "anchor_count": 4,
+  "history": [
+    {
+      "step": 0,
+      "dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -267.37666666667064
+    },
+    {
+      "step": 32768,
+      "dirt": 3.0,
+      "depletions": 0.0,
+      "reward": -310.0033333333342
+    },
+    {
+      "step": 65536,
+      "dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -252.9226190476134
+    },
+    {
+      "step": 98304,
+      "dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -260.17190476189995
+    },
+    {
+      "step": 131072,
+      "dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -240.677380952374
+    }
+  ],
+  "final": {
+    "step": 131072,
+    "dirt": 2.0,
+    "depletions": 0.0,
+    "reward": -240.677380952374
+  }
+}

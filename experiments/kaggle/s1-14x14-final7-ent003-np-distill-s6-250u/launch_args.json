@@ -1,0 +1,20 @@
+[
+  "--model",
+  "__INPUT_MODEL__",
+  "--config",
+  "/kaggle/working/task.json",
+  "--seed",
+  "6",
+  "--run-name",
+  "s1-14x14-final7-ent003-np-distill-s6-250u",
+  "--output-root",
+  "/kaggle/working/stage1_14x14_distill",
+  "--trials",
+  "50",
+  "--updates",
+  "250",
+  "--batch-size",
+  "256",
+  "--learning-rate",
+  "0.00003"
+]

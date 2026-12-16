@@ -1,0 +1,14 @@
+{
+  "id": "moochy/s1-14x14-final7-ent003-np-tailactor-s6-40m",
+  "title": "s1-14x14-final7-ent003-np-tailactor-s6-40m",
+  "code_file": "run.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

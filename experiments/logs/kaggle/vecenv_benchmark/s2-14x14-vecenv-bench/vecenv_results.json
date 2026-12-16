@@ -1,0 +1,66 @@
+{
+  "grid": 14,
+  "stage": 2,
+  "cpu_count": 4,
+  "cpu_affinity": 4,
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "sb3": "2.9.2",
+  "envs": 8,
+  "rollout_steps_per_env": 256,
+  "transition_check_steps_per_env": 512,
+  "median_steps_per_second": {
+    "dummy": 1808.936752333695,
+    "subproc": 1617.9425324255633
+  },
+  "subproc_speed_ratio": 0.8944163085515667,
+  "identical_policy_each_seed": [
+    true,
+    true
+  ],
+  "runs": [
+    {
+      "backend": "dummy",
+      "seed": 0,
+      "setup_seconds": 0.24312386899998728,
+      "steps": 32768,
+      "rollout_seconds": 14.977189147000104,
+      "update_seconds": 3.08009249600002,
+      "learn_seconds": 18.085352526999998,
+      "steps_per_second": 1811.8529871662702,
+      "policy_digest": "bb758161ffe051bc3c9ea09cc3e543f79e39a04c93491ea1b979796d0ef69557"
+    },
+    {
+      "backend": "subproc",
+      "seed": 0,
+      "setup_seconds": 0.10561472400002003,
+      "steps": 32768,
+      "rollout_seconds": 17.298148761999983,
+      "update_seconds": 3.1396748369999727,
+      "learn_seconds": 20.460047227000018,
+      "steps_per_second": 1601.5603305527977,
+      "policy_digest": "bb758161ffe051bc3c9ea09cc3e543f79e39a04c93491ea1b979796d0ef69557"
+    },
+    {
+      "backend": "subproc",
+      "seed": 1,
+      "setup_seconds": 0.11252470599998787,
+      "steps": 32768,
+      "rollout_seconds": 17.02033040100008,
+      "update_seconds": 3.006833232999952,
+      "learn_seconds": 20.04987094200004,
+      "steps_per_second": 1634.3247342983288,
+      "policy_digest": "762cda28b095fe1dc81d9bd1f880f9c4bcd5a3f9c3fd591bdf08c30b573575ae"
+    },
+    {
+      "backend": "dummy",
+      "seed": 1,
+      "setup_seconds": 0.008401433000017278,
+      "steps": 32768,
+      "rollout_seconds": 15.077561463000109,
+      "update_seconds": 3.0354274950000786,
+      "learn_seconds": 18.143758435999985,
+      "steps_per_second": 1806.0205175011197,
+      "policy_digest": "762cda28b095fe1dc81d9bd1f880f9c4bcd5a3f9c3fd591bdf08c30b573575ae"
+    }
+  ]
+}

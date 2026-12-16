@@ -1,0 +1,225 @@
+[
+  {
+    "id": "chevin77/s1-roomscale-14x14-energy-s1",
+    "control": "chevin77/s1-roomscale-14x14-control-s0",
+    "seed": 1,
+    "grid": 14,
+    "variant": "energy",
+    "timesteps": 8000000,
+    "horizon": 2000,
+    "decay_fraction": 1.0,
+    "decay_end_timestep": 8000000,
+    "tail_weight": 0.0,
+    "energy": {
+      "move_energy": [
+        0.25,
+        0.25
+      ],
+      "clean_energy": [
+        0.5,
+        0.5
+      ],
+      "stay_energy": [
+        0.025,
+        0.025
+      ]
+    },
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000,
+    "replication_of": "chevin77/s1-roomscale-14x14-energy-s0",
+    "vector_backend": "DummyVecEnv",
+    "training_device": "cpu",
+    "result": {
+      "actual_timesteps": 8001536,
+      "training_seconds": 2618.111206989,
+      "final_policy": {
+        "timesteps": 8001536,
+        "ent_coef": 0.002999999999999999,
+        "total_reward": -267.04142857144325,
+        "success_rate": 0.0,
+        "remaining_dirt": 1.0,
+        "depletions": 0.0
+      },
+      "completed_episodes": 4000,
+      "final_train_mean": -375.34111429999996,
+      "convergence_status": "not_certified; inspect all ten full-budget runs"
+    },
+    "replay": {
+      "seed": 1,
+      "model": "s1-roomscale-14x14-energy-s1",
+      "initial_dirt": 157.0,
+      "final_dirt": 1.0,
+      "depletions": 0,
+      "reward": -267.04142857144325,
+      "first_clean_step": 2,
+      "last_clean_step": 541,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1459,
+      "unique_cells_visited": 152,
+      "actions": {
+        "S": 453,
+        "Clean": 156,
+        "E": 433,
+        "N": 440,
+        "W": 428,
+        "Charge": 90
+      },
+      "residual": [
+        {
+          "cell": [
+            4,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    },
+    "best": {
+      "timesteps": "7000064",
+      "ent_coef": "0.006374783999999998",
+      "total_reward": "-373.1747619047778",
+      "success_rate": "0.0",
+      "remaining_dirt": "1.0",
+      "depletions": "0.0"
+    },
+    "good_evals": 0,
+    "total_evals": 8
+  },
+  {
+    "id": "moochy/s1-roomscale-14x14-energy-s2",
+    "control": "chevin77/s1-roomscale-14x14-control-s0",
+    "seed": 2,
+    "grid": 14,
+    "variant": "energy",
+    "timesteps": 8000000,
+    "horizon": 2000,
+    "decay_fraction": 1.0,
+    "decay_end_timestep": 8000000,
+    "tail_weight": 0.0,
+    "energy": {
+      "move_energy": [
+        0.25,
+        0.25
+      ],
+      "clean_energy": [
+        0.5,
+        0.5
+      ],
+      "stay_energy": [
+        0.025,
+        0.025
+      ]
+    },
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000,
+    "replication_of": "chevin77/s1-roomscale-14x14-energy-s0",
+    "vector_backend": "DummyVecEnv",
+    "training_device": "cpu",
+    "result": {
+      "actual_timesteps": 8001536,
+      "training_seconds": 1643.493539733,
+      "final_policy": {
+        "timesteps": 8001536,
+        "ent_coef": 0.002999999999999999,
+        "total_reward": -563.3447619047768,
+        "success_rate": 0.0,
+        "remaining_dirt": 6.0,
+        "depletions": 0.0
+      },
+      "completed_episodes": 4000,
+      "final_train_mean": -380.61289521000003,
+      "convergence_status": "not_certified; inspect all ten full-budget runs"
+    },
+    "replay": {
+      "seed": 2,
+      "model": "s1-roomscale-14x14-energy-s2",
+      "initial_dirt": 157.0,
+      "final_dirt": 6.0,
+      "depletions": 0,
+      "reward": -563.3447619047768,
+      "first_clean_step": 2,
+      "last_clean_step": 387,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1613,
+      "unique_cells_visited": 137,
+      "actions": {
+        "S": 443,
+        "Clean": 151,
+        "E": 436,
+        "N": 443,
+        "W": 436,
+        "Charge": 91
+      },
+      "residual": [
+        {
+          "cell": [
+            5,
+            3
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            5,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            12,
+            7
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    },
+    "best": {
+      "timesteps": "3000320",
+      "ent_coef": "0.01987392",
+      "total_reward": "-1075.8411904761444",
+      "success_rate": "0.0",
+      "remaining_dirt": "2.0",
+      "depletions": "0.0"
+    },
+    "good_evals": 0,
+    "total_evals": 8
+  }
+]

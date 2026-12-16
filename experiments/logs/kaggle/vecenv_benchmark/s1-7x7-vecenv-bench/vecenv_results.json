@@ -1,0 +1,66 @@
+{
+  "grid": 7,
+  "stage": 1,
+  "cpu_count": 4,
+  "cpu_affinity": 4,
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "sb3": "2.9.2",
+  "envs": 8,
+  "rollout_steps_per_env": 256,
+  "transition_check_steps_per_env": 512,
+  "median_steps_per_second": {
+    "dummy": 3186.6383750398645,
+    "subproc": 2606.55799311253
+  },
+  "subproc_speed_ratio": 0.8179647912135377,
+  "identical_policy_each_seed": [
+    true,
+    true
+  ],
+  "runs": [
+    {
+      "backend": "dummy",
+      "seed": 0,
+      "setup_seconds": 0.3197383410000043,
+      "steps": 32768,
+      "rollout_seconds": 7.538956455000061,
+      "update_seconds": 2.929095523000001,
+      "learn_seconds": 10.478894256999979,
+      "steps_per_second": 3127.047491495654,
+      "policy_digest": "af57c2e04b98c69a873b2a821037456c2b5b0ad26097deeafa830b2c5087521c"
+    },
+    {
+      "backend": "subproc",
+      "seed": 0,
+      "setup_seconds": 0.10123701400004848,
+      "steps": 32768,
+      "rollout_seconds": 9.744444660999989,
+      "update_seconds": 2.842742819000023,
+      "learn_seconds": 12.597943069999985,
+      "steps_per_second": 2601.059539476077,
+      "policy_digest": "af57c2e04b98c69a873b2a821037456c2b5b0ad26097deeafa830b2c5087521c"
+    },
+    {
+      "backend": "subproc",
+      "seed": 1,
+      "setup_seconds": 0.09960714200002485,
+      "steps": 32768,
+      "rollout_seconds": 9.656133274000013,
+      "update_seconds": 2.878456818000018,
+      "learn_seconds": 12.544905008,
+      "steps_per_second": 2612.0564467489826,
+      "policy_digest": "dede27e009d774b8cff7ed62fb13d780f55c4dcb687775432ac8c89ca0ed172a"
+    },
+    {
+      "backend": "dummy",
+      "seed": 1,
+      "setup_seconds": 0.008945763999975043,
+      "steps": 32768,
+      "rollout_seconds": 7.296074548999854,
+      "update_seconds": 2.7870840950000115,
+      "learn_seconds": 10.09417308199994,
+      "steps_per_second": 3246.2292585840755,
+      "policy_digest": "dede27e009d774b8cff7ed62fb13d780f55c4dcb687775432ac8c89ca0ed172a"
+    }
+  ]
+}

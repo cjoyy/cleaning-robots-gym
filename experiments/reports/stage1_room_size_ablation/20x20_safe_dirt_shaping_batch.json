@@ -1,0 +1,170 @@
+{
+  "source_sha256": "633bf42218ecc5236d37ca608ece24cf73e439c9a2e34446b18738b49175ec1f",
+  "runs": [
+    {
+      "id": "chevin77/s1-20x20-safe-dirt-shaping-s1",
+      "seed": 1,
+      "status": "complete",
+      "control": "chevin77/s1-roomscale-20x20-energy-s1",
+      "training_seconds": 6683.764858747,
+      "final": {
+        "timesteps": 16001024,
+        "ent_coef": 0.002999999999999999,
+        "total_reward": -2208.873126177001,
+        "success_rate": 0.0,
+        "remaining_dirt": 19.0,
+        "depletions": 0.0
+      },
+      "best_checkpoint": {
+        "timesteps": "14000128",
+        "ent_coef": "0.006374783999999998",
+        "total_reward": "-789.2512523540952",
+        "success_rate": "0.0",
+        "remaining_dirt": "6.0",
+        "depletions": "0.0"
+      },
+      "held_out_dirt_maps": [
+        {
+          "seed": 2027,
+          "initial_dirt": 348.0,
+          "final_dirt": 32.0,
+          "success": false,
+          "steps": 4000,
+          "reward": -3368.389952919069,
+          "depletions": 0,
+          "bumps": 0,
+          "invalid_actions": 0,
+          "last_clean_step": 2575,
+          "N": 917,
+          "S": 917,
+          "E": 882,
+          "W": 877,
+          "Clean": 316,
+          "Charge": 91,
+          "Stay": 0
+        },
+        {
+          "seed": 2028,
+          "initial_dirt": 327.0,
+          "final_dirt": 9.0,
+          "success": false,
+          "steps": 4000,
+          "reward": -971.7208003766118,
+          "depletions": 0,
+          "bumps": 0,
+          "invalid_actions": 0,
+          "last_clean_step": 870,
+          "N": 891,
+          "S": 892,
+          "E": 903,
+          "W": 903,
+          "Clean": 318,
+          "Charge": 93,
+          "Stay": 0
+        }
+      ],
+      "baseline": {
+        "2026": {
+          "dirt": 4.0,
+          "depletions": 0
+        },
+        "2027": {
+          "dirt": 18.0,
+          "depletions": 0
+        },
+        "2028": {
+          "dirt": 15.0,
+          "depletions": 0
+        }
+      }
+    },
+    {
+      "id": "moochy/s1-20x20-safe-dirt-shaping-s2",
+      "seed": 2,
+      "status": "complete",
+      "control": "moochy/s1-roomscale-20x20-energy-s2",
+      "training_seconds": 6346.164340569,
+      "final": {
+        "timesteps": 16001024,
+        "ent_coef": 0.002999999999999999,
+        "total_reward": -1998.0108192092632,
+        "success_rate": 0.0,
+        "remaining_dirt": 23.0,
+        "depletions": 0.0
+      },
+      "best_checkpoint": {
+        "timesteps": "7000064",
+        "ent_coef": "0.018187391999999997",
+        "total_reward": "-1359.7105178907352",
+        "success_rate": "0.0",
+        "remaining_dirt": "9.0",
+        "depletions": "0.0"
+      },
+      "held_out_dirt_maps": [
+        {
+          "seed": 2027,
+          "initial_dirt": 348.0,
+          "final_dirt": 14.0,
+          "success": false,
+          "steps": 4000,
+          "reward": -1458.0545574387963,
+          "depletions": 0,
+          "bumps": 0,
+          "invalid_actions": 0,
+          "last_clean_step": 874,
+          "N": 1015,
+          "S": 1021,
+          "E": 772,
+          "W": 766,
+          "Clean": 334,
+          "Charge": 92,
+          "Stay": 0
+        },
+        {
+          "seed": 2028,
+          "initial_dirt": 327.0,
+          "final_dirt": 45.0,
+          "success": false,
+          "steps": 4000,
+          "reward": -3635.7887570624484,
+          "depletions": 0,
+          "bumps": 0,
+          "invalid_actions": 0,
+          "last_clean_step": 690,
+          "N": 956,
+          "S": 975,
+          "E": 850,
+          "W": 845,
+          "Clean": 282,
+          "Charge": 92,
+          "Stay": 0
+        }
+      ],
+      "baseline": {
+        "2026": {
+          "dirt": 27.0,
+          "depletions": 0
+        },
+        "2027": {
+          "dirt": 38.0,
+          "depletions": 0
+        },
+        "2028": {
+          "dirt": 71.0,
+          "depletions": 0
+        }
+      }
+    }
+  ],
+  "timesteps": 16000000,
+  "horizon": 4000,
+  "held_out_dirt_seeds": [
+    2027,
+    2028
+  ],
+  "weight": 0.35,
+  "discount": 0.995,
+  "battery_reserve": 1.0,
+  "backend": "NumPy + DummyVecEnv",
+  "dirt_training_seed": 2026
+}

@@ -1,0 +1,914 @@
+[
+  {
+    "variant": "gamma999",
+    "seed": 4,
+    "epsilon": 0.5,
+    "episodes": 20,
+    "full_clean": 20,
+    "full_clean_without_depletion": 20,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 90,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 481
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 98,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 1375
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 88,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 555
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 113,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 587
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 92,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 711
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 85,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 1059
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 86,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 661
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 81,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 875
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 101,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 540
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 101,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1476
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 87,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 462
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 89,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 1016
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 105,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 982
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 95,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1029
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 99,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 495
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 80,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 581
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 97,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 693
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 100,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 685
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 83,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1032
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 87,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 951
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 4,
+    "epsilon": 1.0,
+    "episodes": 20,
+    "full_clean": 20,
+    "full_clean_without_depletion": 18,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.1,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 190,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 609
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 167,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 600
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 183,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 767
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 210,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 657
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 159,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 590
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 177,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 861
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 163,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 558
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 159,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 644
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 183,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 611
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 186,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 912
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 155,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 549
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 191,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 890
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 187,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 721
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 177,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 541
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 176,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 724
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 170,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 535
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 169,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 966
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 178,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 906
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 167,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 617
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 166,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1078
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 6,
+    "epsilon": 0.5,
+    "episodes": 20,
+    "full_clean": 19,
+    "full_clean_without_depletion": 19,
+    "mean_final_dirt": 0.05,
+    "mean_depletions": 0.0,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 97,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 448
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 95,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 1088
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 97,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 798
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 127,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 543
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 102,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 679
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 97,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 538
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 99,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 891
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 84,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 849
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 100,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 826
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 98,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 531
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 98,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 568
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 104,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 811
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 108,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 611
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 96,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 507
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 115,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 464
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 96,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 481
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 94,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 479
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 117,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 852
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 84,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 686
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 95,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 618
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 6,
+    "epsilon": 1.0,
+    "episodes": 20,
+    "full_clean": 20,
+    "full_clean_without_depletion": 19,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.05,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 204,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 569
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 187,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 823
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 183,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 536
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 226,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 620
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 166,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 832
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 184,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 1177
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 172,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 860
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 169,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 732
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 178,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 1178
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 184,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 574
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 175,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 683
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 185,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 655
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 204,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 572
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 196,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 738
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 182,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 855
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 186,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 762
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 170,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 597
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 208,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 665
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 192,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 652
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 181,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 766
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 9,
+    "epsilon": 0.5,
+    "episodes": 20,
+    "full_clean": 20,
+    "full_clean_without_depletion": 20,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 215,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 1263
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 213,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1122
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 203,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 462
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 222,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 836
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 215,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 398
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 236,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 555
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 194,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 560
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 224,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 892
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 215,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 442
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 188,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 453
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 220,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 980
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 183,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 659
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 193,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 496
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 212,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 520
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 239,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 782
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 231,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 531
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 222,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 513
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 185,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 448
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 197,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 804
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 218,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 730
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 9,
+    "epsilon": 1.0,
+    "episodes": 20,
+    "full_clean": 20,
+    "full_clean_without_depletion": 19,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.05,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 286,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 507
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 276,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 878
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 273,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 493
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 304,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 697
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 246,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 567
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 251,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 965
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 273,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 470
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 252,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 526
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 277,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 637
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 269,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 584
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 262,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 541
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 267,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 483
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 309,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 716
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 270,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 1082
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 276,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 764
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 283,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 599
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 269,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 483
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 276,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 734
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 263,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 835
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "chevin77/s1-7x7-vecenv-bench",
+    "stage": 1,
+    "grid": 7,
+    "source": "s1-roomscale-7x7-control-s0",
+    "config_sha256": "1f428c006cf63a756dc58ae638af7f5470c4b795f85db5c35d8a44a32cb3166f",
+    "envs": 8,
+    "steps_per_run": 32768,
+    "repetitions_per_backend": 2
+  },
+  {
+    "id": "chevin77/s1-14x14-vecenv-bench",
+    "stage": 1,
+    "grid": 14,
+    "source": "s1-roomscale-14x14-control-s0",
+    "config_sha256": "0d95dd76949770ef7e479e849b50515e74ebd2f246d715a15d7729debce96ac6",
+    "envs": 8,
+    "steps_per_run": 32768,
+    "repetitions_per_backend": 2
+  },
+  {
+    "id": "moochy/s1-20x20-vecenv-bench",
+    "stage": 1,
+    "grid": 20,
+    "source": "s1-roomscale-20x20-control-s0",
+    "config_sha256": "0ac54ab12873717b5cf7d444f7e50e00ac7cbd5aace2e211ce431ec2b0c2c244",
+    "envs": 8,
+    "steps_per_run": 32768,
+    "repetitions_per_backend": 2
+  },
+  {
+    "id": "moochy/s2-14x14-vecenv-bench",
+    "stage": 2,
+    "grid": 14,
+    "source": "s2-14x14-final7-ent003-s0-20m",
+    "config_sha256": "0bb5e4657ee864608d2239b5891ce0c7fa754434512d44b82796001fd0a74228",
+    "envs": 8,
+    "steps_per_run": 32768,
+    "repetitions_per_backend": 2
+  }
+]

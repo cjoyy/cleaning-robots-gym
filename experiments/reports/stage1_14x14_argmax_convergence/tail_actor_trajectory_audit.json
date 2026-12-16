@@ -1,0 +1,370 @@
+[
+  {
+    "seed": 4,
+    "argmax": {
+      "seed": 4,
+      "model": "tail_last",
+      "initial_dirt": 157.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "reward": -99.78119047618581,
+      "first_clean_step": 2,
+      "last_clean_step": 407,
+      "first_zero_step": 407,
+      "steps_without_clean_at_end": 1593,
+      "unique_cells_visited": 143,
+      "actions": {
+        "S": 85,
+        "Clean": 157,
+        "E": 455,
+        "N": 81,
+        "W": 450,
+        "Charge": 57,
+        "Stay": 715
+      },
+      "residual": []
+    },
+    "no_stay_counterfactual": {
+      "seed": 4,
+      "model": "tail_last_no_stay",
+      "initial_dirt": 157.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "reward": -104.88619047618262,
+      "first_clean_step": 2,
+      "last_clean_step": 407,
+      "first_zero_step": 407,
+      "steps_without_clean_at_end": 1593,
+      "unique_cells_visited": 143,
+      "actions": {
+        "S": 109,
+        "Clean": 157,
+        "E": 767,
+        "N": 109,
+        "W": 767,
+        "Charge": 91
+      },
+      "residual": []
+    },
+    "successful_eval_count": 8,
+    "successful_final_suffix_count": 5,
+    "last_ten_dirt": [
+      1.0,
+      1.0,
+      2.0,
+      0.0,
+      2.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "last_ten_depletion": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "seed": 6,
+    "argmax": {
+      "seed": 6,
+      "model": "tail_last",
+      "initial_dirt": 157.0,
+      "final_dirt": 2.0,
+      "depletions": 1,
+      "reward": -287.97071428571877,
+      "first_clean_step": 2,
+      "last_clean_step": 445,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1555,
+      "unique_cells_visited": 156,
+      "actions": {
+        "S": 408,
+        "Clean": 155,
+        "E": 481,
+        "N": 396,
+        "W": 472,
+        "Charge": 88
+      },
+      "residual": [
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    },
+    "no_stay_counterfactual": {
+      "seed": 6,
+      "model": "tail_last_no_stay",
+      "initial_dirt": 157.0,
+      "final_dirt": 2.0,
+      "depletions": 1,
+      "reward": -287.97071428571877,
+      "first_clean_step": 2,
+      "last_clean_step": 445,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1555,
+      "unique_cells_visited": 156,
+      "actions": {
+        "S": 408,
+        "Clean": 155,
+        "E": 481,
+        "N": 396,
+        "W": 472,
+        "Charge": 88
+      },
+      "residual": [
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    },
+    "successful_eval_count": 1,
+    "successful_final_suffix_count": 0,
+    "last_ten_dirt": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      6.0,
+      5.0,
+      3.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "last_ten_depletion": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "seed": 9,
+    "argmax": {
+      "seed": 9,
+      "model": "tail_last",
+      "initial_dirt": 157.0,
+      "final_dirt": 6.0,
+      "depletions": 0,
+      "reward": -506.828809523829,
+      "first_clean_step": 2,
+      "last_clean_step": 338,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1662,
+      "unique_cells_visited": 143,
+      "actions": {
+        "S": 510,
+        "Clean": 151,
+        "E": 381,
+        "N": 498,
+        "W": 372,
+        "Charge": 88
+      },
+      "residual": [
+        {
+          "cell": [
+            1,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            2,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            4,
+            13
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            7,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    },
+    "no_stay_counterfactual": {
+      "seed": 9,
+      "model": "tail_last_no_stay",
+      "initial_dirt": 157.0,
+      "final_dirt": 6.0,
+      "depletions": 0,
+      "reward": -506.828809523829,
+      "first_clean_step": 2,
+      "last_clean_step": 338,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1662,
+      "unique_cells_visited": 143,
+      "actions": {
+        "S": 510,
+        "Clean": 151,
+        "E": 381,
+        "N": 498,
+        "W": 372,
+        "Charge": 88
+      },
+      "residual": [
+        {
+          "cell": [
+            1,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            2,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            4,
+            13
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            7,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    },
+    "successful_eval_count": 6,
+    "successful_final_suffix_count": 0,
+    "last_ten_dirt": [
+      1.0,
+      0.0,
+      3.0,
+      2.0,
+      6.0,
+      2.0,
+      2.0,
+      6.0,
+      2.0,
+      6.0
+    ],
+    "last_ten_depletion": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+]

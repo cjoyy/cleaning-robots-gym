@@ -1,0 +1,101 @@
+[
+  {
+    "id": "chevin77/s1-20x20-final7-ent003-np-s0-40m",
+    "seed": 0,
+    "grid": 20,
+    "horizon": 4000,
+    "timesteps": 40000000,
+    "entropy_start": 0.03,
+    "entropy_end": 0.003,
+    "battery_costs": {
+      "move_energy": [
+        0.1225,
+        0.1225
+      ],
+      "clean_energy": [
+        0.245,
+        0.245
+      ],
+      "stay_energy": [
+        0.01225,
+        0.01225
+      ]
+    },
+    "obstacle_rule": "area-preserving 7x7 cell partition mapped to 20x20",
+    "environment_implementation": "numpy_static_equivalent_v1",
+    "eval_frequency": 1000000,
+    "checkpoint_frequency": 5000000,
+    "source_sha256": "51c24505083a8997256cc37d9a0bbfe22af4566dcec7f758bedf5081157de68b",
+    "status": "complete",
+    "final_dirt": 31.0,
+    "depletions": 0.0,
+    "training_minutes": 211.28,
+    "actual_timesteps": 40001536
+  },
+  {
+    "id": "chevin77/s1-20x20-final7-ent003-np-s1-40m",
+    "seed": 1,
+    "grid": 20,
+    "horizon": 4000,
+    "timesteps": 40000000,
+    "entropy_start": 0.03,
+    "entropy_end": 0.003,
+    "battery_costs": {
+      "move_energy": [
+        0.1225,
+        0.1225
+      ],
+      "clean_energy": [
+        0.245,
+        0.245
+      ],
+      "stay_energy": [
+        0.01225,
+        0.01225
+      ]
+    },
+    "obstacle_rule": "area-preserving 7x7 cell partition mapped to 20x20",
+    "environment_implementation": "numpy_static_equivalent_v1",
+    "eval_frequency": 1000000,
+    "checkpoint_frequency": 5000000,
+    "source_sha256": "51c24505083a8997256cc37d9a0bbfe22af4566dcec7f758bedf5081157de68b",
+    "status": "complete",
+    "final_dirt": 12.0,
+    "depletions": 0.0,
+    "training_minutes": 228.82,
+    "actual_timesteps": 40001536
+  },
+  {
+    "id": "moochy/s1-20x20-final7-ent003-np-s2-40m",
+    "seed": 2,
+    "grid": 20,
+    "horizon": 4000,
+    "timesteps": 40000000,
+    "entropy_start": 0.03,
+    "entropy_end": 0.003,
+    "battery_costs": {
+      "move_energy": [
+        0.1225,
+        0.1225
+      ],
+      "clean_energy": [
+        0.245,
+        0.245
+      ],
+      "stay_energy": [
+        0.01225,
+        0.01225
+      ]
+    },
+    "obstacle_rule": "area-preserving 7x7 cell partition mapped to 20x20",
+    "environment_implementation": "numpy_static_equivalent_v1",
+    "eval_frequency": 1000000,
+    "checkpoint_frequency": 5000000,
+    "source_sha256": "51c24505083a8997256cc37d9a0bbfe22af4566dcec7f758bedf5081157de68b",
+    "status": "complete",
+    "final_dirt": 4.0,
+    "depletions": 0.0,
+    "training_minutes": 245.95,
+    "actual_timesteps": 40001536
+  }
+]

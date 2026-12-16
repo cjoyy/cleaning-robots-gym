@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "baseline",
+    "seed": 4,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_no_depletion": 9,
+    "mean_depletions": 0.1
+  },
+  {
+    "variant": "baseline",
+    "seed": 6,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_no_depletion": 2,
+    "mean_depletions": 0.8
+  },
+  {
+    "variant": "baseline",
+    "seed": 9,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_no_depletion": 1,
+    "mean_depletions": 0.9
+  }
+]

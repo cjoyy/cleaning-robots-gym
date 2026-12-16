@@ -1,0 +1,36 @@
+[
+  {
+    "id": "chevin77/s1-14x14-final7-ent003-s0-40m",
+    "source": "final_runs/latest/static_7x7/seed_0",
+    "source_sha256": "7cdf2d2dc599888b534998df2cba2179e42e84469fae5722fdfb1f8ae4d2ffa8",
+    "grid": 14,
+    "seed": 0,
+    "horizon": 2000,
+    "timesteps": 40000000,
+    "move_energy": 0.25,
+    "clean_energy": 0.5,
+    "stay_energy": 0.025,
+    "entropy_start": 0.03,
+    "entropy_end": 0.003,
+    "map_seed": 2026,
+    "obstacle_rule": "2x2 expansion of each 7x7 obstacle",
+    "status": "prepared"
+  },
+  {
+    "id": "moochy/s1-14x14-final7-ent005-s0-40m",
+    "source": "final_runs/latest/static_7x7/seed_0",
+    "source_sha256": "7cdf2d2dc599888b534998df2cba2179e42e84469fae5722fdfb1f8ae4d2ffa8",
+    "grid": 14,
+    "seed": 0,
+    "horizon": 2000,
+    "timesteps": 40000000,
+    "move_energy": 0.25,
+    "clean_energy": 0.5,
+    "stay_energy": 0.025,
+    "entropy_start": 0.03,
+    "entropy_end": 0.005,
+    "map_seed": 2026,
+    "obstacle_rule": "2x2 expansion of each 7x7 obstacle",
+    "status": "prepared"
+  }
+]

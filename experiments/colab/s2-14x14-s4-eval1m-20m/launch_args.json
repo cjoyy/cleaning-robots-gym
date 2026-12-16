@@ -40,7 +40,7 @@
   "--run-name",
   "s2-14x14-s4-eval1m-20m",
   "--output-root",
-  "/content/drive/MyDrive/cleaning-robots-gym/stage2_14_speed",
+  "/content/stage2_14_speed",
   "--move-success",
   ".9",
   "--spawn-probability",

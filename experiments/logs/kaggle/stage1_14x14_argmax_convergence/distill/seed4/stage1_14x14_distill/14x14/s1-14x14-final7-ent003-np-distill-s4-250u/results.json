@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "remaining_dirt": 2.0,
+    "depletions": 0.0,
+    "reward": -211.492380952379
+  },
+  "final": {
+    "update": 250,
+    "imitation_loss": 0.14582806825637817,
+    "remaining_dirt": 4.0,
+    "depletions": 0.0,
+    "reward": -385.1711904761839
+  },
+  "history": [
+    {
+      "update": 0,
+      "remaining_dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -211.492380952379
+    },
+    {
+      "update": 50,
+      "imitation_loss": 0.13553914427757263,
+      "remaining_dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -100.77238095237514
+    },
+    {
+      "update": 100,
+      "imitation_loss": 0.2047424465417862,
+      "remaining_dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -224.2823809523734
+    },
+    {
+      "update": 150,
+      "imitation_loss": 0.1896233856678009,
+      "remaining_dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -98.02523809523122
+    },
+    {
+      "update": 200,
+      "imitation_loss": 0.1578926295042038,
+      "remaining_dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -224.35857142856386
+    },
+    {
+      "update": 250,
+      "imitation_loss": 0.14582806825637817,
+      "remaining_dirt": 4.0,
+      "depletions": 0.0,
+      "reward": -385.1711904761839
+    }
+  ]
+}

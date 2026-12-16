@@ -1,0 +1,89 @@
+{
+  "seed": 9,
+  "gamma": 0.999,
+  "gae_lambda": 0.995,
+  "parent_sha256": "1986ade2f84e20d488898c5dbf61d87b06692b3a4ae7d9ceb4b0e5c65bc026e8",
+  "rank_coef": 0.0,
+  "branch_coef": 0.0,
+  "prefix_coef": 0.0,
+  "prefix_count": 0,
+  "coverage": false,
+  "learning_rate": 3e-06,
+  "entropy": 0.001,
+  "optimizer": "fresh Adam",
+  "anchor_count": 0,
+  "history": [
+    {
+      "step": 0,
+      "dirt": 3.0,
+      "depletions": 0.0,
+      "reward": -313.8150000000036
+    },
+    {
+      "step": 1001472,
+      "dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -119.4316666666592
+    },
+    {
+      "step": 2000896,
+      "dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -249.66071428570766
+    },
+    {
+      "step": 3000320,
+      "dirt": 3.0,
+      "depletions": 0.0,
+      "reward": -339.2376190476138
+    },
+    {
+      "step": 4001792,
+      "dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -121.82476190475472
+    },
+    {
+      "step": 5001216,
+      "dirt": 2.0,
+      "depletions": 1.0,
+      "reward": -316.2778571428701
+    },
+    {
+      "step": 6000640,
+      "dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -265.9030952380923
+    },
+    {
+      "step": 7000064,
+      "dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -119.27238095237375
+    },
+    {
+      "step": 8001536,
+      "dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -115.26547619046873
+    },
+    {
+      "step": 9000960,
+      "dirt": 1.0,
+      "depletions": 0.0,
+      "reward": -171.77857142858093
+    },
+    {
+      "step": 10000384,
+      "dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -139.8264285714234
+    }
+  ],
+  "final": {
+    "step": 10000384,
+    "dirt": 0.0,
+    "depletions": 0.0,
+    "reward": -139.8264285714234
+  }
+}

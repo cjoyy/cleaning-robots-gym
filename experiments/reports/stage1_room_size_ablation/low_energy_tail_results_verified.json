@@ -1,0 +1,413 @@
+[
+  {
+    "id": "chevin77/s1-roomscale-14x14-energy-tail-s1",
+    "control": "chevin77/s1-roomscale-14x14-energy-s1",
+    "seed": 1,
+    "grid": 14,
+    "tail_weight": 0.6451371293278081,
+    "timesteps": 8000000,
+    "lr_start": 0.0001,
+    "lr_end": 1e-06,
+    "entropy_start": 0.03,
+    "entropy_end": 0.003,
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000,
+    "result": {
+      "actual_timesteps": 8001536,
+      "training_seconds": 2708.055375928,
+      "final_policy": {
+        "timesteps": 8001536,
+        "ent_coef": 0.002999999999999999,
+        "total_reward": -3217.041654481033,
+        "success_rate": 0.0,
+        "remaining_dirt": 25.0,
+        "depletions": 0.0
+      },
+      "completed_episodes": 4000,
+      "final_train_mean": -1071.56967619,
+      "convergence_status": "not_certified; inspect all ten full-budget runs"
+    },
+    "replay": {
+      "seed": 1,
+      "model": "s1-roomscale-14x14-energy-tail-s1",
+      "initial_dirt": 157.0,
+      "final_dirt": 25.0,
+      "depletions": 0,
+      "reward": -3217.041654481033,
+      "first_clean_step": 2,
+      "last_clean_step": 359,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1641,
+      "unique_cells_visited": 126,
+      "actions": {
+        "S": 446,
+        "Clean": 132,
+        "E": 448,
+        "N": 446,
+        "W": 437,
+        "Charge": 91
+      },
+      "residual": [
+        {
+          "cell": [
+            3,
+            5
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            3,
+            6
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            5,
+            3
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            5,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            5,
+            5
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            5,
+            6
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            6,
+            8
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            8,
+            8
+          ],
+          "dirt": 3.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            11,
+            8
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            11,
+            9
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            11,
+            10
+          ],
+          "dirt": 3.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            11,
+            11
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    },
+    "best": [
+      2000896,
+      2.0,
+      0.0
+    ],
+    "good_evals": 0,
+    "total_evals": 8,
+    "history": [
+      [
+        1001472,
+        101.0,
+        0.0
+      ],
+      [
+        2000896,
+        2.0,
+        0.0
+      ],
+      [
+        3000320,
+        43.0,
+        1.0
+      ],
+      [
+        4001792,
+        53.0,
+        0.0
+      ],
+      [
+        5001216,
+        8.0,
+        2.0
+      ],
+      [
+        6000640,
+        4.0,
+        0.0
+      ],
+      [
+        7000064,
+        22.0,
+        0.0
+      ],
+      [
+        8001536,
+        25.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "id": "moochy/s1-roomscale-14x14-energy-tail-s2",
+    "control": "moochy/s1-roomscale-14x14-energy-s2",
+    "seed": 2,
+    "grid": 14,
+    "tail_weight": 0.6451371293278081,
+    "timesteps": 8000000,
+    "lr_start": 0.0001,
+    "lr_end": 1e-06,
+    "entropy_start": 0.03,
+    "entropy_end": 0.003,
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000,
+    "result": {
+      "actual_timesteps": 8001536,
+      "training_seconds": 2671.630360235,
+      "final_policy": {
+        "timesteps": 8001536,
+        "ent_coef": 0.002999999999999999,
+        "total_reward": -1915.9260857204013,
+        "success_rate": 0.0,
+        "remaining_dirt": 9.0,
+        "depletions": 0.0
+      },
+      "completed_episodes": 4000,
+      "final_train_mean": -1042.75406483,
+      "convergence_status": "not_certified; inspect all ten full-budget runs"
+    },
+    "replay": {
+      "seed": 2,
+      "model": "s1-roomscale-14x14-energy-tail-s2",
+      "initial_dirt": 157.0,
+      "final_dirt": 9.0,
+      "depletions": 0,
+      "reward": -1915.9260857204013,
+      "first_clean_step": 2,
+      "last_clean_step": 385,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1615,
+      "unique_cells_visited": 142,
+      "actions": {
+        "S": 456,
+        "Clean": 148,
+        "E": 430,
+        "N": 445,
+        "W": 430,
+        "Charge": 91
+      },
+      "residual": [
+        {
+          "cell": [
+            2,
+            8
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            3,
+            5
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            3,
+            6
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            6,
+            8
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            7,
+            9
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    },
+    "best": [
+      6000640,
+      2.0,
+      0.0
+    ],
+    "good_evals": 0,
+    "total_evals": 8,
+    "history": [
+      [
+        1001472,
+        53.0,
+        1.0
+      ],
+      [
+        2000896,
+        10.0,
+        4.0
+      ],
+      [
+        3000320,
+        3.0,
+        0.0
+      ],
+      [
+        4001792,
+        55.0,
+        0.0
+      ],
+      [
+        5001216,
+        20.0,
+        9.0
+      ],
+      [
+        6000640,
+        2.0,
+        0.0
+      ],
+      [
+        7000064,
+        14.0,
+        0.0
+      ],
+      [
+        8001536,
+        9.0,
+        0.0
+      ]
+    ]
+  }
+]

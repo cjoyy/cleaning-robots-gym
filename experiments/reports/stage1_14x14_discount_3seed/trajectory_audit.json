@@ -1,0 +1,1813 @@
+[
+  {
+    "id": "chevin77/s1-14x14-final7-ent003-np-gamma999-s4-40m",
+    "variant": "gamma999",
+    "seed": 4,
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 8.0,
+      "depletions": 0,
+      "last_clean_step": 359,
+      "steps_after_last_clean": 1641,
+      "unique_cleanable_cells_visited": 128,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 50,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 208
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 208
+        },
+        {
+          "cell": [
+            11,
+            8
+          ],
+          "visits": 135
+        },
+        {
+          "cell": [
+            11,
+            7
+          ],
+          "visits": 123
+        },
+        {
+          "cell": [
+            11,
+            9
+          ],
+          "visits": 120
+        }
+      ],
+      "actions": {
+        "S": 342,
+        "Clean": 149,
+        "E": 547,
+        "N": 332,
+        "W": 541,
+        "Charge": 89
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            4,
+            13
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 13,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            7,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 13,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 10,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 7,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            13,
+            10
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "visible_steps": 0,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            14,
+            9
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 7
+    },
+    "no_stay_counterfactual": {
+      "initial_dirt": 157.0,
+      "final_dirt": 8.0,
+      "depletions": 0,
+      "last_clean_step": 359,
+      "steps_after_last_clean": 1641,
+      "unique_cleanable_cells_visited": 128,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 50,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 208
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 208
+        },
+        {
+          "cell": [
+            11,
+            8
+          ],
+          "visits": 135
+        },
+        {
+          "cell": [
+            11,
+            7
+          ],
+          "visits": 123
+        },
+        {
+          "cell": [
+            11,
+            9
+          ],
+          "visits": 120
+        }
+      ],
+      "actions": {
+        "S": 342,
+        "Clean": 149,
+        "E": 547,
+        "N": 332,
+        "W": 541,
+        "Charge": 89
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            4,
+            13
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 13,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            7,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 13,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 10,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 7,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            13,
+            10
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "visible_steps": 0,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            14,
+            9
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 7
+    }
+  },
+  {
+    "id": "moochy/s1-14x14-final7-ent003-np-gamma999-s6-40m",
+    "variant": "gamma999",
+    "seed": 6,
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 2.0,
+      "depletions": 0,
+      "last_clean_step": 447,
+      "steps_after_last_clean": 1553,
+      "unique_cleanable_cells_visited": 147,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 68,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 100
+        },
+        {
+          "cell": [
+            7,
+            8
+          ],
+          "visits": 54
+        },
+        {
+          "cell": [
+            4,
+            1
+          ],
+          "visits": 50
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "visits": 50
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "visits": 50
+        }
+      ],
+      "actions": {
+        "S": 475,
+        "Clean": 155,
+        "E": 412,
+        "N": 462,
+        "W": 406,
+        "Charge": 90
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 83,
+          "visible_steps_after_last_clean": 78,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        }
+      ],
+      "residual_cells_never_visited": 2
+    },
+    "no_stay_counterfactual": {
+      "initial_dirt": 157.0,
+      "final_dirt": 2.0,
+      "depletions": 0,
+      "last_clean_step": 447,
+      "steps_after_last_clean": 1553,
+      "unique_cleanable_cells_visited": 147,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 68,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 100
+        },
+        {
+          "cell": [
+            7,
+            8
+          ],
+          "visits": 54
+        },
+        {
+          "cell": [
+            4,
+            1
+          ],
+          "visits": 50
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "visits": 50
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "visits": 50
+        }
+      ],
+      "actions": {
+        "S": 475,
+        "Clean": 155,
+        "E": 412,
+        "N": 462,
+        "W": 406,
+        "Charge": 90
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 83,
+          "visible_steps_after_last_clean": 78,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        }
+      ],
+      "residual_cells_never_visited": 2
+    }
+  },
+  {
+    "id": "chevin77/s1-14x14-final7-ent003-np-gamma999-s9-40m",
+    "variant": "gamma999",
+    "seed": 9,
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 5.0,
+      "depletions": 0,
+      "last_clean_step": 405,
+      "steps_after_last_clean": 1595,
+      "unique_cleanable_cells_visited": 132,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 59,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            11,
+            8
+          ],
+          "visits": 403
+        },
+        {
+          "cell": [
+            11,
+            9
+          ],
+          "visits": 143
+        },
+        {
+          "cell": [
+            11,
+            7
+          ],
+          "visits": 117
+        },
+        {
+          "cell": [
+            10,
+            7
+          ],
+          "visits": 104
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 78
+        }
+      ],
+      "actions": {
+        "S": 380,
+        "Clean": 152,
+        "E": 372,
+        "N": 379,
+        "W": 364,
+        "Charge": 75,
+        "Stay": 278
+      },
+      "longest_stay_streak": 20,
+      "longest_stay_position": [
+        11,
+        8
+      ],
+      "residual": [
+        {
+          "cell": [
+            5,
+            3
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 12,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            5,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 11,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            14,
+            12
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 7,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 5
+    },
+    "no_stay_counterfactual": {
+      "initial_dirt": 157.0,
+      "final_dirt": 5.0,
+      "depletions": 0,
+      "last_clean_step": 372,
+      "steps_after_last_clean": 1628,
+      "unique_cleanable_cells_visited": 135,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 53,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            11,
+            7
+          ],
+          "visits": 171
+        },
+        {
+          "cell": [
+            10,
+            7
+          ],
+          "visits": 152
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 100
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 98
+        },
+        {
+          "cell": [
+            14,
+            4
+          ],
+          "visits": 98
+        }
+      ],
+      "actions": {
+        "S": 567,
+        "Clean": 152,
+        "E": 320,
+        "N": 554,
+        "W": 317,
+        "Charge": 90
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            1,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 1,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            2,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 10,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            14,
+            12
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 7,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 5
+    }
+  },
+  {
+    "id": "moochy/s1-14x14-final7-ent003-np-gae999-s4-40m",
+    "variant": "gae999",
+    "seed": 4,
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 3.0,
+      "depletions": 1,
+      "last_clean_step": 539,
+      "steps_after_last_clean": 1461,
+      "unique_cleanable_cells_visited": 143,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 69,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 126
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 126
+        },
+        {
+          "cell": [
+            12,
+            10
+          ],
+          "visits": 104
+        },
+        {
+          "cell": [
+            12,
+            9
+          ],
+          "visits": 91
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 84
+        }
+      ],
+      "actions": {
+        "S": 340,
+        "Clean": 154,
+        "E": 550,
+        "N": 328,
+        "W": 539,
+        "Charge": 89
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            4,
+            13
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 13,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            7,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 13,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 7,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        }
+      ],
+      "residual_cells_never_visited": 3
+    },
+    "no_stay_counterfactual": {
+      "initial_dirt": 157.0,
+      "final_dirt": 3.0,
+      "depletions": 1,
+      "last_clean_step": 539,
+      "steps_after_last_clean": 1461,
+      "unique_cleanable_cells_visited": 143,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 69,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 126
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 126
+        },
+        {
+          "cell": [
+            12,
+            10
+          ],
+          "visits": 104
+        },
+        {
+          "cell": [
+            12,
+            9
+          ],
+          "visits": 91
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 84
+        }
+      ],
+      "actions": {
+        "S": 340,
+        "Clean": 154,
+        "E": 550,
+        "N": 328,
+        "W": 539,
+        "Charge": 89
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            4,
+            13
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 13,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            7,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 13,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 7,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        }
+      ],
+      "residual_cells_never_visited": 3
+    }
+  },
+  {
+    "id": "chevin77/s1-14x14-final7-ent003-np-gae999-s6-40m",
+    "variant": "gae999",
+    "seed": 6,
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 3.0,
+      "depletions": 0,
+      "last_clean_step": 450,
+      "steps_after_last_clean": 1550,
+      "unique_cleanable_cells_visited": 138,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 80,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            11,
+            8
+          ],
+          "visits": 154
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 98
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 98
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 91
+        },
+        {
+          "cell": [
+            11,
+            7
+          ],
+          "visits": 84
+        }
+      ],
+      "actions": {
+        "S": 326,
+        "Clean": 154,
+        "E": 554,
+        "N": 321,
+        "W": 554,
+        "Charge": 91
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 7,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        }
+      ],
+      "residual_cells_never_visited": 3
+    },
+    "no_stay_counterfactual": {
+      "initial_dirt": 157.0,
+      "final_dirt": 3.0,
+      "depletions": 0,
+      "last_clean_step": 450,
+      "steps_after_last_clean": 1550,
+      "unique_cleanable_cells_visited": 138,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 80,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            11,
+            8
+          ],
+          "visits": 154
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 98
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 98
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 91
+        },
+        {
+          "cell": [
+            11,
+            7
+          ],
+          "visits": 84
+        }
+      ],
+      "actions": {
+        "S": 326,
+        "Clean": 154,
+        "E": 554,
+        "N": 321,
+        "W": 554,
+        "Charge": 91
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 7,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        }
+      ],
+      "residual_cells_never_visited": 3
+    }
+  },
+  {
+    "id": "moochy/s1-14x14-final7-ent003-np-gae999-s9-40m",
+    "variant": "gae999",
+    "seed": 9,
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 2.0,
+      "depletions": 0,
+      "last_clean_step": 484,
+      "steps_after_last_clean": 1516,
+      "unique_cleanable_cells_visited": 150,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 59,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            10,
+            4
+          ],
+          "visits": 237
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "visits": 222
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 98
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 98
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 84
+        }
+      ],
+      "actions": {
+        "S": 530,
+        "Clean": 155,
+        "E": 353,
+        "N": 526,
+        "W": 349,
+        "Charge": 87
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            3,
+            9
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 9,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 9,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 2
+    },
+    "no_stay_counterfactual": {
+      "initial_dirt": 157.0,
+      "final_dirt": 2.0,
+      "depletions": 0,
+      "last_clean_step": 484,
+      "steps_after_last_clean": 1516,
+      "unique_cleanable_cells_visited": 150,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 59,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            10,
+            4
+          ],
+          "visits": 237
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "visits": 222
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 98
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 98
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 84
+        }
+      ],
+      "actions": {
+        "S": 530,
+        "Clean": 155,
+        "E": 353,
+        "N": 526,
+        "W": 349,
+        "Charge": 87
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            3,
+            9
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 9,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 9,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 2
+    }
+  },
+  {
+    "id": "chevin77/s1-14x14-final7-ent003-np-gamma999-gae999-s4-40m",
+    "variant": "gamma999-gae999",
+    "seed": 4,
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 7.0,
+      "depletions": 0,
+      "last_clean_step": 348,
+      "steps_after_last_clean": 1652,
+      "unique_cleanable_cells_visited": 135,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 52,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 109
+        },
+        {
+          "cell": [
+            12,
+            2
+          ],
+          "visits": 33
+        },
+        {
+          "cell": [
+            13,
+            2
+          ],
+          "visits": 33
+        },
+        {
+          "cell": [
+            13,
+            3
+          ],
+          "visits": 33
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 33
+        }
+      ],
+      "actions": {
+        "S": 441,
+        "Clean": 150,
+        "E": 440,
+        "N": 441,
+        "W": 439,
+        "Charge": 89
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            3,
+            5
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "visible_steps": 0,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            3,
+            6
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "visible_steps": 0,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "visible_steps": 6,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            10,
+            7
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 12,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 4
+    },
+    "no_stay_counterfactual": {
+      "initial_dirt": 157.0,
+      "final_dirt": 7.0,
+      "depletions": 0,
+      "last_clean_step": 348,
+      "steps_after_last_clean": 1652,
+      "unique_cleanable_cells_visited": 135,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 52,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 109
+        },
+        {
+          "cell": [
+            12,
+            2
+          ],
+          "visits": 33
+        },
+        {
+          "cell": [
+            13,
+            2
+          ],
+          "visits": 33
+        },
+        {
+          "cell": [
+            13,
+            3
+          ],
+          "visits": 33
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 33
+        }
+      ],
+      "actions": {
+        "S": 441,
+        "Clean": 150,
+        "E": 440,
+        "N": 441,
+        "W": 439,
+        "Charge": 89
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            3,
+            5
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "visible_steps": 0,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            3,
+            6
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "visible_steps": 0,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "dirt": 2.0,
+          "visits": 0,
+          "visible_steps": 6,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            10,
+            7
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 12,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 4
+    }
+  },
+  {
+    "id": "moochy/s1-14x14-final7-ent003-np-gamma999-gae999-s6-40m",
+    "variant": "gamma999-gae999",
+    "seed": 6,
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 1.0,
+      "depletions": 0,
+      "last_clean_step": 350,
+      "steps_after_last_clean": 1650,
+      "unique_cleanable_cells_visited": 145,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 50,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            12,
+            10
+          ],
+          "visits": 200
+        },
+        {
+          "cell": [
+            12,
+            9
+          ],
+          "visits": 160
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 154
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 154
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 95
+        }
+      ],
+      "actions": {
+        "S": 287,
+        "Clean": 156,
+        "E": 594,
+        "N": 283,
+        "W": 591,
+        "Charge": 89
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 9,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 1
+    },
+    "no_stay_counterfactual": {
+      "initial_dirt": 157.0,
+      "final_dirt": 1.0,
+      "depletions": 0,
+      "last_clean_step": 350,
+      "steps_after_last_clean": 1650,
+      "unique_cleanable_cells_visited": 145,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 50,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            12,
+            10
+          ],
+          "visits": 200
+        },
+        {
+          "cell": [
+            12,
+            9
+          ],
+          "visits": 160
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "visits": 154
+        },
+        {
+          "cell": [
+            13,
+            5
+          ],
+          "visits": 154
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 95
+        }
+      ],
+      "actions": {
+        "S": 287,
+        "Clean": 156,
+        "E": 594,
+        "N": 283,
+        "W": 591,
+        "Charge": 89
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 9,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        }
+      ],
+      "residual_cells_never_visited": 1
+    }
+  },
+  {
+    "id": "chevin77/s1-14x14-final7-ent003-np-gamma999-gae999-s9-40m",
+    "variant": "gamma999-gae999",
+    "seed": 9,
+    "argmax": {
+      "initial_dirt": 157.0,
+      "final_dirt": 4.0,
+      "depletions": 0,
+      "last_clean_step": 351,
+      "steps_after_last_clean": 1649,
+      "unique_cleanable_cells_visited": 136,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 40,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            7,
+            5
+          ],
+          "visits": 233
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "visits": 233
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 108
+        },
+        {
+          "cell": [
+            5,
+            1
+          ],
+          "visits": 54
+        },
+        {
+          "cell": [
+            4,
+            1
+          ],
+          "visits": 54
+        }
+      ],
+      "actions": {
+        "S": 575,
+        "Clean": 153,
+        "E": 305,
+        "N": 571,
+        "W": 305,
+        "Charge": 91
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            3,
+            9
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 10,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            5,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 12,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        }
+      ],
+      "residual_cells_never_visited": 4
+    },
+    "no_stay_counterfactual": {
+      "initial_dirt": 157.0,
+      "final_dirt": 4.0,
+      "depletions": 0,
+      "last_clean_step": 351,
+      "steps_after_last_clean": 1649,
+      "unique_cleanable_cells_visited": 136,
+      "cleanable_cells": 175,
+      "unique_cells_after_last_clean": 40,
+      "most_visited_cells_after_last_clean": [
+        {
+          "cell": [
+            7,
+            5
+          ],
+          "visits": 233
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "visits": 233
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "visits": 108
+        },
+        {
+          "cell": [
+            5,
+            1
+          ],
+          "visits": 54
+        },
+        {
+          "cell": [
+            4,
+            1
+          ],
+          "visits": 54
+        }
+      ],
+      "actions": {
+        "S": 575,
+        "Clean": 153,
+        "E": 305,
+        "N": 571,
+        "W": 305,
+        "Charge": 91
+      },
+      "longest_stay_streak": 0,
+      "longest_stay_position": null,
+      "residual": [
+        {
+          "cell": [
+            3,
+            9
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 10,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            5,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 12,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 1
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "visible_steps": 3,
+          "visible_steps_after_last_clean": 0,
+          "minimum_manhattan_distance": 2
+        }
+      ],
+      "residual_cells_never_visited": 4
+    }
+  }
+]

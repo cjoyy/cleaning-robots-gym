@@ -1,0 +1,25 @@
+[{"stream_name":"stderr","time":10.35387037,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.353931965,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.353940696,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.353946676,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.284317237,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.284358108,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.284364342,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.28437418,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":21.759105915,"data":"2 argmax {'initial_dirt': 157.0, 'final_dirt': 6.0, 'depletions': 0, 'covered_cells': 136, 'first_zero_step': None, 'last_clean_step': 387, 'interventions': {}, 'steps': 2000, 'residual': [(5, 3), (5, 4), (9, 4), (9, 8), (11, 4), (12, 7)]}\n"}
+,{"stream_name":"stdout","time":21.962784215,"data":"2 argmax {'initial_dirt': 157.0, 'final_dirt': 6.0, 'depletions': 0, 'covered_cells': 136, 'first_zero_step': None, 'last_clean_step': 387, 'interventions': {}, 'steps': 2000, 'residual': [(5, 3), (5, 4), (9, 4), (9, 8), (11, 4), (12, 7)]}\n"}
+,{"stream_name":"stdout","time":22.141281168,"data":"2 local_dirt {'initial_dirt': 157.0, 'final_dirt': 7.0, 'depletions': 0, 'covered_cells': 135, 'first_zero_step': None, 'last_clean_step': 399, 'interventions': {'visible_dirt': 7}, 'steps': 2000, 'residual': [(7, 5), (8, 5), (9, 4), (11, 4)]}\n"}
+,{"stream_name":"stdout","time":22.344808249,"data":"2 local_dirt {'initial_dirt': 157.0, 'final_dirt': 7.0, 'depletions': 0, 'covered_cells': 135, 'first_zero_step': None, 'last_clean_step': 399, 'interventions': {'visible_dirt': 7}, 'steps': 2000, 'residual': [(7, 5), (8, 5), (9, 4), (11, 4)]}\n"}
+,{"stream_name":"stdout","time":22.60027033,"data":"2 dock_reserve {'initial_dirt': 157.0, 'final_dirt': 6.0, 'depletions': 0, 'covered_cells': 136, 'first_zero_step': None, 'last_clean_step': 387, 'interventions': {}, 'steps': 2000, 'residual': [(5, 3), (5, 4), (9, 4), (9, 8), (11, 4), (12, 7)]}\n"}
+,{"stream_name":"stdout","time":22.803814372,"data":"2 dock_reserve {'initial_dirt': 157.0, 'final_dirt': 6.0, 'depletions': 0, 'covered_cells': 136, 'first_zero_step': None, 'last_clean_step': 387, 'interventions': {}, 'steps': 2000, 'residual': [(5, 3), (5, 4), (9, 4), (9, 8), (11, 4), (12, 7)]}\n"}
+,{"stream_name":"stdout","time":22.983357349,"data":"2 both {'initial_dirt': 157.0, 'final_dirt': 7.0, 'depletions': 0, 'covered_cells': 135, 'first_zero_step': None, 'last_clean_step': 399, 'interventions': {'visible_dirt': 7}, 'steps': 2000, 'residual': [(7, 5), (8, 5), (9, 4), (11, 4)]}\n"}
+,{"stream_name":"stdout","time":23.186822002,"data":"2 both {'initial_dirt': 157.0, 'final_dirt': 7.0, 'depletions': 0, 'covered_cells': 135, 'first_zero_step': None, 'last_clean_step': 399, 'interventions': {'visible_dirt': 7}, 'steps': 2000, 'residual': [(7, 5), (8, 5), (9, 4), (11, 4)]}\n"}
+,{"stream_name":"stderr","time":31.65055477,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":31.650598022,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":31.863870831,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":31.863916539,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":32.806759031,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":32.904258791,"data":"[NbConvertApp] Writing 278232 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":36.2297979,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":36.885573652,"data":"[NbConvertApp] Writing 636114 bytes to __results__.html\n"}
+]

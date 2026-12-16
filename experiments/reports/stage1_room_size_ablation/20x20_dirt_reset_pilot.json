@@ -1,0 +1,15 @@
+{
+  "id": "chevin77/s1-20x20-dirt-reset-s1",
+  "control": "chevin77/s1-roomscale-20x20-energy-s1",
+  "status": "running",
+  "seed": 1,
+  "training": "independent reproducible dirt seed per environment and episode",
+  "evaluation_dirt_seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "source_sha256": "5b0532312221ae4e474dbbeaacd3c271adc5ab4db6c509e1c90c44fcb9ccb434",
+  "timesteps": 16000000,
+  "horizon": 4000
+}

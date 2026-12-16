@@ -1,0 +1,80 @@
+[
+  {
+    "id": "chevin77/s1-14x14-ent-pair-s4-003-10m",
+    "parent": "chevin77/s1-14x14-final7-ent003-np-tailactor-s4-40m",
+    "parent_sha256": "d9c062d2a51799783272a6e0a7326790413ec0fb4dc83b63bcb816f978e3810b",
+    "seed": 4,
+    "initial_dirt": 0,
+    "initial_depletion": 0,
+    "entropy": 0.003,
+    "learning_rate": 3e-06,
+    "timesteps": 10000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "chevin77/s1-14x14-ent-pair-s4-001-10m",
+    "parent": "chevin77/s1-14x14-final7-ent003-np-tailactor-s4-40m",
+    "parent_sha256": "d9c062d2a51799783272a6e0a7326790413ec0fb4dc83b63bcb816f978e3810b",
+    "seed": 4,
+    "initial_dirt": 0,
+    "initial_depletion": 0,
+    "entropy": 0.001,
+    "learning_rate": 3e-06,
+    "timesteps": 10000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "moochy/s1-14x14-ent-pair-s6-003-10m",
+    "parent": "moochy/s1-14x14-long80m-s6-lr3em6",
+    "parent_sha256": "808342823454d91aad377efb8f5d6225b3ba6e63e45c6f7a025d35fa6d31fd9b",
+    "seed": 6,
+    "initial_dirt": 0,
+    "initial_depletion": 0,
+    "entropy": 0.003,
+    "learning_rate": 3e-06,
+    "timesteps": 10000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "moochy/s1-14x14-ent-pair-s6-001-10m",
+    "parent": "moochy/s1-14x14-long80m-s6-lr3em6",
+    "parent_sha256": "808342823454d91aad377efb8f5d6225b3ba6e63e45c6f7a025d35fa6d31fd9b",
+    "seed": 6,
+    "initial_dirt": 0,
+    "initial_depletion": 0,
+    "entropy": 0.001,
+    "learning_rate": 3e-06,
+    "timesteps": 10000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "chevin77/s1-14x14-ent-pair-s9-003-10m",
+    "parent": "chevin77/s1-14x14-long80m-s9-lr3em6",
+    "parent_sha256": "1986ade2f84e20d488898c5dbf61d87b06692b3a4ae7d9ceb4b0e5c65bc026e8",
+    "seed": 9,
+    "initial_dirt": 3,
+    "initial_depletion": 0,
+    "entropy": 0.003,
+    "learning_rate": 3e-06,
+    "timesteps": 10000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "chevin77/s1-14x14-ent-pair-s9-001-10m",
+    "parent": "chevin77/s1-14x14-long80m-s9-lr3em6",
+    "parent_sha256": "1986ade2f84e20d488898c5dbf61d87b06692b3a4ae7d9ceb4b0e5c65bc026e8",
+    "seed": 9,
+    "initial_dirt": 3,
+    "initial_depletion": 0,
+    "entropy": 0.001,
+    "learning_rate": 3e-06,
+    "timesteps": 10000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  }
+]

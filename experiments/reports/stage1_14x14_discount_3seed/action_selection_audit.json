@@ -1,0 +1,4538 @@
+[
+  {
+    "variant": "gamma999",
+    "seed": 4,
+    "epsilon": 0.0,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 8.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 0.0,
+    "mean_cleanable_cells_visited": 128.0,
+    "episode_results": [
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      },
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      },
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      },
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      },
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      },
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      },
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      },
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      },
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      },
+      {
+        "final_dirt": 8.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 128,
+        "last_clean_step": 359
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 4,
+    "epsilon": 0.05,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 2.8,
+    "mean_depletions": 0.0,
+    "mean_stay": 9.2,
+    "mean_cleanable_cells_visited": 145.3,
+    "episode_results": [
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 7,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 397
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 149,
+        "last_clean_step": 886
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 11,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 1469
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 142,
+        "last_clean_step": 1539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 6,
+        "unique_cleanable_cells_visited": 144,
+        "last_clean_step": 1117
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 12,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 1705
+      },
+      {
+        "final_dirt": 6.0,
+        "depletions": 0,
+        "stay": 12,
+        "unique_cleanable_cells_visited": 140,
+        "last_clean_step": 1016
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 826
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 141,
+        "last_clean_step": 1876
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 142,
+        "last_clean_step": 510
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 4,
+    "epsilon": 0.1,
+    "episodes": 10,
+    "full_clean": 3,
+    "full_clean_without_depletion": 3,
+    "mean_final_dirt": 0.9,
+    "mean_depletions": 0.0,
+    "mean_stay": 18.6,
+    "mean_cleanable_cells_visited": 153.9,
+    "episode_results": [
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 15,
+        "unique_cleanable_cells_visited": 152,
+        "last_clean_step": 580
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 14,
+        "unique_cleanable_cells_visited": 154,
+        "last_clean_step": 1041
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 21,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 617
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 16,
+        "unique_cleanable_cells_visited": 152,
+        "last_clean_step": 958
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 20,
+        "unique_cleanable_cells_visited": 151,
+        "last_clean_step": 1105
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 19,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 732
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 23,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 636
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 24,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 479
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 18,
+        "unique_cleanable_cells_visited": 152,
+        "last_clean_step": 1605
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 16,
+        "unique_cleanable_cells_visited": 148,
+        "last_clean_step": 418
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 4,
+    "epsilon": 0.2,
+    "episodes": 10,
+    "full_clean": 2,
+    "full_clean_without_depletion": 2,
+    "mean_final_dirt": 1.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 36.7,
+    "mean_cleanable_cells_visited": 159.6,
+    "episode_results": [
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 46,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 42,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 511
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 37,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 1444
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 31,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 621
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 32,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 1651
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 37,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 828
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 38,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 636
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 42,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 1163
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 28,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 602
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 34,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 618
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 4,
+    "epsilon": 0.5,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.1,
+    "mean_depletions": 0.0,
+    "mean_stay": 89.7,
+    "mean_cleanable_cells_visited": 168.7,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 93,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 574
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 103,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 1803
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 89,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 561
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 81,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 825
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 89,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 892
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 80,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 823
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 101,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 1043
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 86,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 1069
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 92,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 1523
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 83,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 1229
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 4,
+    "epsilon": 1.0,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 171.5,
+    "mean_cleanable_cells_visited": 171.3,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 167,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 754
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 180,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 536
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 180,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 763
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 174,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 482
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 159,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 1213
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 168,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 590
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 177,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 523
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 165,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 848
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 168,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 894
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 177,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 759
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 6,
+    "epsilon": 0.0,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 2.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 0.0,
+    "mean_cleanable_cells_visited": 147.0,
+    "episode_results": [
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 447
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 6,
+    "epsilon": 0.05,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 10.8,
+    "mean_cleanable_cells_visited": 160.1,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 7,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 1955
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 1291
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 14,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 1965
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 14,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 1119
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 1299
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 14,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 1141
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 13,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 1559
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 899
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 726
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 548
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 6,
+    "epsilon": 0.1,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 21.2,
+    "mean_cleanable_cells_visited": 163.4,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 17,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 1420
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 24,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 909
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 23,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 1132
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 21,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 679
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 19,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 382
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 21,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 591
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 22,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 541
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 28,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 1300
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 20,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 1887
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 17,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 512
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 6,
+    "epsilon": 0.2,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 41.5,
+    "mean_cleanable_cells_visited": 167.5,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 55,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 816
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 51,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 616
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 48,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 925
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 41,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 1907
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 35,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 548
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 32,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 495
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 39,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 387
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 45,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 1715
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 33,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 1210
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 36,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 731
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 6,
+    "epsilon": 0.5,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 95.7,
+    "mean_cleanable_cells_visited": 172.4,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 112,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 1409
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 108,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 549
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 99,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 661
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 90,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 562
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 89,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 728
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 88,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 572
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 96,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 489
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 91,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 534
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 97,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 551
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 87,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 1416
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 6,
+    "epsilon": 1.0,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 180.0,
+    "mean_cleanable_cells_visited": 172.6,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 173,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 663
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 195,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 811
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 194,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 567
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 186,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 662
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 184,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1013
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 172,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 695
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 165,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 851
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 166,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1271
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 196,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1224
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 169,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 1035
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 9,
+    "epsilon": 0.0,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 5.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 278.0,
+    "mean_cleanable_cells_visited": 132.0,
+    "episode_results": [
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 5.0,
+        "depletions": 0,
+        "stay": 278,
+        "unique_cleanable_cells_visited": 132,
+        "last_clean_step": 405
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 9,
+    "epsilon": 0.05,
+    "episodes": 10,
+    "full_clean": 2,
+    "full_clean_without_depletion": 2,
+    "mean_final_dirt": 0.8,
+    "mean_depletions": 0.0,
+    "mean_stay": 489.1,
+    "mean_cleanable_cells_visited": 154.2,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 610,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 1225
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 399,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 619
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 508,
+        "unique_cleanable_cells_visited": 154,
+        "last_clean_step": 1147
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 488,
+        "unique_cleanable_cells_visited": 153,
+        "last_clean_step": 667
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 417,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 647
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 508,
+        "unique_cleanable_cells_visited": 154,
+        "last_clean_step": 1317
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 422,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 1122
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 634,
+        "unique_cleanable_cells_visited": 153,
+        "last_clean_step": 610
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 500,
+        "unique_cleanable_cells_visited": 153,
+        "last_clean_step": 1019
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 405,
+        "unique_cleanable_cells_visited": 152,
+        "last_clean_step": 1222
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 9,
+    "epsilon": 0.1,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.1,
+    "mean_depletions": 0.0,
+    "mean_stay": 378.7,
+    "mean_cleanable_cells_visited": 160.6,
+    "episode_results": [
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 406,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 525
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 351,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 590
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 384,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 1889
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 361,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 1655
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 361,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 822
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 299,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 1529
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 395,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 1142
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 420,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 516
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 379,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 500
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 431,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 487
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 9,
+    "epsilon": 0.2,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 267.8,
+    "mean_cleanable_cells_visited": 164.9,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 275,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 1280
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 270,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 638
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 249,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 553
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 343,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 647
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 239,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 744
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 312,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 588
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 135,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 446
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 234,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 1247
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 308,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 490
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 313,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 722
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 9,
+    "epsilon": 0.5,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.1,
+    "mean_stay": 203.6,
+    "mean_cleanable_cells_visited": 171.3,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 197,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 563
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 217,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 821
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 240,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 649
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 211,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 593
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 190,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 606
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 190,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 576
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 202,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 464
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 183,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 516
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 232,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 598
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 174,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 730
+      }
+    ]
+  },
+  {
+    "variant": "gamma999",
+    "seed": 9,
+    "epsilon": 1.0,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 269.1,
+    "mean_cleanable_cells_visited": 171.3,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 279,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 597
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 266,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 490
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 282,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 776
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 260,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 1370
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 257,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 1379
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 262,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 729
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 258,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 709
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 261,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 508
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 285,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 494
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 281,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 531
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 4,
+    "epsilon": 0.0,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 3.0,
+    "mean_depletions": 1.0,
+    "mean_stay": 0.0,
+    "mean_cleanable_cells_visited": 143.0,
+    "episode_results": [
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 143,
+        "last_clean_step": 539
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 4,
+    "epsilon": 0.05,
+    "episodes": 10,
+    "full_clean": 4,
+    "full_clean_without_depletion": 1,
+    "mean_final_dirt": 1.4,
+    "mean_depletions": 0.9,
+    "mean_stay": 11.4,
+    "mean_cleanable_cells_visited": 154.1,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 413
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 11,
+        "unique_cleanable_cells_visited": 151,
+        "last_clean_step": 434
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 1,
+        "stay": 16,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 562
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 14,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 409
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 7,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 1087
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 13,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 462
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 1,
+        "stay": 14,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 463
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 11,
+        "unique_cleanable_cells_visited": 149,
+        "last_clean_step": 414
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 151,
+        "last_clean_step": 540
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 151,
+        "last_clean_step": 386
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 4,
+    "epsilon": 0.1,
+    "episodes": 10,
+    "full_clean": 8,
+    "full_clean_without_depletion": 2,
+    "mean_final_dirt": 0.4,
+    "mean_depletions": 0.8,
+    "mean_stay": 24.4,
+    "mean_cleanable_cells_visited": 161.5,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 19,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 500
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 26,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 499
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 1,
+        "stay": 35,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 567
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 24,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 409
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 23,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 565
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 22,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 462
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 26,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 1869
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 25,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 985
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 26,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 1471
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 1,
+        "stay": 18,
+        "unique_cleanable_cells_visited": 154,
+        "last_clean_step": 388
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 4,
+    "epsilon": 0.2,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 2,
+    "mean_final_dirt": 0.1,
+    "mean_depletions": 0.8,
+    "mean_stay": 46.6,
+    "mean_cleanable_cells_visited": 166.0,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 57,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 790
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 1,
+        "stay": 50,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 483
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 54,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 726
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 47,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 42,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 383
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 39,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 461
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 47,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 442
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 42,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 543
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 44,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 1087
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 44,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 492
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 4,
+    "epsilon": 0.5,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 2,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.8,
+    "mean_stay": 116.5,
+    "mean_cleanable_cells_visited": 170.0,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 122,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 593
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 120,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 553
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 123,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 560
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 108,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 469
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 107,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 1578
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 115,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 582
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 128,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 534
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 119,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1392
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 118,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 933
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 105,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 600
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 4,
+    "epsilon": 1.0,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 3,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.8,
+    "mean_stay": 219.9,
+    "mean_cleanable_cells_visited": 172.4,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 232,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 550
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 225,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 901
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 237,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 492
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 227,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 570
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 202,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 660
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 231,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 1206
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 216,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 813
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 190,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 607
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 2,
+        "stay": 219,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 707
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 220,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 891
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 6,
+    "epsilon": 0.0,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 3.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 0.0,
+    "mean_cleanable_cells_visited": 138.0,
+    "episode_results": [
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 138,
+        "last_clean_step": 450
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 6,
+    "epsilon": 0.05,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 8,
+    "mean_final_dirt": 0.1,
+    "mean_depletions": 0.1,
+    "mean_stay": 20.8,
+    "mean_cleanable_cells_visited": 153.6,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 638
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 13,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 458
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 18,
+        "unique_cleanable_cells_visited": 152,
+        "last_clean_step": 555
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 14,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 929
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 11,
+        "unique_cleanable_cells_visited": 153,
+        "last_clean_step": 787
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 15,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 1092
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 17,
+        "unique_cleanable_cells_visited": 153,
+        "last_clean_step": 506
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 12,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 483
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 13,
+        "unique_cleanable_cells_visited": 152,
+        "last_clean_step": 676
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 86,
+        "unique_cleanable_cells_visited": 154,
+        "last_clean_step": 676
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 6,
+    "epsilon": 0.1,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.1,
+    "mean_depletions": 0.0,
+    "mean_stay": 29.4,
+    "mean_cleanable_cells_visited": 157.3,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 22,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 1115
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 29,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 458
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 27,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 586
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 43,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 592
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 26,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 533
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 28,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 912
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 32,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 486
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 31,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 471
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 28,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 737
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 28,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 530
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 6,
+    "epsilon": 0.2,
+    "episodes": 10,
+    "full_clean": 8,
+    "full_clean_without_depletion": 4,
+    "mean_final_dirt": 0.2,
+    "mean_depletions": 0.4,
+    "mean_stay": 61.3,
+    "mean_cleanable_cells_visited": 163.0,
+    "episode_results": [
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 59,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 487
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 57,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 969
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 57,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 445
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 82,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 678
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 43,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 440
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 47,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 804
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 75,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 664
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 78,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 415
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 51,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 486
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 64,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 418
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 6,
+    "epsilon": 0.5,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 8,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.2,
+    "mean_stay": 129.6,
+    "mean_cleanable_cells_visited": 168.9,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 136,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 700
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 133,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 538
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 136,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 454
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 129,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 1222
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 122,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 601
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 118,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 651
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 145,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 800
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 124,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 436
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 129,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 524
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 124,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 453
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 6,
+    "epsilon": 1.0,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 7,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.3,
+    "mean_stay": 252.5,
+    "mean_cleanable_cells_visited": 170.7,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 255,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 825
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 260,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 601
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 267,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 850
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 266,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 857
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 237,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 781
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 252,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 638
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 236,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 646
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 241,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 582
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 256,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 644
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 255,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 477
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 9,
+    "epsilon": 0.0,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 2.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 0.0,
+    "mean_cleanable_cells_visited": 150.0,
+    "episode_results": [
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 484
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 9,
+    "epsilon": 0.05,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.1,
+    "mean_depletions": 0.0,
+    "mean_stay": 10.1,
+    "mean_cleanable_cells_visited": 159.9,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 7,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 980
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 465
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 12,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 1506
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 12,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 614
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 721
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 13,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 612
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 11,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 610
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 969
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 12,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 1291
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 7,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 638
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 9,
+    "epsilon": 0.1,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 20.5,
+    "mean_cleanable_cells_visited": 163.2,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 15,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 648
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 16,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 468
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 18,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 1000
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 23,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 633
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 24,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 626
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 23,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 476
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 24,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 527
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 22,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 1056
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 23,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 864
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 17,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 955
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 9,
+    "epsilon": 0.2,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 40.7,
+    "mean_cleanable_cells_visited": 165.5,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 44,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 666
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 49,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 463
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 47,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 542
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 37,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 1048
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 36,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 585
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 35,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 611
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 43,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 513
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 42,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 710
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 38,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 624
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 36,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 1287
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 9,
+    "epsilon": 0.5,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 99.2,
+    "mean_cleanable_cells_visited": 170.0,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 114,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 558
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 107,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 1040
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 113,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 590
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 87,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 471
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 88,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 683
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 98,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 611
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 101,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 532
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 92,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 502
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 107,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 655
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 85,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 614
+      }
+    ]
+  },
+  {
+    "variant": "gae999",
+    "seed": 9,
+    "epsilon": 1.0,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 7,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.3,
+    "mean_stay": 194.4,
+    "mean_cleanable_cells_visited": 172.5,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 197,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 922
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 220,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 547
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 204,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 681
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 206,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 954
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 178,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 736
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 190,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 557
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 183,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 1014
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 172,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 855
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 198,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 824
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 196,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 566
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 4,
+    "epsilon": 0.0,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 7.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 0.0,
+    "mean_cleanable_cells_visited": 135.0,
+    "episode_results": [
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      },
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      },
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      },
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      },
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      },
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      },
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      },
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      },
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      },
+      {
+        "final_dirt": 7.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 135,
+        "last_clean_step": 348
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 4,
+    "epsilon": 0.05,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 1.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 12.7,
+    "mean_cleanable_cells_visited": 150.6,
+    "episode_results": [
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 6,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 910
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 153,
+        "last_clean_step": 609
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 37,
+        "unique_cleanable_cells_visited": 152,
+        "last_clean_step": 863
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 15,
+        "unique_cleanable_cells_visited": 146,
+        "last_clean_step": 1438
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 663
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 12,
+        "unique_cleanable_cells_visited": 153,
+        "last_clean_step": 1126
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 13,
+        "unique_cleanable_cells_visited": 152,
+        "last_clean_step": 853
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 147,
+        "last_clean_step": 1212
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 505
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 11,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 658
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 4,
+    "epsilon": 0.1,
+    "episodes": 10,
+    "full_clean": 5,
+    "full_clean_without_depletion": 5,
+    "mean_final_dirt": 0.7,
+    "mean_depletions": 0.0,
+    "mean_stay": 22.4,
+    "mean_cleanable_cells_visited": 155.4,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 19,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 897
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 22,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 990
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 27,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 837
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 19,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 927
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 21,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 1531
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 23,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 612
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 27,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 1198
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 28,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 934
+      },
+      {
+        "final_dirt": 3.0,
+        "depletions": 0,
+        "stay": 20,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 1050
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 18,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 827
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 4,
+    "epsilon": 0.2,
+    "episodes": 10,
+    "full_clean": 6,
+    "full_clean_without_depletion": 6,
+    "mean_final_dirt": 0.4,
+    "mean_depletions": 0.0,
+    "mean_stay": 43.2,
+    "mean_cleanable_cells_visited": 161.1,
+    "episode_results": [
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 53,
+        "unique_cleanable_cells_visited": 154,
+        "last_clean_step": 372
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 50,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 753
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 50,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 465
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 38,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 1475
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 34,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 478
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 38,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 518
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 44,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 400
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 46,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 951
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 38,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 407
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 41,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 392
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 4,
+    "epsilon": 0.5,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.1,
+    "mean_stay": 108.1,
+    "mean_cleanable_cells_visited": 167.2,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 118,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 518
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 120,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 1577
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 117,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 643
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 105,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 429
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 97,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 767
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 90,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 642
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 112,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 728
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 104,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 646
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 116,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 592
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 102,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 1079
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 4,
+    "epsilon": 1.0,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.1,
+    "mean_depletions": 0.0,
+    "mean_stay": 235.8,
+    "mean_cleanable_cells_visited": 171.7,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 260,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 744
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 242,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 794
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 239,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 604
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 236,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 475
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 225,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 631
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 248,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 1076
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 237,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 672
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 215,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 1122
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 221,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 448
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 235,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 658
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 6,
+    "epsilon": 0.0,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 1.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 0.0,
+    "mean_cleanable_cells_visited": 145.0,
+    "episode_results": [
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 145,
+        "last_clean_step": 350
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 6,
+    "epsilon": 0.05,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 9.8,
+    "mean_cleanable_cells_visited": 154.7,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 4,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 594
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 477
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 15,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 1072
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 15,
+        "unique_cleanable_cells_visited": 150,
+        "last_clean_step": 1145
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 469
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 12,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 617
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 571
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 154,
+        "last_clean_step": 702
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 7,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 846
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 644
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 6,
+    "epsilon": 0.1,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 20.4,
+    "mean_cleanable_cells_visited": 158.6,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 15,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 405
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 20,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 465
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 21,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 563
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 22,
+        "unique_cleanable_cells_visited": 156,
+        "last_clean_step": 819
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 19,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 407
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 20,
+        "unique_cleanable_cells_visited": 157,
+        "last_clean_step": 750
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 25,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 571
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 23,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 785
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 22,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 643
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 17,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 532
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 6,
+    "epsilon": 0.2,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 38.3,
+    "mean_cleanable_cells_visited": 164.3,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 45,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 447
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 42,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 568
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 46,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 817
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 33,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 370
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 35,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 648
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 35,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 1047
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 42,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 538
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 34,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 631
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 37,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 609
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 34,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 532
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 6,
+    "epsilon": 0.5,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.1,
+    "mean_depletions": 0.0,
+    "mean_stay": 97.5,
+    "mean_cleanable_cells_visited": 168.0,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 104,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 632
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 105,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 606
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 105,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 1196
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 90,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 677
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 92,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 477
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 83,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 1066
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 103,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 477
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 100,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 654
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 102,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 756
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 91,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 479
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 6,
+    "epsilon": 1.0,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 190.8,
+    "mean_cleanable_cells_visited": 172.3,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 198,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 1288
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 206,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 472
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 197,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 895
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 188,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 599
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 181,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 956
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 190,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 1846
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 191,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 596
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 184,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 469
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 184,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 898
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 189,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 1322
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 9,
+    "epsilon": 0.0,
+    "episodes": 10,
+    "full_clean": 0,
+    "full_clean_without_depletion": 0,
+    "mean_final_dirt": 4.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 0.0,
+    "mean_cleanable_cells_visited": 136.0,
+    "episode_results": [
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      },
+      {
+        "final_dirt": 4.0,
+        "depletions": 0,
+        "stay": 0,
+        "unique_cleanable_cells_visited": 136,
+        "last_clean_step": 351
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 9,
+    "epsilon": 0.05,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.2,
+    "mean_depletions": 0.0,
+    "mean_stay": 9.3,
+    "mean_cleanable_cells_visited": 157.2,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 5,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 513
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 152,
+        "last_clean_step": 1283
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 11,
+        "unique_cleanable_cells_visited": 163,
+        "last_clean_step": 440
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 889
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 151,
+        "last_clean_step": 937
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 14,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 454
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 547
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 8,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 475
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 9,
+        "unique_cleanable_cells_visited": 154,
+        "last_clean_step": 479
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 10,
+        "unique_cleanable_cells_visited": 158,
+        "last_clean_step": 1358
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 9,
+    "epsilon": 0.1,
+    "episodes": 10,
+    "full_clean": 9,
+    "full_clean_without_depletion": 9,
+    "mean_final_dirt": 0.2,
+    "mean_depletions": 0.0,
+    "mean_stay": 19.3,
+    "mean_cleanable_cells_visited": 164.4,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 15,
+        "unique_cleanable_cells_visited": 170,
+        "last_clean_step": 535
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 20,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 664
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 20,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 660
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 20,
+        "unique_cleanable_cells_visited": 159,
+        "last_clean_step": 686
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 19,
+        "unique_cleanable_cells_visited": 155,
+        "last_clean_step": 553
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 20,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 550
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 24,
+        "unique_cleanable_cells_visited": 162,
+        "last_clean_step": 569
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 23,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 501
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 19,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 424
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 13,
+        "unique_cleanable_cells_visited": 165,
+        "last_clean_step": 779
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 9,
+    "epsilon": 0.2,
+    "episodes": 10,
+    "full_clean": 8,
+    "full_clean_without_depletion": 8,
+    "mean_final_dirt": 0.3,
+    "mean_depletions": 0.0,
+    "mean_stay": 36.4,
+    "mean_cleanable_cells_visited": 165.7,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 44,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 502
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 46,
+        "unique_cleanable_cells_visited": 164,
+        "last_clean_step": 962
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 38,
+        "unique_cleanable_cells_visited": 169,
+        "last_clean_step": 654
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 32,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 395
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 33,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 510
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 32,
+        "unique_cleanable_cells_visited": 168,
+        "last_clean_step": 1437
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 38,
+        "unique_cleanable_cells_visited": 166,
+        "last_clean_step": 732
+      },
+      {
+        "final_dirt": 2.0,
+        "depletions": 0,
+        "stay": 39,
+        "unique_cleanable_cells_visited": 160,
+        "last_clean_step": 484
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 31,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 615
+      },
+      {
+        "final_dirt": 1.0,
+        "depletions": 0,
+        "stay": 31,
+        "unique_cleanable_cells_visited": 161,
+        "last_clean_step": 387
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 9,
+    "epsilon": 0.5,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 10,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.0,
+    "mean_stay": 88.6,
+    "mean_cleanable_cells_visited": 172.9,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 98,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 622
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 102,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 565
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 97,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 537
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 80,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 544
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 84,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 650
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 79,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 555
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 93,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 616
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 82,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 880
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 90,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 905
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 81,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 650
+      }
+    ]
+  },
+  {
+    "variant": "gamma999-gae999",
+    "seed": 9,
+    "epsilon": 1.0,
+    "episodes": 10,
+    "full_clean": 10,
+    "full_clean_without_depletion": 8,
+    "mean_final_dirt": 0.0,
+    "mean_depletions": 0.2,
+    "mean_stay": 177.6,
+    "mean_cleanable_cells_visited": 172.3,
+    "episode_results": [
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 179,
+        "unique_cleanable_cells_visited": 171,
+        "last_clean_step": 933
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 175,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 1016
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 187,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 486
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 195,
+        "unique_cleanable_cells_visited": 172,
+        "last_clean_step": 805
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 172,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 904
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 165,
+        "unique_cleanable_cells_visited": 175,
+        "last_clean_step": 1015
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 1,
+        "stay": 174,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 623
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 168,
+        "unique_cleanable_cells_visited": 173,
+        "last_clean_step": 894
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 181,
+        "unique_cleanable_cells_visited": 167,
+        "last_clean_step": 1713
+      },
+      {
+        "final_dirt": 0.0,
+        "depletions": 0,
+        "stay": 180,
+        "unique_cleanable_cells_visited": 174,
+        "last_clean_step": 976
+      }
+    ]
+  }
+]

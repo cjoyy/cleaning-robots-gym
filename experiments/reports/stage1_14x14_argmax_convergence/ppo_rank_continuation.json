@@ -1,0 +1,289 @@
+[
+  {
+    "seed": 9,
+    "gamma": 0.999,
+    "gae_lambda": 0.995,
+    "parent_sha256": "3847f8e8957f6ab670dfe41d52cc20ce698f397bc07e1a9f1989fa2b07620ecb",
+    "rank_coef": 0.0,
+    "learning_rate": 1e-05,
+    "entropy": 0.003,
+    "optimizer": "fresh Adam",
+    "anchor_count": 497,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -140.90357142856692
+      },
+      {
+        "step": 32768,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -248.89190476189776
+      },
+      {
+        "step": 65536,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -116.80309523808782
+      },
+      {
+        "step": 98304,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -118.11571428570689
+      },
+      {
+        "step": 131072,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -119.40738095237337
+      }
+    ],
+    "final": {
+      "step": 131072,
+      "dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -119.40738095237337
+    },
+    "arm": "control",
+    "model": "experiments\\logs\\local\\stage1_14x14_rank\\seed9\\control\\last_model.zip",
+    "model_sha256": "d5218611a64919cca2590961c6e914fc641725cc80f814ebd95835566455b4c5",
+    "replay_residual": []
+  },
+  {
+    "seed": 9,
+    "gamma": 0.999,
+    "gae_lambda": 0.995,
+    "parent_sha256": "3847f8e8957f6ab670dfe41d52cc20ce698f397bc07e1a9f1989fa2b07620ecb",
+    "rank_coef": 0.05,
+    "learning_rate": 1e-05,
+    "entropy": 0.003,
+    "optimizer": "fresh Adam",
+    "anchor_count": 497,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -140.90357142856692
+      },
+      {
+        "step": 32768,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -120.83428571427812
+      },
+      {
+        "step": 65536,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -250.87285714285014
+      },
+      {
+        "step": 98304,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -251.63476190475495
+      },
+      {
+        "step": 131072,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -252.1680952380883
+      }
+    ],
+    "final": {
+      "step": 131072,
+      "dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -252.1680952380883
+    },
+    "arm": "rank",
+    "model": "experiments\\logs\\local\\stage1_14x14_rank\\seed9\\rank\\last_model.zip",
+    "model_sha256": "6fad2bb2e12bc1e5e2340ccb4c6967c8e6a6166fa14e0d38709ca5b636f3829e",
+    "replay_residual": [
+      {
+        "cell": [
+          9,
+          4
+        ],
+        "dirt": 1.0,
+        "visits": 0,
+        "last_visit": null
+      },
+      {
+        "cell": [
+          11,
+          4
+        ],
+        "dirt": 1.0,
+        "visits": 0,
+        "last_visit": null
+      }
+    ]
+  },
+  {
+    "seed": 6,
+    "gamma": 0.995,
+    "gae_lambda": 0.995,
+    "parent_sha256": "64848e03399b569ecc6c27c254b0320f8734045528f81de09e294a4565dd6935",
+    "rank_coef": 0.0,
+    "learning_rate": 1e-05,
+    "entropy": 0.003,
+    "optimizer": "fresh Adam",
+    "anchor_count": 4,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 2.0,
+        "depletions": 1.0,
+        "reward": -287.97071428571877
+      },
+      {
+        "step": 32768,
+        "dirt": 4.0,
+        "depletions": 1.0,
+        "reward": -422.0716666666593
+      },
+      {
+        "step": 65536,
+        "dirt": 3.0,
+        "depletions": 1.0,
+        "reward": -352.06190476189767
+      },
+      {
+        "step": 98304,
+        "dirt": 3.0,
+        "depletions": 1.0,
+        "reward": -352.06190476189767
+      },
+      {
+        "step": 131072,
+        "dirt": 4.0,
+        "depletions": 1.0,
+        "reward": -422.0716666666593
+      }
+    ],
+    "final": {
+      "step": 131072,
+      "dirt": 4.0,
+      "depletions": 1.0,
+      "reward": -422.0716666666593
+    },
+    "arm": "control",
+    "model": "experiments\\logs\\local\\stage1_14x14_rank\\seed6\\control\\last_model.zip",
+    "model_sha256": "149882bff34fc3c44ea1e599417476bf4d7bcb341a86b4cf63b373dc46086475",
+    "replay_residual": [
+      {
+        "cell": [
+          7,
+          9
+        ],
+        "dirt": 1.0,
+        "visits": 0,
+        "last_visit": null
+      },
+      {
+        "cell": [
+          9,
+          4
+        ],
+        "dirt": 1.0,
+        "visits": 0,
+        "last_visit": null
+      },
+      {
+        "cell": [
+          9,
+          8
+        ],
+        "dirt": 1.0,
+        "visits": 0,
+        "last_visit": null
+      },
+      {
+        "cell": [
+          11,
+          4
+        ],
+        "dirt": 1.0,
+        "visits": 0,
+        "last_visit": null
+      }
+    ]
+  },
+  {
+    "seed": 6,
+    "gamma": 0.995,
+    "gae_lambda": 0.995,
+    "parent_sha256": "64848e03399b569ecc6c27c254b0320f8734045528f81de09e294a4565dd6935",
+    "rank_coef": 0.05,
+    "learning_rate": 1e-05,
+    "entropy": 0.003,
+    "optimizer": "fresh Adam",
+    "anchor_count": 4,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 2.0,
+        "depletions": 1.0,
+        "reward": -287.97071428571877
+      },
+      {
+        "step": 32768,
+        "dirt": 4.0,
+        "depletions": 1.0,
+        "reward": -421.08119047618305
+      },
+      {
+        "step": 65536,
+        "dirt": 3.0,
+        "depletions": 1.0,
+        "reward": -354.00047619047194
+      },
+      {
+        "step": 98304,
+        "dirt": 15.0,
+        "depletions": 1.0,
+        "reward": -1174.0771428571484
+      },
+      {
+        "step": 131072,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -267.37666666667064
+      }
+    ],
+    "final": {
+      "step": 131072,
+      "dirt": 2.0,
+      "depletions": 0.0,
+      "reward": -267.37666666667064
+    },
+    "arm": "rank",
+    "model": "experiments\\logs\\local\\stage1_14x14_rank\\seed6\\rank\\last_model.zip",
+    "model_sha256": "8da8542da1efe4eee63b0a4754933a3bd40f695d30ddb6357bd922154fbff3de",
+    "replay_residual": [
+      {
+        "cell": [
+          9,
+          4
+        ],
+        "dirt": 1.0,
+        "visits": 0,
+        "last_visit": null
+      },
+      {
+        "cell": [
+          11,
+          4
+        ],
+        "dirt": 1.0,
+        "visits": 0,
+        "last_visit": null
+      }
+    ]
+  }
+]

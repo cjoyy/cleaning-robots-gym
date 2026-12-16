@@ -1,0 +1,2514 @@
+{
+  "seed": 2,
+  "config": {
+    "map_seed": 2026,
+    "grid_size": 14,
+    "max_steps": 2000,
+    "dmax": 3.0,
+    "capacity": 100.0,
+    "movement_success_probability": 1.0,
+    "move_energy": [
+      0.25,
+      0.25
+    ],
+    "clean_energy": [
+      0.5,
+      0.5
+    ],
+    "stay_energy": [
+      0.025,
+      0.025
+    ],
+    "charge_gain": [
+      5.0,
+      5.0
+    ],
+    "cleaning_amount": [
+      1.0,
+      1.0
+    ],
+    "dirt_increment": [
+      0.0,
+      0.0
+    ],
+    "dirt_weights": [
+      1.0,
+      0.6,
+      0.3,
+      0.0
+    ],
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "initial_dirt_probs": [
+      0.45,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "move_cost": 0.005,
+    "blocked_move_penalty": 0.0,
+    "stay_cost": 0.0,
+    "clean_cost": 0.1,
+    "alpha_clean": 15.0,
+    "waste_penalty": 2.0,
+    "dock_clean_penalty": 2.0,
+    "charge_cost": 0.05,
+    "full_charge_penalty": 2.0,
+    "away_charge_penalty": 5.0,
+    "relocation_cost": 60.0,
+    "alpha_global": 20.0,
+    "reward_mode": "remaining",
+    "remaining_exponent": 1.0,
+    "global_completion_bonus": 0.0,
+    "observation_mode": "local",
+    "stagnation_beta": 0.0,
+    "stagnation_cap": 50,
+    "near_clean_fraction": 0.05,
+    "tail_weight": 0.0
+  },
+  "original": {
+    "initial_dirt": 157.0,
+    "final_dirt": 6.0,
+    "depletions": 0,
+    "first_zero_step": null,
+    "steps": 2000,
+    "covered_cells": 136,
+    "decisions": {
+      "sweep": 1726,
+      "clean": 151,
+      "charge": 123
+    },
+    "disagreements": {
+      "sweep": 219,
+      "charge": 32
+    },
+    "first_disagreements": {
+      "sweep": {
+        "step": 7,
+        "pos": [
+          4,
+          1
+        ],
+        "battery": 97.75,
+        "expert": "S",
+        "actor": "E",
+        "expert_probability": 0.34051674604415894,
+        "actor_probability": 0.6514543890953064,
+        "visible_dirty_moves": [
+          "E"
+        ],
+        "dirt_before": 154.0
+      },
+      "expert_move_to_visible_dirt": {
+        "step": 19,
+        "pos": [
+          6,
+          4
+        ],
+        "battery": 93.0,
+        "expert": "N",
+        "actor": "E",
+        "expert_probability": 0.006521116942167282,
+        "actor_probability": 0.9579125642776489,
+        "visible_dirty_moves": [
+          "N"
+        ],
+        "dirt_before": 147.0
+      },
+      "charge": {
+        "step": 208,
+        "pos": [
+          1,
+          1
+        ],
+        "battery": 48.0,
+        "expert": "Charge",
+        "actor": "S",
+        "expert_probability": 0.1596512645483017,
+        "actor_probability": 0.4688534140586853,
+        "visible_dirty_moves": [],
+        "dirt_before": 51.0
+      }
+    },
+    "action_match": 1749,
+    "residual": [
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        12,
+        7
+      ]
+    ]
+  },
+  "teacher": {
+    "initial_dirt": 157.0,
+    "final_dirt": 0.0,
+    "depletions": 0,
+    "first_zero_step": 501,
+    "steps": 2000,
+    "covered_cells": 175,
+    "decisions": {
+      "sweep": 1723,
+      "clean": 157,
+      "return": 15,
+      "charge": 105
+    },
+    "disagreements": {
+      "sweep": 945,
+      "return": 10,
+      "charge": 94
+    },
+    "first_disagreements": {
+      "sweep": {
+        "step": 7,
+        "pos": [
+          4,
+          1
+        ],
+        "battery": 97.75,
+        "expert": "S",
+        "actor": "E",
+        "expert_probability": 0.34051674604415894,
+        "actor_probability": 0.6514543890953064,
+        "visible_dirty_moves": [
+          "E"
+        ],
+        "dirt_before": 154.0
+      },
+      "expert_move_to_visible_dirt": {
+        "step": 9,
+        "pos": [
+          6,
+          1
+        ],
+        "battery": 97.25,
+        "expert": "S",
+        "actor": "E",
+        "expert_probability": 0.03713482618331909,
+        "actor_probability": 0.9615761041641235,
+        "visible_dirty_moves": [
+          "S",
+          "E"
+        ],
+        "dirt_before": 154.0
+      },
+      "return": {
+        "step": 259,
+        "pos": [
+          10,
+          7
+        ],
+        "battery": 4.75,
+        "expert": "W",
+        "actor": "S",
+        "expert_probability": 0.0060942210257053375,
+        "actor_probability": 0.9355546832084656,
+        "visible_dirty_moves": [
+          "S"
+        ],
+        "dirt_before": 34.0
+      },
+      "charge": {
+        "step": 283,
+        "pos": [
+          1,
+          1
+        ],
+        "battery": 46.0,
+        "expert": "Charge",
+        "actor": "S",
+        "expert_probability": 0.3887324333190918,
+        "actor_probability": 0.38956689834594727,
+        "visible_dirty_moves": [],
+        "dirt_before": 34.0
+      }
+    },
+    "action_match": 951,
+    "residual": []
+  },
+  "cloning_last": {
+    "initial_dirt": 157.0,
+    "final_dirt": 60.0,
+    "depletions": 0,
+    "first_zero_step": null,
+    "steps": 2000,
+    "covered_cells": 103,
+    "decisions": {
+      "sweep": 1804,
+      "clean": 97,
+      "charge": 99
+    },
+    "disagreements": {
+      "sweep": 759
+    },
+    "first_disagreements": {
+      "sweep": {
+        "step": 22,
+        "pos": [
+          14,
+          2
+        ],
+        "battery": 93.0,
+        "expert": "N",
+        "actor": "E",
+        "expert_probability": 0.0672617107629776,
+        "actor_probability": 0.9072870016098022,
+        "visible_dirty_moves": [
+          "E"
+        ],
+        "dirt_before": 150.0
+      },
+      "expert_move_to_visible_dirt": {
+        "step": 33,
+        "pos": [
+          14,
+          8
+        ],
+        "battery": 89.0,
+        "expert": "N",
+        "actor": "E",
+        "expert_probability": 0.04068160057067871,
+        "actor_probability": 0.9561504125595093,
+        "visible_dirty_moves": [
+          "N",
+          "E"
+        ],
+        "dirt_before": 145.0
+      }
+    },
+    "action_match": 1241,
+    "residual": [
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        13,
+        6
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        13,
+        13
+      ]
+    ]
+  },
+  "cloning_on_teacher": {
+    "initial_dirt": 157.0,
+    "final_dirt": 0.0,
+    "depletions": 0,
+    "first_zero_step": 501,
+    "steps": 2000,
+    "covered_cells": 175,
+    "decisions": {
+      "sweep": 1723,
+      "clean": 157,
+      "return": 15,
+      "charge": 105
+    },
+    "disagreements": {
+      "sweep": 377,
+      "return": 2
+    },
+    "first_disagreements": {
+      "sweep": {
+        "step": 22,
+        "pos": [
+          14,
+          2
+        ],
+        "battery": 93.0,
+        "expert": "N",
+        "actor": "E",
+        "expert_probability": 0.0672617107629776,
+        "actor_probability": 0.9072870016098022,
+        "visible_dirty_moves": [
+          "E"
+        ],
+        "dirt_before": 150.0
+      },
+      "expert_move_to_visible_dirt": {
+        "step": 35,
+        "pos": [
+          14,
+          8
+        ],
+        "battery": 88.5,
+        "expert": "N",
+        "actor": "E",
+        "expert_probability": 0.04120646417140961,
+        "actor_probability": 0.9556031227111816,
+        "visible_dirty_moves": [
+          "N",
+          "E"
+        ],
+        "dirt_before": 145.0
+      },
+      "return": {
+        "step": 259,
+        "pos": [
+          10,
+          7
+        ],
+        "battery": 4.75,
+        "expert": "W",
+        "actor": "S",
+        "expert_probability": 0.2672730088233948,
+        "actor_probability": 0.5261563062667847,
+        "visible_dirty_moves": [
+          "S"
+        ],
+        "dirt_before": 34.0
+      }
+    },
+    "action_match": 1621,
+    "residual": []
+  },
+  "cloning_history": [
+    {
+      "updates": 500,
+      "loss": 0.6475264430046082,
+      "initial_dirt": 157.0,
+      "final_dirt": 9.0,
+      "depletions": 3,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 141,
+      "decisions": {
+        "sweep": 1697,
+        "clean": 148,
+        "charge": 93,
+        "return": 62
+      },
+      "disagreements": {
+        "sweep": 789,
+        "return": 31
+      },
+      "first_disagreements": {},
+      "action_match": 1180,
+      "residual": [
+        [
+          8,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "updates": 1000,
+      "loss": 0.7087375521659851,
+      "initial_dirt": 157.0,
+      "final_dirt": 23.0,
+      "depletions": 3,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 129,
+      "decisions": {
+        "sweep": 1748,
+        "clean": 134,
+        "return": 51,
+        "charge": 67
+      },
+      "disagreements": {
+        "sweep": 1178,
+        "return": 27
+      },
+      "first_disagreements": {},
+      "action_match": 795,
+      "residual": [
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "updates": 1500,
+      "loss": 0.6001570224761963,
+      "initial_dirt": 157.0,
+      "final_dirt": 11.0,
+      "depletions": 3,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 146,
+      "decisions": {
+        "sweep": 1723,
+        "clean": 146,
+        "charge": 86,
+        "return": 45
+      },
+      "disagreements": {
+        "sweep": 699,
+        "return": 24
+      },
+      "first_disagreements": {},
+      "action_match": 1277,
+      "residual": [
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "updates": 2000,
+      "loss": 0.557996928691864,
+      "initial_dirt": 157.0,
+      "final_dirt": 60.0,
+      "depletions": 0,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 103,
+      "decisions": {
+        "sweep": 1804,
+        "clean": 97,
+        "charge": 99
+      },
+      "disagreements": {
+        "sweep": 759
+      },
+      "first_disagreements": {},
+      "action_match": 1241,
+      "residual": [
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    }
+  ],
+  "aggregation_last": {
+    "initial_dirt": 157.0,
+    "final_dirt": 67.0,
+    "depletions": 0,
+    "first_zero_step": null,
+    "steps": 2000,
+    "covered_cells": 92,
+    "decisions": {
+      "sweep": 1803,
+      "clean": 90,
+      "charge": 107
+    },
+    "disagreements": {
+      "sweep": 111,
+      "charge": 8
+    },
+    "first_disagreements": {
+      "sweep": {
+        "step": 35,
+        "pos": [
+          14,
+          8
+        ],
+        "battery": 88.5,
+        "expert": "N",
+        "actor": "E",
+        "expert_probability": 0.3930913805961609,
+        "actor_probability": 0.6044805645942688,
+        "visible_dirty_moves": [
+          "N",
+          "E"
+        ],
+        "dirt_before": 145.0
+      },
+      "expert_move_to_visible_dirt": {
+        "step": 35,
+        "pos": [
+          14,
+          8
+        ],
+        "battery": 88.5,
+        "expert": "N",
+        "actor": "E",
+        "expert_probability": 0.3930913805961609,
+        "actor_probability": 0.6044805645942688,
+        "visible_dirty_moves": [
+          "N",
+          "E"
+        ],
+        "dirt_before": 145.0
+      },
+      "charge": {
+        "step": 303,
+        "pos": [
+          1,
+          1
+        ],
+        "battery": 96.0,
+        "expert": "Charge",
+        "actor": "S",
+        "expert_probability": 0.4032709300518036,
+        "actor_probability": 0.5947971343994141,
+        "visible_dirty_moves": [],
+        "dirt_before": 67.0
+      }
+    },
+    "action_match": 1881,
+    "residual": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        13,
+        6
+      ],
+      [
+        13,
+        13
+      ]
+    ]
+  },
+  "aggregation_history": [
+    {
+      "round": 1,
+      "extra_updates": 500,
+      "loss": 0.41610994935035706,
+      "teacher_probability": 0.5,
+      "initial_dirt": 157.0,
+      "final_dirt": 85.0,
+      "depletions": 1,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 77,
+      "decisions": {
+        "sweep": 1810,
+        "clean": 72,
+        "charge": 106,
+        "return": 12
+      },
+      "disagreements": {
+        "sweep": 221,
+        "charge": 1,
+        "return": 12
+      },
+      "first_disagreements": {},
+      "action_match": 1766,
+      "residual": [
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "extra_updates": 1000,
+      "loss": 0.3858177959918976,
+      "teacher_probability": 0.25,
+      "initial_dirt": 157.0,
+      "final_dirt": 83.0,
+      "depletions": 3,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 77,
+      "decisions": {
+        "sweep": 1798,
+        "clean": 75,
+        "charge": 91,
+        "return": 36
+      },
+      "disagreements": {
+        "sweep": 791,
+        "clean": 1,
+        "return": 36
+      },
+      "first_disagreements": {},
+      "action_match": 1172,
+      "residual": [
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    },
+    {
+      "round": 3,
+      "extra_updates": 1500,
+      "loss": 0.3401621878147125,
+      "teacher_probability": 0.1,
+      "initial_dirt": 157.0,
+      "final_dirt": 112.0,
+      "depletions": 0,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 53,
+      "decisions": {
+        "sweep": 1947,
+        "clean": 45,
+        "charge": 8
+      },
+      "disagreements": {
+        "sweep": 1896
+      },
+      "first_disagreements": {},
+      "action_match": 104,
+      "residual": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "round": 4,
+      "extra_updates": 2000,
+      "loss": 0.3103446960449219,
+      "teacher_probability": 0.05,
+      "initial_dirt": 157.0,
+      "final_dirt": 107.0,
+      "depletions": 0,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 58,
+      "decisions": {
+        "sweep": 1820,
+        "clean": 50,
+        "charge": 130
+      },
+      "disagreements": {
+        "sweep": 102,
+        "charge": 34
+      },
+      "first_disagreements": {},
+      "action_match": 1864,
+      "residual": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "round": 5,
+      "extra_updates": 2500,
+      "loss": 0.19382810592651367,
+      "teacher_probability": 0.0,
+      "initial_dirt": 157.0,
+      "final_dirt": 40.0,
+      "depletions": 0,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 120,
+      "decisions": {
+        "sweep": 1876,
+        "clean": 117,
+        "charge": 7
+      },
+      "disagreements": {
+        "sweep": 1710
+      },
+      "first_disagreements": {},
+      "action_match": 290,
+      "residual": [
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "round": 6,
+      "extra_updates": 3000,
+      "loss": 0.1805151104927063,
+      "teacher_probability": 0.0,
+      "initial_dirt": 157.0,
+      "final_dirt": 67.0,
+      "depletions": 0,
+      "first_zero_step": null,
+      "steps": 2000,
+      "covered_cells": 92,
+      "decisions": {
+        "sweep": 1803,
+        "clean": 90,
+        "charge": 107
+      },
+      "disagreements": {
+        "sweep": 111,
+        "charge": 8
+      },
+      "first_disagreements": {},
+      "action_match": 1881,
+      "residual": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    }
+  ],
+  "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+  "plan_sha256": "bdef7c55b68ea36141317acbc042e6de9c6e6b08f76ec4575af5b0fe6fbf16c2",
+  "parent_weights_sha256": "9775bc477540d4818e60aeddb761cc7631834fe8a99d5fc29639cb5728caa3eb",
+  "runtime_seconds": 17.393476610999983
+}

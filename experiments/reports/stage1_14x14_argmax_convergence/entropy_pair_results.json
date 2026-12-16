@@ -1,0 +1,729 @@
+[
+  {
+    "id": "chevin77/s1-14x14-ent-pair-s4-003-10m",
+    "seed": 4,
+    "gamma": 0.995,
+    "gae_lambda": 0.995,
+    "parent_sha256": "d9c062d2a51799783272a6e0a7326790413ec0fb4dc83b63bcb816f978e3810b",
+    "rank_coef": 0.0,
+    "branch_coef": 0.0,
+    "prefix_coef": 0.0,
+    "prefix_count": 0,
+    "coverage": false,
+    "learning_rate": 3e-06,
+    "entropy": 0.003,
+    "optimizer": "fresh Adam",
+    "anchor_count": 0,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -99.78119047618581
+      },
+      {
+        "step": 1001472,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -99.43238095237668
+      },
+      {
+        "step": 2000896,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -107.3666666666589
+      },
+      {
+        "step": 3000320,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -101.59761904761316
+      },
+      {
+        "step": 4001792,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -111.80190476189809
+      },
+      {
+        "step": 5001216,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -100.04261904761407
+      },
+      {
+        "step": 6000640,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -104.47761904761119
+      },
+      {
+        "step": 7000064,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -100.85261904761359
+      },
+      {
+        "step": 8001536,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -106.40999999999214
+      },
+      {
+        "step": 9000960,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -116.38928571427812
+      },
+      {
+        "step": 10000384,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -106.31999999999213
+      }
+    ],
+    "final": {
+      "step": 10000384,
+      "dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -106.31999999999213
+    },
+    "successes_last10": 10,
+    "replay": {
+      "seed": 4,
+      "model": "s1-14x14-ent-pair-s4-003-10m",
+      "initial_dirt": 157.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "reward": -106.31999999999213,
+      "first_clean_step": 2,
+      "last_clean_step": 422,
+      "first_zero_step": 422,
+      "steps_without_clean_at_end": 1578,
+      "unique_cells_visited": 140,
+      "actions": {
+        "S": 107,
+        "Clean": 157,
+        "E": 775,
+        "N": 106,
+        "W": 766,
+        "Charge": 89
+      },
+      "residual": []
+    }
+  },
+  {
+    "id": "chevin77/s1-14x14-ent-pair-s4-001-10m",
+    "seed": 4,
+    "gamma": 0.995,
+    "gae_lambda": 0.995,
+    "parent_sha256": "d9c062d2a51799783272a6e0a7326790413ec0fb4dc83b63bcb816f978e3810b",
+    "rank_coef": 0.0,
+    "branch_coef": 0.0,
+    "prefix_coef": 0.0,
+    "prefix_count": 0,
+    "coverage": false,
+    "learning_rate": 3e-06,
+    "entropy": 0.001,
+    "optimizer": "fresh Adam",
+    "anchor_count": 0,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -99.78119047618581
+      },
+      {
+        "step": 1001472,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -111.61523809523018
+      },
+      {
+        "step": 2000896,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -122.14333333332549
+      },
+      {
+        "step": 3000320,
+        "dirt": 1.0,
+        "depletions": 0.0,
+        "reward": -183.2007142857226
+      },
+      {
+        "step": 4001792,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -106.10523809523023
+      },
+      {
+        "step": 5001216,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -115.1961904761826
+      },
+      {
+        "step": 6000640,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -104.00309523808738
+      },
+      {
+        "step": 7000064,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -110.25761904761114
+      },
+      {
+        "step": 8001536,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -104.46023809523024
+      },
+      {
+        "step": 9000960,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -113.20142857142065
+      },
+      {
+        "step": 10000384,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -113.41261904761113
+      }
+    ],
+    "final": {
+      "step": 10000384,
+      "dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -113.41261904761113
+    },
+    "successes_last10": 9,
+    "replay": {
+      "seed": 4,
+      "model": "s1-14x14-ent-pair-s4-001-10m",
+      "initial_dirt": 157.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "reward": -113.41261904761113,
+      "first_clean_step": 2,
+      "last_clean_step": 451,
+      "first_zero_step": 451,
+      "steps_without_clean_at_end": 1549,
+      "unique_cells_visited": 144,
+      "actions": {
+        "S": 107,
+        "Clean": 157,
+        "E": 774,
+        "N": 106,
+        "W": 766,
+        "Charge": 90
+      },
+      "residual": []
+    }
+  },
+  {
+    "id": "moochy/s1-14x14-ent-pair-s6-003-10m",
+    "seed": 6,
+    "gamma": 0.995,
+    "gae_lambda": 0.995,
+    "parent_sha256": "808342823454d91aad377efb8f5d6225b3ba6e63e45c6f7a025d35fa6d31fd9b",
+    "rank_coef": 0.0,
+    "branch_coef": 0.0,
+    "prefix_coef": 0.0,
+    "prefix_count": 0,
+    "coverage": false,
+    "learning_rate": 3e-06,
+    "entropy": 0.003,
+    "optimizer": "fresh Adam",
+    "anchor_count": 0,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -86.3235714285684
+      },
+      {
+        "step": 1001472,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -85.58880952380676
+      },
+      {
+        "step": 2000896,
+        "dirt": 4.0,
+        "depletions": 0.0,
+        "reward": -349.51976190475915
+      },
+      {
+        "step": 3000320,
+        "dirt": 0.0,
+        "depletions": 1.0,
+        "reward": -143.87738095237884
+      },
+      {
+        "step": 4001792,
+        "dirt": 0.0,
+        "depletions": 1.0,
+        "reward": -144.00119047618819
+      },
+      {
+        "step": 5001216,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -100.49166666666318
+      },
+      {
+        "step": 6000640,
+        "dirt": 0.0,
+        "depletions": 1.0,
+        "reward": -139.37428571428387
+      },
+      {
+        "step": 7000064,
+        "dirt": 0.0,
+        "depletions": 1.0,
+        "reward": -147.57738095237497
+      },
+      {
+        "step": 8001536,
+        "dirt": 0.0,
+        "depletions": 1.0,
+        "reward": -155.95476190475856
+      },
+      {
+        "step": 9000960,
+        "dirt": 0.0,
+        "depletions": 1.0,
+        "reward": -140.43428571428325
+      },
+      {
+        "step": 10000384,
+        "dirt": 4.0,
+        "depletions": 0.0,
+        "reward": -375.0254761904735
+      }
+    ],
+    "final": {
+      "step": 10000384,
+      "dirt": 4.0,
+      "depletions": 0.0,
+      "reward": -375.0254761904735
+    },
+    "successes_last10": 2,
+    "replay": {
+      "seed": 6,
+      "model": "s1-14x14-ent-pair-s6-003-10m",
+      "initial_dirt": 157.0,
+      "final_dirt": 4.0,
+      "depletions": 0,
+      "reward": -375.0254761904735,
+      "first_clean_step": 2,
+      "last_clean_step": 350,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1650,
+      "unique_cells_visited": 142,
+      "actions": {
+        "S": 202,
+        "Clean": 153,
+        "E": 154,
+        "N": 189,
+        "W": 142,
+        "Charge": 38,
+        "Stay": 1122
+      },
+      "residual": [
+        {
+          "cell": [
+            8,
+            10
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            8,
+            11
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            9,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        },
+        {
+          "cell": [
+            11,
+            4
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "moochy/s1-14x14-ent-pair-s6-001-10m",
+    "seed": 6,
+    "gamma": 0.995,
+    "gae_lambda": 0.995,
+    "parent_sha256": "808342823454d91aad377efb8f5d6225b3ba6e63e45c6f7a025d35fa6d31fd9b",
+    "rank_coef": 0.0,
+    "branch_coef": 0.0,
+    "prefix_coef": 0.0,
+    "prefix_count": 0,
+    "coverage": false,
+    "learning_rate": 3e-06,
+    "entropy": 0.001,
+    "optimizer": "fresh Adam",
+    "anchor_count": 0,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -86.3235714285684
+      },
+      {
+        "step": 1001472,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -86.29857142856842
+      },
+      {
+        "step": 2000896,
+        "dirt": 4.0,
+        "depletions": 0.0,
+        "reward": -351.2242857142819
+      },
+      {
+        "step": 3000320,
+        "dirt": 4.0,
+        "depletions": 0.0,
+        "reward": -351.18928571428194
+      },
+      {
+        "step": 4001792,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -88.32523809523033
+      },
+      {
+        "step": 5001216,
+        "dirt": 4.0,
+        "depletions": 0.0,
+        "reward": -353.19428571428074
+      },
+      {
+        "step": 6000640,
+        "dirt": 0.0,
+        "depletions": 1.0,
+        "reward": -140.35357142856782
+      },
+      {
+        "step": 7000064,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -104.28714285713527
+      },
+      {
+        "step": 8001536,
+        "dirt": 0.0,
+        "depletions": 1.0,
+        "reward": -143.86809523808907
+      },
+      {
+        "step": 9000960,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -113.65857142856377
+      },
+      {
+        "step": 10000384,
+        "dirt": 0.0,
+        "depletions": 1.0,
+        "reward": -148.40666666666075
+      }
+    ],
+    "final": {
+      "step": 10000384,
+      "dirt": 0.0,
+      "depletions": 1.0,
+      "reward": -148.40666666666075
+    },
+    "successes_last10": 4,
+    "replay": {
+      "seed": 6,
+      "model": "s1-14x14-ent-pair-s6-001-10m",
+      "initial_dirt": 157.0,
+      "final_dirt": 0.0,
+      "depletions": 1,
+      "reward": -148.40666666666075,
+      "first_clean_step": 2,
+      "last_clean_step": 437,
+      "first_zero_step": 437,
+      "steps_without_clean_at_end": 1563,
+      "unique_cells_visited": 151,
+      "actions": {
+        "S": 306,
+        "Clean": 157,
+        "E": 544,
+        "N": 297,
+        "W": 541,
+        "Charge": 84,
+        "Stay": 71
+      },
+      "residual": []
+    }
+  },
+  {
+    "id": "chevin77/s1-14x14-ent-pair-s9-003-10m",
+    "seed": 9,
+    "gamma": 0.999,
+    "gae_lambda": 0.995,
+    "parent_sha256": "1986ade2f84e20d488898c5dbf61d87b06692b3a4ae7d9ceb4b0e5c65bc026e8",
+    "rank_coef": 0.0,
+    "branch_coef": 0.0,
+    "prefix_coef": 0.0,
+    "prefix_count": 0,
+    "coverage": false,
+    "learning_rate": 3e-06,
+    "entropy": 0.003,
+    "optimizer": "fresh Adam",
+    "anchor_count": 0,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 3.0,
+        "depletions": 0.0,
+        "reward": -313.8150000000036
+      },
+      {
+        "step": 1001472,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -253.45357142856878
+      },
+      {
+        "step": 2000896,
+        "dirt": 3.0,
+        "depletions": 0.0,
+        "reward": -331.1752380952352
+      },
+      {
+        "step": 3000320,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -257.8747619047566
+      },
+      {
+        "step": 4001792,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -125.77976190475438
+      },
+      {
+        "step": 5001216,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -274.53857142857294
+      },
+      {
+        "step": 6000640,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -129.77904761904136
+      },
+      {
+        "step": 7000064,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -131.62904761904136
+      },
+      {
+        "step": 8001536,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -114.50357142856416
+      },
+      {
+        "step": 9000960,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -241.58452380951664
+      },
+      {
+        "step": 10000384,
+        "dirt": 1.0,
+        "depletions": 0.0,
+        "reward": -195.00333333334606
+      }
+    ],
+    "final": {
+      "step": 10000384,
+      "dirt": 1.0,
+      "depletions": 0.0,
+      "reward": -195.00333333334606
+    },
+    "successes_last10": 4,
+    "replay": {
+      "seed": 9,
+      "model": "s1-14x14-ent-pair-s9-003-10m",
+      "initial_dirt": 157.0,
+      "final_dirt": 1.0,
+      "depletions": 0,
+      "reward": -195.00333333334606,
+      "first_clean_step": 2,
+      "last_clean_step": 464,
+      "first_zero_step": null,
+      "steps_without_clean_at_end": 1536,
+      "unique_cells_visited": 146,
+      "actions": {
+        "S": 348,
+        "Clean": 156,
+        "E": 539,
+        "N": 337,
+        "W": 530,
+        "Charge": 90
+      },
+      "residual": [
+        {
+          "cell": [
+            3,
+            9
+          ],
+          "dirt": 1.0,
+          "visits": 0,
+          "last_visit": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "chevin77/s1-14x14-ent-pair-s9-001-10m",
+    "seed": 9,
+    "gamma": 0.999,
+    "gae_lambda": 0.995,
+    "parent_sha256": "1986ade2f84e20d488898c5dbf61d87b06692b3a4ae7d9ceb4b0e5c65bc026e8",
+    "rank_coef": 0.0,
+    "branch_coef": 0.0,
+    "prefix_coef": 0.0,
+    "prefix_count": 0,
+    "coverage": false,
+    "learning_rate": 3e-06,
+    "entropy": 0.001,
+    "optimizer": "fresh Adam",
+    "anchor_count": 0,
+    "history": [
+      {
+        "step": 0,
+        "dirt": 3.0,
+        "depletions": 0.0,
+        "reward": -313.8150000000036
+      },
+      {
+        "step": 1001472,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -119.4316666666592
+      },
+      {
+        "step": 2000896,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -249.66071428570766
+      },
+      {
+        "step": 3000320,
+        "dirt": 3.0,
+        "depletions": 0.0,
+        "reward": -339.2376190476138
+      },
+      {
+        "step": 4001792,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -121.82476190475472
+      },
+      {
+        "step": 5001216,
+        "dirt": 2.0,
+        "depletions": 1.0,
+        "reward": -316.2778571428701
+      },
+      {
+        "step": 6000640,
+        "dirt": 2.0,
+        "depletions": 0.0,
+        "reward": -265.9030952380923
+      },
+      {
+        "step": 7000064,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -119.27238095237375
+      },
+      {
+        "step": 8001536,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -115.26547619046873
+      },
+      {
+        "step": 9000960,
+        "dirt": 1.0,
+        "depletions": 0.0,
+        "reward": -171.77857142858093
+      },
+      {
+        "step": 10000384,
+        "dirt": 0.0,
+        "depletions": 0.0,
+        "reward": -139.8264285714234
+      }
+    ],
+    "final": {
+      "step": 10000384,
+      "dirt": 0.0,
+      "depletions": 0.0,
+      "reward": -139.8264285714234
+    },
+    "successes_last10": 5,
+    "replay": {
+      "seed": 9,
+      "model": "s1-14x14-ent-pair-s9-001-10m",
+      "initial_dirt": 157.0,
+      "final_dirt": 0.0,
+      "depletions": 0,
+      "reward": -139.8264285714234,
+      "first_clean_step": 2,
+      "last_clean_step": 470,
+      "first_zero_step": 470,
+      "steps_without_clean_at_end": 1530,
+      "unique_cells_visited": 150,
+      "actions": {
+        "S": 347,
+        "Clean": 157,
+        "E": 529,
+        "N": 346,
+        "W": 529,
+        "Charge": 92
+      },
+      "residual": []
+    }
+  }
+]

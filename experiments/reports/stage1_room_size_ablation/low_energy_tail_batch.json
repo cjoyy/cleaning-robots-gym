@@ -1,0 +1,32 @@
+[
+  {
+    "id": "chevin77/s1-roomscale-14x14-energy-tail-s1",
+    "control": "chevin77/s1-roomscale-14x14-energy-s1",
+    "seed": 1,
+    "grid": 14,
+    "tail_weight": 0.6451371293278081,
+    "timesteps": 8000000,
+    "lr_start": 0.0001,
+    "lr_end": 1e-06,
+    "entropy_start": 0.03,
+    "entropy_end": 0.003,
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  },
+  {
+    "id": "moochy/s1-roomscale-14x14-energy-tail-s2",
+    "control": "moochy/s1-roomscale-14x14-energy-s2",
+    "seed": 2,
+    "grid": 14,
+    "tail_weight": 0.6451371293278081,
+    "timesteps": 8000000,
+    "lr_start": 0.0001,
+    "lr_end": 1e-06,
+    "entropy_start": 0.03,
+    "entropy_end": 0.003,
+    "source_sha256": "6dee6493098677720bb42bdf1c853da8650039e6d12587b368ceb5a91745a8c0",
+    "eval_every": 1000000,
+    "checkpoint_every": 1000000
+  }
+]

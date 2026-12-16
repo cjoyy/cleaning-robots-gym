@@ -1,0 +1,42 @@
+[
+  {
+    "id": "moochy/s1-14x14-long80m-s6-lr1em5",
+    "seed": 6,
+    "parent_sha256": "8da8542da1efe4eee63b0a4754933a3bd40f695d30ddb6357bd922154fbff3de",
+    "parent": "logs\\local\\stage1_14x14_rank\\seed6\\rank\\last_model.zip",
+    "learning_rate": 1e-05,
+    "timesteps": 80000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 5000000
+  },
+  {
+    "id": "moochy/s1-14x14-long80m-s6-lr3em6",
+    "seed": 6,
+    "parent_sha256": "8da8542da1efe4eee63b0a4754933a3bd40f695d30ddb6357bd922154fbff3de",
+    "parent": "logs\\local\\stage1_14x14_rank\\seed6\\rank\\last_model.zip",
+    "learning_rate": 3e-06,
+    "timesteps": 80000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 5000000
+  },
+  {
+    "id": "chevin77/s1-14x14-long80m-s9-lr1em5",
+    "seed": 9,
+    "parent_sha256": "3847f8e8957f6ab670dfe41d52cc20ce698f397bc07e1a9f1989fa2b07620ecb",
+    "parent": "logs\\kaggle\\stage1_14x14_discount_3seed\\gamma999\\seed9\\stage1_14x14_discount\\14x14\\s1-14x14-final7-ent003-np-gamma999-s9-40m\\checkpoint_20000768.zip",
+    "learning_rate": 1e-05,
+    "timesteps": 80000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 5000000
+  },
+  {
+    "id": "chevin77/s1-14x14-long80m-s9-lr3em6",
+    "seed": 9,
+    "parent_sha256": "3847f8e8957f6ab670dfe41d52cc20ce698f397bc07e1a9f1989fa2b07620ecb",
+    "parent": "logs\\kaggle\\stage1_14x14_discount_3seed\\gamma999\\seed9\\stage1_14x14_discount\\14x14\\s1-14x14-final7-ent003-np-gamma999-s9-40m\\checkpoint_20000768.zip",
+    "learning_rate": 3e-06,
+    "timesteps": 80000000,
+    "eval_every": 1000000,
+    "checkpoint_every": 5000000
+  }
+]

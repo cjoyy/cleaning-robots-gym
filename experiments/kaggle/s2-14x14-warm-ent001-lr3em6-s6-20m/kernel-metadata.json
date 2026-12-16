@@ -1,0 +1,14 @@
+{
+  "id": "chevin77/s2-14x14-warm-ent001-lr3em6-s6-20m",
+  "title": "s2-14x14-warm-ent001-lr3em6-s6-20m",
+  "code_file": "run.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

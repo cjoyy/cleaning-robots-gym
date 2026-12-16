@@ -1,0 +1,40 @@
+[
+  {
+    "seed": 2027,
+    "initial_dirt": 163.0,
+    "final_dirt": 8.0,
+    "success": false,
+    "steps": 2000,
+    "reward": -720.8676190476091,
+    "depletions": 0,
+    "bumps": 0,
+    "invalid_actions": 0,
+    "last_clean_step": 318,
+    "N": 494,
+    "S": 497,
+    "E": 388,
+    "W": 375,
+    "Clean": 155,
+    "Charge": 91,
+    "Stay": 0
+  },
+  {
+    "seed": 2028,
+    "initial_dirt": 158.0,
+    "final_dirt": 8.0,
+    "success": false,
+    "steps": 2000,
+    "reward": -771.1899999999889,
+    "depletions": 0,
+    "bumps": 0,
+    "invalid_actions": 0,
+    "last_clean_step": 389,
+    "N": 490,
+    "S": 500,
+    "E": 384,
+    "W": 384,
+    "Clean": 150,
+    "Charge": 92,
+    "Stay": 0
+  }
+]

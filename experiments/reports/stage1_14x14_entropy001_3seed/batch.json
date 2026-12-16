@@ -1,0 +1,53 @@
+[
+  {
+    "id": "chevin77/s1-14x14-final7-ent001-np-s0-40m",
+    "seed": 0,
+    "grid": 14,
+    "timesteps": 40000000,
+    "horizon": 2000,
+    "entropy_start": 0.03,
+    "entropy_end": 0.001,
+    "baseline_entropy_end": 0.003,
+    "source_sha256": "59b9532b6ef9ae841e023273fb29e4164ecc83ba647ab5ad274fc61ea3ec904c",
+    "environment_implementation": "numpy_static_equivalent_v1",
+    "status": "complete",
+    "final_dirt": 0.0,
+    "depletions": 0.0,
+    "training_minutes": 206.28,
+    "actual_timesteps": 40001536
+  },
+  {
+    "id": "chevin77/s1-14x14-final7-ent001-np-s4-40m",
+    "seed": 4,
+    "grid": 14,
+    "timesteps": 40000000,
+    "horizon": 2000,
+    "entropy_start": 0.03,
+    "entropy_end": 0.001,
+    "baseline_entropy_end": 0.003,
+    "source_sha256": "59b9532b6ef9ae841e023273fb29e4164ecc83ba647ab5ad274fc61ea3ec904c",
+    "environment_implementation": "numpy_static_equivalent_v1",
+    "status": "complete",
+    "final_dirt": 0.0,
+    "depletions": 0.0,
+    "training_minutes": 218.79,
+    "actual_timesteps": 40001536
+  },
+  {
+    "id": "moochy/s1-14x14-final7-ent001-np-s9-40m",
+    "seed": 9,
+    "grid": 14,
+    "timesteps": 40000000,
+    "horizon": 2000,
+    "entropy_start": 0.03,
+    "entropy_end": 0.001,
+    "baseline_entropy_end": 0.003,
+    "source_sha256": "59b9532b6ef9ae841e023273fb29e4164ecc83ba647ab5ad274fc61ea3ec904c",
+    "environment_implementation": "numpy_static_equivalent_v1",
+    "status": "complete",
+    "final_dirt": 1.0,
+    "depletions": 0.0,
+    "training_minutes": 191.27,
+    "actual_timesteps": 40001536
+  }
+]
