@@ -1,0 +1,15 @@
+{
+  "actual_timesteps": 10000384,
+  "training_seconds": 2932.193010203,
+  "final_policy": {
+    "timesteps": 10000384,
+    "ent_coef": 0.002999999999999999,
+    "total_reward": -30787.216980674766,
+    "success_rate": 0.0,
+    "remaining_dirt": 1261.0,
+    "depletions": 31.0
+  },
+  "completed_episodes": 1000,
+  "final_train_mean": -5292.145295900001,
+  "convergence_status": "pilot; inspect the final model across the selected seeds"
+}

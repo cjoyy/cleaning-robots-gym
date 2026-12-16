@@ -1,0 +1,53 @@
+{
+  "actual_timesteps": 5001216,
+  "training_seconds": 2476.1113070910005,
+  "final_policy": {
+    "timesteps": 5001216,
+    "ent_coef": 0.002999999999999999,
+    "total_reward": -28404.85036424812,
+    "success_rate": 0.0,
+    "remaining_dirt": 1274.7114016645933,
+    "mean_normalized_dirt": 0.1958626455712404,
+    "mean_near_clean_cell_fraction": 0.661759787640898,
+    "depletions": 18.625
+  },
+  "completed_episodes": 496,
+  "final_train_mean": -10607.860891980003,
+  "final_argmax": {
+    "episodes": 20,
+    "successes": 0,
+    "success_rate": 0.0,
+    "mean_final_dirt": 1272.1617012086344,
+    "mean_normalized_dirt": 0.19569310766536252,
+    "mean_near_clean_cell_fraction": 0.6619134339774716,
+    "mean_steps": 10000.0,
+    "mean_reward": -28363.72603307253,
+    "mean_depletions": 18.75,
+    "depletion_free_success_rate": 0.0,
+    "deterministic_policy": true,
+    "policy_seed": 4242,
+    "failed_seeds": [
+      900000,
+      900001,
+      900002,
+      900003,
+      900004,
+      900005,
+      900006,
+      900007,
+      900008,
+      900009,
+      900010,
+      900011,
+      900012,
+      900013,
+      900014,
+      900015,
+      900016,
+      900017,
+      900018,
+      900019
+    ]
+  },
+  "convergence_status": "sweep; inspect final models across the selected seeds"
+}

@@ -108,6 +108,9 @@ environments on fixed 4×4 and 7×7 maps. See the
 checkpoints, and exact configurations. The following commands run the separate
 comparison utilities for the packaged environment.
 
+See the [experiment index by grid size](experiments/logs/post_final_runs/README.md)
+for development runs and the 50×50 static and dynamic sweeps.
+
 ```bash
 python scripts/algorithms/train.py --algorithms ppo a2c --seeds 12345
 python scripts/experiments/simulate.py --algorithm ppo --num_episodes 3

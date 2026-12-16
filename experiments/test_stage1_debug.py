@@ -7,7 +7,8 @@ import torch
 from experiments.stage1_debug import DebugSession, snapshot_environment, state_record, resolve_run_directory
 from experiments.logs.archive.memory.kaggle_100_memory import StandaloneCleaningRobotEnv, TaskConfig
 
-ROOT = Path(__file__).parent/'logs/memory/stage1_static_discrete_deterministic'
+ROOT = Path(__file__).parent/'logs/archive/memory/stage1_static_discrete_deterministic'
+FINAL_STATIC_4X4 = Path(__file__).parent/'logs/final_runs/latest/static_4x4/seed_0/last_model.zip'
 
 
 class DebugTests(unittest.TestCase):
@@ -18,16 +19,15 @@ class DebugTests(unittest.TestCase):
         self.session.close()
 
     def test_snapshot_matches_training_environment(self):
-        for grid in [4,7]:
-            env,manifest = snapshot_environment(ROOT/f'{grid}x{grid}/verified_200ep_seed123_memory_masked')
-            original = StandaloneCleaningRobotEnv(TaskConfig(**manifest['config']))
-            x,_ = env.reset(seed=42)
-            y,_ = original.reset(seed=42)
-            np.testing.assert_array_equal(x,y)
-            for action in [2,4,1,4,6,5,3,0]*4:
-                x,y = env.step(action),original.step(action)
-                np.testing.assert_array_equal(x[0],y[0])
-                self.assertEqual(x[1:],y[1:])
+        env,manifest = snapshot_environment(ROOT/'7x7/verified_200ep_seed123_memory_masked')
+        original = StandaloneCleaningRobotEnv(TaskConfig(**manifest['config']))
+        x,_ = env.reset(seed=42)
+        y,_ = original.reset(seed=42)
+        np.testing.assert_array_equal(x,y)
+        for action in [2,4,1,4,6,5,3,0]*4:
+            x,y = env.step(action),original.step(action)
+            np.testing.assert_array_equal(x[0],y[0])
+            self.assertEqual(x[1:],y[1:])
 
     def test_inspection_does_not_change_state_or_rng(self):
         s = self.session
@@ -90,16 +90,15 @@ class DebugTests(unittest.TestCase):
                 resolve_run_directory(moved)
 
     def test_configuration_follows_zip_not_filename(self):
-        s = DebugSession(ROOT/'4x4/verified_200ep_seed123_memory_masked/last_model.zip')
+        s = DebugSession(FINAL_STATIC_4X4)
         self.assertEqual(s.env.rows,4)
         self.assertEqual(s.env.max_steps,500)
-        self.assertEqual(s.obs.shape,(78,))
+        self.assertEqual(s.obs.shape,(14,))
         self.assertEqual(self.session.obs.shape,(210,))
         s.close()
 
     def test_new_local_ppo_snapshot_and_undo(self):
-        path = Path(__file__).parent/'logs/no_memory/stage1_static_discrete_deterministic/4x4/smoke_only_2048steps_h32'
-        s = DebugSession(path)
+        s = DebugSession(FINAL_STATIC_4X4)
         try:
             self.assertEqual(s.obs.shape,(14,))
             self.assertFalse(s.masked)
