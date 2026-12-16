@@ -102,6 +102,12 @@ untracked experiment outputs are ignored.
 
 ## Experiments
 
+The final PPO experiments in the paper's Section 4.4 use standalone training
+environments on fixed 4×4 and 7×7 maps. See the
+[final run index](experiments/logs/final_runs/README.md) for the protocol,
+checkpoints, and exact configurations. The following commands run the separate
+comparison utilities for the packaged environment.
+
 ```bash
 python scripts/algorithms/train.py --algorithms ppo a2c --seeds 12345
 python scripts/experiments/simulate.py --algorithm ppo --num_episodes 3
@@ -109,7 +115,7 @@ python scripts/analysis/aggregate_results.py --help
 python scripts/analysis/plot_comparison.py
 ```
 
-See [scripts/README.md](scripts/README.md) and [docs/experiments.md](docs/experiments.md).
+See [scripts/README.md](scripts/README.md) for the comparison utilities.
 
 ## Usage
 
@@ -119,9 +125,12 @@ See [scripts/README.md](scripts/README.md) and [docs/experiments.md](docs/experi
 | Observation Space | `Box(low, high, (14,), float32)` |
 | Create | `gymnasium.make("CleaningRobots-v0")` |
 
-For the default benchmark, `low = [0] * 12 + [-3, -3]` and
-`high = [7, 7, 100] + [5] * 9 + [3, 3]`. These bounds describe the
-observation container, not a claim that every component varies continuously.
+For the packaged default, `low = [0] * 12 + [-3, -3]` and
+`high = [1, 1, 100] + [5] * 9 + [3, 3]`. The first two features are row and
+column normalized to `[0, 1]`. The next ten features are battery and the nine
+local cell statuses. The last two features are quantized dock offsets along
+the row and column axes. The final PPO policies also use 14 features, with
+their own normalization, dock offset convention, and action indices.
 Import `cleaning_robots_gym` before creating the environment to register its ID.
 
 The package follows the same usage pattern as third-party Gymnasium libraries:
@@ -216,14 +225,14 @@ For a fixed custom map, use `mode="fixed"`, a matching `count`, and a
 Explicit candidate maps remain supported via `mode="sampled"` and `layouts`.
 Random maps are generated directly rather than enumerating every combination.
 
-The default journal configuration is unchanged. Custom dimensions/layouts are
-different task instances, not replacements for the paper's frozen benchmark.
+Custom dimensions and layouts define separate task instances from the fixed maps
+used in the final PPO experiments.
 A checkpoint trained on the benchmark is not guaranteed to generalize to them:
 coordinate normalization, navigation distances, and battery requirements change.
 Grid layout belongs to the simulator state; the local observation is not a full
 map. Describe any randomized-layout distribution explicitly in research reports.
 
-`CleaningRobots-v0` uses the 7x7 benchmark parameters defined in
+`CleaningRobots-v0` uses the packaged 7×7 defaults defined in
 `cleaning_robots_gym/envs/common/defaults.py`.
 Like BlueSky-Gym, benchmark defaults live in environment source code. External
 YAML configurations can still be passed explicitly using `config_path`.

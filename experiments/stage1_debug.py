@@ -68,7 +68,7 @@ def resolve_run_directory(model_path, run_dir=None):
 
 
 def snapshot_environment(run_dir):
-    """Load only the two environment definitions, never the training entrypoint.
+    """Load the environment definitions without running the training entrypoint.
 
     Snapshots are executable Python from a local experiment and must be trusted
     just like the checkpoint. Hash verification detects accidental source drift.
@@ -76,16 +76,21 @@ def snapshot_environment(run_dir):
     folder = Path(run_dir)
     manifest = read_json(folder/'manifest.json')
     source = (folder/'source_snapshot.py').read_bytes()
+    expected_digest = manifest.get('source_sha256')
     digest = hashlib.sha256(source).hexdigest()
-    if digest != manifest.get('source_sha256'):
-        raise ValueError('Source snapshot hash mismatch; cannot verify training environment')
+    if digest != expected_digest:
+        # Git can check out a Kaggle snapshot with CRLF on Windows.
+        source = source.replace(b'\r\n', b'\n')
+        digest = hashlib.sha256(source).hexdigest()
+        if digest != expected_digest:
+            raise ValueError('Source snapshot hash mismatch; cannot verify training environment')
     tree = ast.parse(source.decode('utf-8-sig'))
     env_class = manifest.get('environment_class','StandaloneCleaningRobotEnv')
     if env_class not in ('StandaloneCleaningRobotEnv','ContinuousCleaningEnv'):
         raise ValueError('Unsupported environment class in manifest')
     definitions = [n for n in tree.body if isinstance(n,ast.ClassDef)
-                   and n.name in ('TaskConfig',env_class)]
-    if len(definitions) != 2:
+                   and n.name in ('TaskConfig', env_class, 'ArrayDirt')]
+    if not {'TaskConfig', env_class}.issubset(n.name for n in definitions):
         raise ValueError('Snapshot does not contain the supported stage-1 environment')
     module_name = '_cleaning_stage1_'+digest
     if module_name not in sys.modules:

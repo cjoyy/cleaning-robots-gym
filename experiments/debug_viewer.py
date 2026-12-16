@@ -191,12 +191,19 @@ class ExperimentViewer:
     def draw(self):
         c,e = self.canvas,self.session.env
         c.delete('all')
-        size = max(12,min((c.winfo_width()-50)/e.cols,(c.winfo_height()-50)/e.rows))
+        if c.winfo_width() <= 50 or c.winfo_height() <= 50:
+            return
+        size = min((c.winfo_width()-50)/e.cols,(c.winfo_height()-50)/e.rows)
         self.grid_geometry = (30,30,size)
         observed = getattr(e,'observed',{p for p in e.cells if max(abs(p[0]-e.pos[0]),abs(p[1]-e.pos[1]))<=1})
+        tick_interval = 5 if size < 16 else 1
         for i in range(1,e.rows+1):
-            c.create_text(15,30+(i-.5)*size,text=str(i))
-            c.create_text(30+(i-.5)*size,15,text=str(i))
+            if i == 1 or i % tick_interval == 0:
+                c.create_text(15,30+(i-.5)*size,text=str(i))
+        for i in range(1,e.cols+1):
+            if i == 1 or i % tick_interval == 0:
+                c.create_text(30+(i-.5)*size,15,text=str(i))
+        inset = min(2,size*.15)
         for r,col in e.cells:
             p = (r,col)
             visible = abs(r-e.pos[0])<=1 and abs(col-e.pos[1])<=1
@@ -206,7 +213,7 @@ class ExperimentViewer:
             x,y = 30+(col-1)*size,30+(r-1)*size
             level = e._category(value) if hasattr(e,'_category') else int(round(value))
             kind = 'unknown' if unknown else 'obstacle' if obstacle else 'dock' if p==e.dock else str(level)
-            self.draw_symbol(c,x+2,y+2,size-4,kind,robot=p==e.pos,
+            self.draw_symbol(c,x+inset,y+inset,size-2*inset,kind,robot=p==e.pos,
                              intensity=float(value)/getattr(e.config,'dmax',3.) if kind in ('0','1','2','3') else None)
             c.create_rectangle(x+1,y+1,x+size-1,y+size-1,outline='#2878c4' if visible else '#c6d0de',width=3 if visible else 1)
 
@@ -230,7 +237,7 @@ class ExperimentViewer:
                 color = '#%02x%02x%02x' % tuple(round(v*(1-alpha)) for v in background)
                 points = ((.25,.28),(.65,.65),(.72,.25),(.32,.72),(.48,.46),(.78,.48),(.18,.51),(.52,.20),(.53,.80),(.83,.80))
                 for px,py in points:
-                    r = max(2,size*.045)
+                    r = max(.5,min(2,size*.16),size*.045)
                     cx,cy = x+size*px,y+size*py
                     canvas.create_oval(cx-r,cy-r,cx+r,cy+r,fill=color,outline='')
         elif kind == 'obstacle':
