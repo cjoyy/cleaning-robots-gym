@@ -1,5 +1,12 @@
 # Indeks eksperimen menurut ukuran grid
 
+[Konfigurasi PPO dan protokol reproduksi antaralgoritma](BENCHMARK_CONFIGS.md)
+mencatat status, hyperparameter, dan sumber per ukuran grid.
+
+[Lima notebook benchmark Joy](../../kaggle/joy_benchmark/) dan
+[audit konfigurasi runner](../../joy_benchmark/README.md) mencakup static dan
+dynamic pada 7×7, 14×14, 20×20, 25×25, 40×40, dan 50×50.
+
 | Grid | Eksperimen |
 |---|---|
 | [3×3](3x3/README.md) | Sweep reward dan biaya gerak |

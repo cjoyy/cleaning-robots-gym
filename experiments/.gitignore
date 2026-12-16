@@ -3,6 +3,7 @@
 **/*.pyc
 **/*.png
 **/*.ipynb
+!kaggle/joy_benchmark/*.ipynb
 **/*.npz
 **/*.pth
 **/*.pt
