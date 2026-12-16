@@ -72,14 +72,23 @@ def inputs():
                           for target in node.targets))
     small_layout = tuple(sorted(ast.literal_eval(layout.orelse.body)))
     layout14 = tuple(sorted(ast.literal_eval(layout.orelse.orelse)))
-    obstacles = {grid: layout14 if grid == 14 else small_layout for grid in GRIDS}
+    # Joy's 14x14 and 20x20 runs map each 7x7 obstacle cell to the matching block of the larger grid
+    # (area-preserving partition, see experiments/prepare_stage1_20x20_numpy_3seed.py).
+    # 25x25 extends the same rule; no archived run exists for it.
+    def block_layout(grid):
+        return tuple(sorted((row, column) for r, c in small_layout
+                            for row in range((r - 1) * grid // 7 + 1, r * grid // 7 + 1)
+                            for column in range((c - 1) * grid // 7 + 1, c * grid // 7 + 1)))
+
+    assert block_layout(14) == layout14
+    obstacles = {grid: block_layout(grid) if grid in (14, 20, 25) else small_layout for grid in GRIDS}
     standard = dict(n_steps=256, batch_size=256, n_epochs=4, clip_range=.1, target_kl=.01,
                     max_grad_norm=.5, gamma=.995, gae_lambda=.995, vf_coef=.5,
                     learning_rate=1e-4, final_learning_rate=1e-6, ent_coef=.03, final_ent_coef=.003)
 
     def profile(task, env, timesteps, interval, provenance, validation=32, final=100, **ppo):
         return dict(task=task, environment=env, timesteps=timesteps, eval_interval=interval,
-                    validation_episodes=validation, final_episodes=final, n_envs=8,
+                    validation_episodes=validation, final_episodes=final, n_envs=8, checkpoint_interval=10_000_000,
                     reward_scale=.01, ppo={**standard, **ppo}, provenance=provenance)
 
     profiles = {}
@@ -88,20 +97,20 @@ def inputs():
         profiles[f'7:{stage}'] = profile(latest['config'], f'{stage}7', 10_000_000, 50_000,
                                         f'7x7 latest {stage}')
     static = profiles['7:static']['task']
-    for grid, budget, horizon, energy in ((14, 8_000_000, 2000, .25),
-                                          (20, 16_000_000, 4000, .1225),
-                                          (25, 26_000_000, 6500, .0784)):
+    for grid, budget, horizon, energy in ((14, 40_000_000, 2000, .25),
+                                          (20, 40_000_000, 4000, .1225),
+                                          (25, 40_000_000, 6500, .0784)):
         task = dict(static, grid_size=grid, max_steps=horizon, replay_probability=0.,
                     move_energy=[energy] * 2, clean_energy=[2 * energy] * 2,
                     stay_energy=[round(.1 * energy, 8)] * 2)
-        profiles[f'{grid}:static'] = profile(task, 'static_large', budget, 50_000,
-            'Retrain energy-scaled in Joy report. Layout assumed from 14x14 Colab or 7x7 latest.')
+        profiles[f'{grid}:static'] = profile(task, 'static_large', budget, 1_000_000,
+            'Joy energy-scaled retrain: 14x14 and 20x20 follow archived 40M runs; 25x25 uses 40M and the same layout rule.')
 
     profiles['14:dynamic'] = profile(read_json(DYNAMIC_14 / 'task.json'), 'dynamic14',
-                                    20_000_000, 1_000_000, 'Joy Colab 14x14 eval1m')
+                                    40_000_000, 1_000_000, 'Joy Colab 14x14 eval1m (budget raised to 40M)')
     dynamic = profiles['7:dynamic']['task']
-    for grid, budget, horizon in ((20, 16_000_000, 4000), (25, 26_000_000, 6500),
-                                  (40, 10_000_000, 10000)):
+    for grid, budget, horizon in ((20, 40_000_000, 4000), (25, 40_000_000, 6500),
+                                  (40, 40_000_000, 10000)):
         factor = (7 / grid) ** 2
         cells = grid ** 2 - len(obstacles[grid]) - 1
         task = dict(dynamic, grid_size=grid, max_steps=horizon,
@@ -116,11 +125,11 @@ def inputs():
     # warm-starting did not improve the result. 40x40 has no archived scratch run and reuses this recipe.
     scratch = read_json(SCRATCH_50 / 'task.json')
     for grid in (40, 50):
-        profiles[f'{grid}:static'] = profile(dict(scratch, grid_size=grid), 'static_large', 10_000_000,
-            1_000_000, 'Original from-scratch 50x50 baseline (archive s1-50x50-discharge1p0-s0-10m)'
+        profiles[f'{grid}:static'] = profile(dict(scratch, grid_size=grid), 'static_large', 40_000_000,
+            1_000_000, 'Original from-scratch 50x50 baseline (archive s1-50x50-discharge1p0-s0-10m, budget raised to 40M)'
             + ('; grid size changed to 40.' if grid == 40 else '.'))
     profiles['50:dynamic'] = profile(read_json(DYNAMIC_50 / 'task.json'), 'dynamic50',
-                                    10_000_000, 1_000_000, 'Joy 50x50 discharge 1.0 archive')
+                                    40_000_000, 1_000_000, 'Joy 50x50 discharge 1.0 archive (budget raised to 40M)')
     return profiles, sources, references, obstacles
 
 
@@ -161,8 +170,8 @@ WORKDIR = Path("/kaggle/working") if Path("/kaggle/working").is_dir() else Path.
              'Pilih ukuran grid, stage, seed, dan tag. Setiap seed memakai model baru. '
              'Notebook menyimpan manifest, kurva reward, hasil argmax, dan model akhir di `joy_benchmark/`. '
              'Gunakan Kaggle CPU dan pilih **Save & Run All**. Instalasi versi paket memerlukan internet bila versinya berbeda.\n\n'
-             'Konfigurasi 20×20, 25×25, dan 40×40 dynamic merupakan baseline baru. Layout retrain static 14×14, '
-             '20×20, dan 25×25 mengikuti asumsi yang tercatat di manifest. '
+             'Konfigurasi 20×20, 25×25, dan 40×40 dynamic merupakan baseline baru. Layout 14×14, 20×20, dan 25×25 '
+             'memakai aturan blok area-preserving Joy; run 25×25 tidak ada di arsip. '
              'Detail keputusan dan batas reproduksi ada di `experiments/joy_benchmark/README.md`.')),
         ('dependencies', nbf.v4.new_code_cell(dependency_code)),
         ('settings', nbf.v4.new_code_cell(config_cell)),

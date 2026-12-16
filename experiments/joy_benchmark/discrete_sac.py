@@ -96,6 +96,7 @@ class DiscreteSAC:
             if self.num_timesteps >= self.settings['learning_starts']:
                 self.update()
             logger.evaluate_if_due(self)
+            logger.checkpoint_if_due(self)
 
     def save(self, path):
         torch.save({'actor': self.actor.state_dict(), 'critics': self.critics.state_dict(),

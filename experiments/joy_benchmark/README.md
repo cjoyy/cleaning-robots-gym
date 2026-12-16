@@ -11,11 +11,20 @@ aksi diskret `N, S, E, W, Clean, Charge, Stay`.
 | Grid | Static · timestep / horizon | Dynamic · timestep / horizon |
 |---|---|---|
 | 7×7 | 10 juta / 500 · snapshot latest | 10 juta / 500 · snapshot latest |
-| 14×14 | 8 juta / 2.000 · retrain energi rendah pada laporan Joy | 20 juta / 2.000 · Colab `eval1m` |
-| 20×20 | 16 juta / 4.000 · retrain pada laporan Joy | 16 juta / 4.000 · konfigurasi baru |
-| 25×25 | 26 juta / 6.500 · retrain pada laporan Joy | 26 juta / 6.500 · konfigurasi baru |
-| 40×40 | 10 juta / 10.000 · resep baseline awal 50×50 dari nol | 10 juta / 10.000 · konfigurasi baru |
-| 50×50 | 10 juta / 10.000 · baseline awal dari nol (`s1-50x50-discharge1p0-s0-10m`) | 10 juta / 10.000 · arsip `discharge1p0` |
+| 14×14 | 40 juta / 2.000 · baseline arsip Joy, energi rendah | 40 juta / 2.000 · Colab `eval1m` |
+| 20×20 | 40 juta / 4.000 · baseline arsip Joy, energi rendah | 40 juta / 4.000 · konfigurasi baru |
+| 25×25 | 40 juta / 6.500 · layout perluasan aturan 14×14 dan 20×20 | 40 juta / 6.500 · konfigurasi baru |
+| 40×40 | 40 juta / 10.000 · resep baseline awal 50×50 dari nol | 40 juta / 10.000 · konfigurasi baru |
+| 50×50 | 40 juta / 10.000 · baseline awal dari nol (`s1-50x50-discharge1p0-s0-10m`) | 40 juta / 10.000 · arsip `discharge1p0` |
+
+Semua grid selain 7×7 memakai budget 40 juta timestep per seed; 7×7 tetap 10
+juta. Bobot disimpan setiap 10 juta timestep sebagai `checkpoint_10m`,
+`checkpoint_20m`, `checkpoint_30m`, dan `checkpoint_40m` (`.zip` untuk PPO,
+TRPO, DQN, A2C dan `.pt` untuk SAC), selain `last_model`. Pada 7×7 hanya
+`checkpoint_10m` yang ada dan sama dengan `last_model`. `checkpoints.json`
+mencatat timestep aktual tiap file; PPO menuntaskan rollout terakhir, sehingga
+nilainya sedikit di atas kelipatan 10 juta. Kurva dan metrik evaluasi berkala
+tetap tersimpan di `policy_eval.csv`.
 
 Nilai dasar reward Joy memakai penalti `remaining` dengan `alpha_global=20`,
 `alpha_clean=15`, biaya Move/Clean/Charge/Stay `0.005/0.1/0.05/0`, dan biaya
@@ -24,24 +33,27 @@ away-charge `5`, serta relokasi `60`. Semua algoritma menerima reward dengan ska
 reward dan evaluasi memakai satuan reward mentah. Profil ini memakai kapasitas
 baterai `100` dan seed peta `2026`.
 
-- **Static 14×14, 20×20, 25×25.** Berdasarkan tabel retrain pada
-  `Experiment_Report_Static_and_Dynamic_Cleaning.odt` dan konfirmasi Joy,
-  nilai dasar PPO dan reward mengikuti 7×7 latest. Energi Move/Clean/Stay
-  masing-masing `0.25/0.50/0.025`, `0.1225/0.245/0.01225`, dan
-  `0.0784/0.1568/0.00784`. Manifest batch static belum tersedia. Untuk layout,
-  14×14 memakai koordinat obstacle Colab 14×14. Untuk 20×20 dan 25×25,
-  lima koordinat 7×7 latest dipertahankan di grid yang diperbesar. Ini
-  asumsi layout, sehingga hasil baru tidak langsung setara dengan angka
-  historis. Batch 14×14 static 40 juta di laporan merupakan run lain.
-- **Dynamic 20×20, 25×25, 40×40.** Ketiganya memakai lima koordinat
-  obstacle 7×7 latest, move success `0.9`, dan batas energi Move/Clean/Stay
+- **Static 14×14, 20×20, 25×25.** Nilai dasar PPO dan reward mengikuti 7×7
+  latest. Energi Move/Clean/Stay masing-masing `0.25/0.50/0.025`,
+  `0.1225/0.245/0.01225`, dan `0.0784/0.1568/0.00784`. Run 14×14 dan 20×20
+  mengikuti baseline arsip Joy (`s1-14x14-final7-ent003-np-s0-40m` dan
+  `s1-20x20-final7-ent003-np-s0-40m`): 40 juta timestep, horizon 2.000 dan
+  4.000. Layout memakai aturan *area-preserving* Joy: setiap obstacle 7×7
+  menjadi blok pada grid besar. Dirt awal yang dihasilkan 157, 341, dan 534
+  untuk 14×14, 20×20, dan 25×25, sama dengan angka di laporan. Run 25×25 tidak
+  ada di arsip. Horizon 6.500 berasal dari tabel laporan, budget disamakan
+  40 juta, dan layout memperluas aturan yang sama. Batch 14×14 static 40 juta di
+  laporan lama dan retrain 8 juta adalah run berbeda.
+- **Dynamic 20×20, 25×25, 40×40.** Layout 20×20 dan 25×25 memakai
+  aturan blok yang sama dengan static. Layout 40×40 memakai lima obstacle 7×7
+  latest. Move success `0.9`, dan batas energi Move/Clean/Stay
   7×7 dikali `(7/grid)^2`. Peluang spawn `0.01 × 43 / N_cleanable` mengikuti
-  cara penskalaan pada dynamic 50×50. Charge tetap `U(4.5,5.5)`. Budget 20×20
-  dan 25×25 mengikuti retrain static. Budget 40×40 mengikuti dynamic 50×50.
+  cara penskalaan pada dynamic 50×50. Charge tetap `U(4.5,5.5)`. Budget semua
+  grid dynamic selain 7×7 adalah 40 juta.
   Spawn memakai sampling vektor dari runner Colab Joy. Peluang per sel sama
   dengan rumus di atas, dengan urutan pengambilan angka acak yang berbeda.
 - **Static 40×40 dan 50×50.** Mengikuti baseline awal 50×50 dari nol
-  (`s1-50x50-discharge1p0-s0-10m`): 10 juta timestep, horizon 10.000, lima
+  (`s1-50x50-discharge1p0-s0-10m`): 40 juta timestep (baseline awal 10 juta), horizon 10.000, lima
   obstacle, energi Move/Clean/Stay `0.01/0.02/0.001`, `alpha_global=20`, dan
   hyperparameter PPO yang sama dengan 7×7 latest. Konfigurasi warm-start
   (1 epoch, clip 0.05, LR `3e-6 → 3e-7`, `alpha_global=40`) tidak dipakai karena

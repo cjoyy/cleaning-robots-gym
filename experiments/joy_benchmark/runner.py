@@ -44,7 +44,8 @@ def profile_for(grid, stage, smoke):
     profile = deepcopy(PROFILES[f'{grid}:{stage}'])
     if smoke:
         profile['task']['max_steps'] = 12
-        profile.update(timesteps=2048, eval_interval=1024, validation_episodes=1, final_episodes=2)
+        profile.update(timesteps=2048, eval_interval=1024, checkpoint_interval=1024,
+                       validation_episodes=1, final_episodes=2)
     return profile
 
 
@@ -115,13 +116,16 @@ def encode_numpy(value):
 
 
 class TrainingLog(BaseCallback):
-    def __init__(self, output, evaluate, interval, budget, entropy):
+    def __init__(self, output, evaluate, interval, budget, entropy, checkpoint_interval, extension):
         super().__init__()
         self.output = output
         self.run_evaluation = evaluate
         self.interval = self.next_eval = interval
         self.budget = budget
         self.entropy = entropy
+        self.checkpoint_interval = self.next_checkpoint = checkpoint_interval
+        self.extension = extension
+        self.checkpoints = []
         self.window = deque(maxlen=100)
         self.episode_count = 0
         self.history = []
@@ -149,11 +153,24 @@ class TrainingLog(BaseCallback):
             self.evaluate(model)
             self.next_eval = (model.num_timesteps // self.interval + 1) * self.interval
 
+    def save_checkpoint(self, model, milestone):
+        label = f'{milestone // 1_000_000}m' if milestone % 1_000_000 == 0 else str(milestone)
+        name = f'checkpoint_{label}{self.extension}'
+        model.save(self.output / name)
+        self.checkpoints.append(dict(file=name, milestone=milestone, timesteps=model.num_timesteps))
+        (self.output / 'checkpoints.json').write_text(json.dumps(self.checkpoints, indent=2), encoding='utf-8')
+
+    def checkpoint_if_due(self, model):
+        while model.num_timesteps >= self.next_checkpoint and self.next_checkpoint <= self.budget:
+            self.save_checkpoint(model, self.next_checkpoint)
+            self.next_checkpoint += self.checkpoint_interval
+
     def _on_training_start(self):
         self.evaluate(self.model)
 
     def _on_rollout_start(self):
         self.evaluate_if_due(self.model)
+        self.checkpoint_if_due(self.model)
 
     def _on_rollout_end(self):
         if self.entropy is not None:
@@ -215,7 +232,9 @@ def train_seed(algorithm, grid, stage, seed, profile, output, smoke):
         return environment.evaluate_model(model, config, validation_seeds)
 
     entropy = (settings['ent_coef'], settings['final_ent_coef']) if algorithm == 'PPO' else None
-    log = TrainingLog(output, validation, profile['eval_interval'], profile['timesteps'], entropy)
+    extension = '.pt' if algorithm == 'SAC' else '.zip'
+    log = TrainingLog(output, validation, profile['eval_interval'], profile['timesteps'], entropy,
+                      profile['checkpoint_interval'], extension)
     try:
         started = time.perf_counter()
         model = create_model(algorithm, env, seed, settings)
@@ -223,6 +242,7 @@ def train_seed(algorithm, grid, stage, seed, profile, output, smoke):
             model.learn(profile['timesteps'], log)
         else:
             model.learn(total_timesteps=profile['timesteps'], callback=log)
+        log.checkpoint_if_due(model)
         log.evaluate(model)
         metrics, rows = environment.evaluate_model(model, config, final_seeds)
         write_csv(output / 'final_argmax_eval.csv', rows)
