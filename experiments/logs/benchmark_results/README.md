@@ -23,8 +23,10 @@ Hasil evaluasi dari run Kaggle notebook `experiments/kaggle/joy_benchmark/*.ipyn
 | `runs/` | `manifest.json`, `results.json`, `policy_eval.csv`, `final_argmax_eval.csv`, `checkpoints.json` per run. `runs/index.csv` mendaftar semua run. |
 | `scripts/` | Skrip yang dipakai (unduh, evaluasi, grafik). Path lokal diganti `<REPO>` dan `<SCRATCH>`, jadi sesuaikan sebelum dijalankan ulang. |
 
-Tidak disertakan karena ukuran: bobot model (`*.zip`) dan `learning_curve.csv` mentah per seed.
-Keduanya ada di output Kaggle tiap run. Kolom `sumber` (S01, S02, ...) adalah kode akun Kaggle
+Bobot model ikut disimpan per run di `runs/<ALGO>/<grid>/seed_<n>__<sumber>/`: `checkpoint_10m.zip`, `checkpoint_20m.zip`,
+`checkpoint_30m.zip`, `checkpoint_40m.zip`, dan `last_model.zip` (7x7: `checkpoint_10m.zip` dan `last_model.zip`). Total sekitar 415 MB.
+Model PPO dimuat dengan `PPO.load(path, device='cpu', custom_objects={'learning_rate': 0.0, 'lr_schedule': lambda _: 0.0, 'clip_range': lambda _: 0.2})`
+bila Python berbeda dari training (3.13). `learning_curve.csv` mentah per seed tidak disertakan karena ukuran; ada di output Kaggle tiap run. Kolom `sumber` (S01, S02, ...) adalah kode akun Kaggle
 yang menjalankan seed tersebut; pemetaannya tidak disimpan di repo.
 
 ## Catatan data

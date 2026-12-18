@@ -9,3 +9,4 @@
 **/*.pt
 **/*.kaggle-partial
 !logs/benchmark_results/figures/*.png
+!logs/benchmark_results/runs/**/*.zip
