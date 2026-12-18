@@ -1,0 +1,20 @@
+{
+  "actual_timesteps": 40001536,
+  "final_argmax": {
+    "episodes": 1,
+    "successes": 0,
+    "success_rate": 0.0,
+    "mean_final_dirt": 4.0,
+    "mean_steps": 6500.0,
+    "mean_reward": -979.0293559929752,
+    "mean_depletions": 0.0,
+    "depletion_free_success_rate": 0.0,
+    "deterministic_policy": true,
+    "policy_seed": 4242,
+    "failed_seeds": [
+      2026
+    ]
+  },
+  "completed_episodes": 6152,
+  "training_seconds": 24372.122577654
+}

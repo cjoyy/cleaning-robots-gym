@@ -1,0 +1,22 @@
+[
+  {
+    "file": "checkpoint_10m.zip",
+    "milestone": 10000000,
+    "timesteps": 10000384
+  },
+  {
+    "file": "checkpoint_20m.zip",
+    "milestone": 20000000,
+    "timesteps": 20000768
+  },
+  {
+    "file": "checkpoint_30m.zip",
+    "milestone": 30000000,
+    "timesteps": 30001152
+  },
+  {
+    "file": "checkpoint_40m.zip",
+    "milestone": 40000000,
+    "timesteps": 40001536
+  }
+]

@@ -1,0 +1,202 @@
+{
+  "algorithm": "DQN",
+  "task": "continuing_cleanliness",
+  "grid": 40,
+  "stage": "static",
+  "device": "cpu",
+  "torch_threads": 1,
+  "environment_class": "StandaloneCleaningRobotEnv",
+  "training_seed": 8,
+  "arguments": {
+    "seed": 8,
+    "timesteps": 40000000
+  },
+  "config": {
+    "map_seed": 2026,
+    "grid_size": 40,
+    "max_steps": 10000,
+    "dmax": 3.0,
+    "capacity": 100.0,
+    "movement_success_probability": 1.0,
+    "move_energy": [
+      0.01,
+      0.01
+    ],
+    "clean_energy": [
+      0.02,
+      0.02
+    ],
+    "stay_energy": [
+      0.001,
+      0.001
+    ],
+    "charge_gain": [
+      5.0,
+      5.0
+    ],
+    "cleaning_amount": [
+      1.0,
+      1.0
+    ],
+    "dirt_increment": [
+      0.0,
+      0.0
+    ],
+    "dirt_weights": [
+      1.0,
+      0.6,
+      0.3,
+      0.0
+    ],
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "initial_dirt_probs": [
+      0.45,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "move_cost": 0.005,
+    "blocked_move_penalty": 0.0,
+    "stay_cost": 0.0,
+    "clean_cost": 0.1,
+    "alpha_clean": 15.0,
+    "waste_penalty": 2.0,
+    "dock_clean_penalty": 2.0,
+    "charge_cost": 0.05,
+    "full_charge_penalty": 2.0,
+    "away_charge_penalty": 5.0,
+    "relocation_cost": 60.0,
+    "alpha_global": 20.0,
+    "reward_mode": "remaining",
+    "remaining_exponent": 1.0,
+    "global_completion_bonus": 0.0,
+    "observation_mode": "local",
+    "stagnation_beta": 0.0,
+    "stagnation_cap": 50,
+    "near_clean_fraction": 0.05
+  },
+  "hyperparameters": {
+    "learning_rate": 0.0001,
+    "buffer_size": 100000,
+    "learning_starts": 1000,
+    "batch_size": 128,
+    "exploration_initial_eps": 1.0,
+    "exploration_final_eps": 0.05,
+    "exploration_fraction": 0.1,
+    "tau": 0.005,
+    "target_update_interval": 1000,
+    "train_freq": 4,
+    "gradient_steps": 1,
+    "max_grad_norm": 10.0,
+    "gamma": 0.995
+  },
+  "training_from_scratch": true,
+  "environment_source": "experiments/kaggle/s1-50-a40-e005-r1024-seed3/train.py",
+  "source_sha256": "0cd43ca5500ef615366f7ed0b9c9d7c584e4fb17f089add326693ea6153ab61d",
+  "benchmark_profile": {
+    "task": {
+      "map_seed": 2026,
+      "grid_size": 40,
+      "max_steps": 10000,
+      "dmax": 3.0,
+      "capacity": 100.0,
+      "movement_success_probability": 1.0,
+      "move_energy": [
+        0.01,
+        0.01
+      ],
+      "clean_energy": [
+        0.02,
+        0.02
+      ],
+      "stay_energy": [
+        0.001,
+        0.001
+      ],
+      "charge_gain": [
+        5.0,
+        5.0
+      ],
+      "cleaning_amount": [
+        1.0,
+        1.0
+      ],
+      "dirt_increment": [
+        0.0,
+        0.0
+      ],
+      "dirt_weights": [
+        1.0,
+        0.6,
+        0.3,
+        0.0
+      ],
+      "initial_battery": [
+        100.0,
+        100.0
+      ],
+      "initial_dirt_probs": [
+        0.45,
+        0.25,
+        0.2,
+        0.1
+      ],
+      "move_cost": 0.005,
+      "blocked_move_penalty": 0.0,
+      "stay_cost": 0.0,
+      "clean_cost": 0.1,
+      "alpha_clean": 15.0,
+      "waste_penalty": 2.0,
+      "dock_clean_penalty": 2.0,
+      "charge_cost": 0.05,
+      "full_charge_penalty": 2.0,
+      "away_charge_penalty": 5.0,
+      "relocation_cost": 60.0,
+      "alpha_global": 20.0,
+      "reward_mode": "remaining",
+      "remaining_exponent": 1.0,
+      "global_completion_bonus": 0.0,
+      "observation_mode": "local",
+      "stagnation_beta": 0.0,
+      "stagnation_cap": 50,
+      "near_clean_fraction": 0.05
+    },
+    "environment": "static_large",
+    "timesteps": 40000000,
+    "eval_interval": 1000000,
+    "validation_episodes": 32,
+    "final_episodes": 100,
+    "n_envs": 8,
+    "checkpoint_interval": 10000000,
+    "reward_scale": 0.01,
+    "ppo": {
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 4,
+      "clip_range": 0.1,
+      "target_kl": 0.01,
+      "max_grad_norm": 0.5,
+      "gamma": 0.995,
+      "gae_lambda": 0.995,
+      "vf_coef": 0.5,
+      "learning_rate": 0.0001,
+      "final_learning_rate": 1e-06,
+      "ent_coef": 0.03,
+      "final_ent_coef": 0.003
+    },
+    "provenance": "Original from-scratch 50x50 baseline (archive s1-50x50-discharge1p0-s0-10m, budget raised to 40M); grid size changed to 40."
+  },
+  "smoke_test": false,
+  "selection": "last_model",
+  "versions": {
+    "python": "3.13.18",
+    "gymnasium": "1.2.0",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cpu",
+    "stable_baselines3": "2.9.2",
+    "sb3_contrib": "2.9.2"
+  }
+}

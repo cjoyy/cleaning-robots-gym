@@ -1,0 +1,2 @@
+seed,initial_dirt,final_dirt,success,steps,reward,depletions,bumps,invalid_actions,last_clean_step,N,S,E,W,Clean,Charge,Stay
+2026,341.0,9.0,False,4000,-1332.5571280603992,2,0,0,1964,297,329,375,336,332,38,2293
