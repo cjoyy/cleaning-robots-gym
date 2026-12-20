@@ -1,0 +1,54 @@
+{
+  "actual_timesteps": 40001536,
+  "final_argmax": {
+    "episodes": 20,
+    "successes": 0,
+    "success_rate": 0.0,
+    "mean_final_dirt": 346.6,
+    "mean_steps": 4000.0,
+    "mean_reward": -52720.292281818794,
+    "mean_depletions": 0.0,
+    "depletion_free_success_rate": 0.0,
+    "deterministic_policy": true,
+    "policy_seed": 4242,
+    "failed_seeds": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040,
+      2041,
+      2042,
+      2043,
+      2044,
+      2045
+    ]
+  },
+  "completed_episodes": 10000,
+  "training_seconds": 12132.405245495,
+  "final_argmax_full_battery": {
+    "episodes": 1,
+    "successes": 0,
+    "success_rate": 0.0,
+    "mean_final_dirt": 270.0,
+    "mean_steps": 4000.0,
+    "mean_reward": -46960.69530048837,
+    "mean_depletions": 0.0,
+    "depletion_free_success_rate": 0.0,
+    "deterministic_policy": true,
+    "policy_seed": 4242,
+    "failed_seeds": [
+      2026
+    ]
+  }
+}

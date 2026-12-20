@@ -10,3 +10,7 @@
 **/*.kaggle-partial
 !logs/benchmark_results/figures/*.png
 !logs/benchmark_results/runs/**/*.zip
+
+# Bobot model dan gambar hasil benchmark v2 (dilacak git)
+!logs/benchmark_results_v2/figures/*.png
+!logs/benchmark_results_v2/runs/**/*.zip
