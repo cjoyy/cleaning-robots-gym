@@ -40,8 +40,16 @@ ALGORITHM_SETTINGS = {
 }
 
 
-def profile_for(grid, stage, smoke):
+def profile_for(grid, stage, smoke, initial_battery=None):
     profile = deepcopy(PROFILES[f'{grid}:{stage}'])
+    if initial_battery is not None:
+        # Only the static 14x14-50x50 environment supports an initial-battery range override.
+        if profile['environment'] != 'static_large':
+            raise ValueError('INITIAL_BATTERY hanya untuk static 14x14 sampai 50x50.')
+        low, high = (float(value) for value in initial_battery)
+        if not 0 <= low <= high <= profile['task']['capacity']:
+            raise ValueError('INITIAL_BATTERY harus (rendah, tinggi) dengan 0 <= rendah <= tinggi <= kapasitas.')
+        profile['task']['initial_battery'] = [low, high]
     if smoke:
         profile['task']['max_steps'] = 12
         profile.update(timesteps=2048, eval_interval=1024, checkpoint_interval=1024,
@@ -227,6 +235,12 @@ def train_seed(algorithm, grid, stage, seed, profile, output, smoke):
     env.seed(seed)
     validation_seeds = [config.map_seed] if stage == 'static' else range(90_000, 90_000 + profile['validation_episodes'])
     final_seeds = [config.map_seed] if stage == 'static' else range(1_000_000, 1_000_000 + profile['final_episodes'])
+    # The static dirt map is fixed by map_seed; the reset seed only draws the initial battery. With a random
+    # initial battery, evaluate several draws (5 validation, 20 final) and also once with a full battery.
+    random_start = stage == 'static' and config.initial_battery[0] != config.initial_battery[1]
+    if random_start:
+        validation_seeds = [config.map_seed + index for index in range(1 if smoke else 5)]
+        final_seeds = [config.map_seed + index for index in range(2 if smoke else 20)]
 
     def validation(model):
         return environment.evaluate_model(model, config, validation_seeds)
@@ -246,9 +260,17 @@ def train_seed(algorithm, grid, stage, seed, profile, output, smoke):
         log.evaluate(model)
         metrics, rows = environment.evaluate_model(model, config, final_seeds)
         write_csv(output / 'final_argmax_eval.csv', rows)
+        full_battery = None
+        if random_start:
+            full_config = environment.TaskConfig(**{**profile['task'],
+                                                    'initial_battery': [config.capacity, config.capacity]})
+            full_battery, full_rows = environment.evaluate_model(model, full_config, [config.map_seed])
+            write_csv(output / 'final_argmax_full_battery_eval.csv', full_rows)
         model.save(output / ('last_model.pt' if algorithm == 'SAC' else 'last_model.zip'))
         results = dict(actual_timesteps=model.num_timesteps, final_argmax=metrics,
                        completed_episodes=log.episode_count, training_seconds=time.perf_counter() - started)
+        if full_battery is not None:
+            results['final_argmax_full_battery'] = full_battery
         (output / 'results.json').write_text(
             json.dumps(results, indent=2, allow_nan=False, default=encode_numpy), encoding='utf-8')
         return results
@@ -257,12 +279,12 @@ def train_seed(algorithm, grid, stage, seed, profile, output, smoke):
         env.close()
 
 
-def run_selected(algorithm, grid, stage, seeds, workdir, tag, smoke=False):
+def run_selected(algorithm, grid, stage, seeds, workdir, tag, smoke=False, initial_battery=None):
     if not seeds or any(type(seed) is not int or seed < 0 for seed in seeds) or len(seeds) != len(set(seeds)):
         raise ValueError('SEEDS harus berisi bilangan bulat nonnegatif yang unik.')
     if not tag or any(char not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for char in tag):
         raise ValueError('RUN_TAG hanya boleh berisi huruf, angka, tanda hubung, atau garis bawah.')
-    profile = profile_for(grid, stage, smoke)
+    profile = profile_for(grid, stage, smoke, initial_battery)
     root = Path(workdir) / 'joy_benchmark' / algorithm.lower() / f'{grid}x{grid}' / stage
     if smoke:
         tag += '_smoke'
