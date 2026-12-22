@@ -5,23 +5,22 @@ Unggah satu notebook dari [folder Kaggle](../kaggle/joy_benchmark/) dan pilih
 Untuk batch beberapa seed, isi `SEEDS` dengan seed yang muat dalam sesi.
 `SMOKE_TEST=True` menjalankan 2.048 timestep dengan horizon 12. Run penuh
 menetapkan `SMOKE_TEST=False`. Simpan output per seed dari `joy_benchmark/`.
-Setiap seed membuat model baru, dengan observasi lokal 14 fitur. Static
-14×14 sampai 50×50 memakai enam aksi diskret `N, S, E, W, Clean, Charge`;
-7×7 dan semua profil dynamic tetap memakai tujuh aksi dengan `Stay`.
+Setiap seed membuat model baru, dengan observasi lokal 14 fitur. Semua profil
+memakai tujuh aksi diskret `N, S, E, W, Clean, Charge, Stay`.
 
 | Grid | Static · timestep / horizon | Dynamic · timestep / horizon |
 |---|---|---|
 | 7×7 | 10 juta / 500 · snapshot latest | 10 juta / 500 · snapshot latest |
-| 14×14 | 40 juta / 2.000 · baseline arsip Joy, energi rendah | 40 juta / 2.000 · Colab `eval1m` |
-| 20×20 | 40 juta / 4.000 · baseline arsip Joy, energi rendah | 40 juta / 4.000 · konfigurasi baru |
-| 25×25 | 40 juta / 6.500 · konfigurasi baru | 40 juta / 6.500 · konfigurasi baru |
-| 40×40 | 40 juta / 10.000 · resep baseline awal 50×50 dari nol, energi `0.03/0.06` | 40 juta / 10.000 · konfigurasi baru |
-| 50×50 | 40 juta / 15.000 · baseline awal dari nol (`s1-50x50-discharge1p0-s0-10m`), energi `0.02/0.04` | 40 juta / 10.000 · arsip `discharge1p0` |
+| 14×14 | 40 juta / 2.000 · baseline arsip Joy, energi rendah | 40 juta / 2.000 · static + transisi dynamic |
+| 20×20 | 40 juta / 4.000 · baseline arsip Joy, energi rendah | 40 juta / 4.000 · static + transisi dynamic |
+| 25×25 | 40 juta / 6.500 · konfigurasi baru | 40 juta / 6.500 · static + transisi dynamic |
+| 40×40 | 40 juta / 10.000 · resep baseline awal 50×50 dari nol, energi `0.03/0.06` | 40 juta / 10.000 · static + transisi dynamic |
+| 50×50 | 40 juta / 15.000 · baseline awal dari nol (`s1-50x50-discharge1p0-s0-10m`), energi `0.02/0.04` | 40 juta / 15.000 · static + transisi dynamic |
 
 **Baterai awal (static 14×14 sampai 50×50).** Bawaan profil `100` (titik tunggal). Isi
 `INITIAL_BATTERY = (0., 100.)` di sel pengaturan notebook untuk mengundi baterai awal seragam tiap
 episode (paper: `b₀ ~ P_B`). Peta dirt tetap ditentukan `map_seed`; seed reset hanya mengundi baterai.
-Dengan baterai acak, evaluasi memakai 5 episode validasi dan 20 episode final (baterai berbeda),
+Dynamic 14×14 sampai 50×50 langsung memakai `(0., 100.)`. Dengan baterai acak, evaluasi static memakai 5 episode validasi dan 20 episode final (baterai berbeda),
 ditambah satu evaluasi baterai penuh di `final_argmax_full_battery_eval.csv` dan kunci
 `final_argmax_full_battery` di `results.json`, agar sebanding dengan run baterai tetap.
 
@@ -44,6 +43,28 @@ mencatat timestep aktual tiap file; PPO menuntaskan rollout terakhir, sehingga
 nilainya sedikit di atas kelipatan 10 juta. Kurva dan metrik evaluasi berkala
 tetap tersimpan di `policy_eval.csv`.
 
+**Jumlah update DQN dan SAC.** DQN memakai `train_freq=4`, `gradient_steps=1` dengan 8 environment (1 update
+per 32 transisi) dan SAC 1 update per langkah vektor (1 update per 8 transisi), di bawah praktik lazim
+(1/4 dan 1). Ini keterbatasan hasil DQN/SAC, static maupun dynamic.
+
+**Berhenti lebih awal (pilot).** `STOP_AT` juga berlaku untuk PPO dan TRPO: training berhenti di timestep itu,
+sedangkan jadwal learning rate dan entropi tetap dihitung terhadap budget 40 juta. PPO/TRPO tidak bisa
+dilanjutkan dari titik itu.
+
+**SAC dalam dua bagian.** SAC butuh sekitar 8 jam per 20 juta timestep, jadi 40 juta tidak muat dalam satu
+sesi Kaggle. Run SAC dibagi dua:
+
+1. Bagian 1: `STOP_AT = 20_000_000`. Training berhenti di 20 juta, menyimpan `checkpoint_10m`,
+   `checkpoint_20m`, `last_model.pt` dan `resume_state.pt`.
+2. Bagian 2: `RESUME_DIR` menunjuk folder seed bagian 1 (yang berisi `resume_state.pt`). Training
+   dilanjutkan dari 20 juta sampai 40 juta, lalu menyimpan `checkpoint_30m`, `checkpoint_40m` dan hasil
+   akhir. Folder output bagian 2 sudah lengkap: log dan checkpoint bagian 1 disalin ke dalamnya.
+
+`resume_state.pt` menyimpan jaringan, ketiga optimizer, `alpha`, seluruh replay buffer (100 ribu transisi)
+dan state RNG, sehingga yang berubah hanya episode yang sedang berjalan: setelah dilanjutkan, environment
+di-reset dan memakai seed baru (`seed + 1_000_003`). Baris `policy_eval.csv` pada timestep 20 juta muncul dua
+kali (evaluasi checkpoint dan evaluasi akhir bagian 1). Fitur ini hanya untuk SAC dengan satu seed.
+
 Nilai dasar reward Joy memakai penalti `remaining` dengan `alpha_global=20`,
 `alpha_clean=15`, biaya Move/Clean/Charge/Stay `0.005/0.1/0.05/0`, dan biaya
 blocked `0`. Penalti waste, dock-clean, dan full-charge masing-masing `2`,
@@ -59,23 +80,31 @@ pulang ke dock, karena relokasi sama dengan teleport gratis. Penalti sisa dirt
 juga hampir hilang saat dirt tinggal sedikit. Karena itu profil static
 14×14 sampai 50×50 memakai:
 
-- enam aksi, tanpa `Stay`. Dirt static tidak bertambah, sehingga menunggu tidak
-  pernah berguna. `Stay` adalah indeks terakhir, jadi indeks aksi lain tetap;
+- tujuh aksi, `Stay` tetap ada. Permintaan dosen: `Stay` dikembalikan setelah
+  sempat dibuang pada run pertama versi ini (benchmark v2: enam aksi). `Stay`
+  tidak bergerak, tidak membersihkan, tidak mengisi, `stay_cost=0`, dan
+  menguras baterai `stay_energy` (10% energi Move);
 - `remaining_exponent=0.5`, sehingga komponen global menjadi
   `-alpha_global * (D / (Dmax * N_clean))^0.5`. Nilai `1` mengembalikan rumus
   paper. Run 50×50 Joy dengan nilai ini (`crossscale_followup_v2`,
   `s1-50x50-e001-sqrt-s0-10m`) menyisakan 180 dirt tanpa depletion;
 - `relocation_cost=300`;
 - aturan relokasi tidak lagi bergantung pada posisi robot: setiap aksi selain
-  `Charge` yang membuat baterai menjadi 0 kena `relocation_cost`, juga di dock.
-  Setelah depletion robot ada di dock dengan baterai 0, sehingga gerak keluar,
-  gerak ke dinding, maupun `Clean` kena penalti lagi dan `Charge` menjadi satu-satunya
-  aksi tanpa penalti. Di paper, indikator relokasi `b̄=0 ∧ ḡ≠g_D` menjadi `b̄=0`.
+  `Charge` (gerak, gerak ke dinding, `Clean`, dan `Stay`) yang membuat baterai
+  menjadi 0 memindahkan robot ke dock dan kena `relocation_cost`, juga di dock.
+  Di paper, indikator relokasi `b̄=0 ∧ ḡ≠g_D` menjadi `b̄=0 ∧ a≠Charge`;
+- `relocation_battery=5`: setelah relokasi baterai diisi 5% (sama dengan satu
+  langkah `Charge`), tidak lagi 0. Robot dengan baterai 0 tidak bisa bertindak,
+  sedangkan 100% akan membuat depletion menjadi jalan pintas (teleport ke dock dan
+  isi penuh sekaligus) sehingga `Charge` tidak perlu dipelajari. Transisi paper:
+  `g' = g_D`, `b' = b_reloc`, `r -= c_reloc`.
   Aturan ini diterapkan pada environment static 14×14 sampai 50×50 di kelima
-  notebook; 7×7 dan profil dynamic belum memakainya.
+  notebook (static dan dynamic); 7×7 belum memakainya.
 
 Hasil benchmark 200 run sebelum penyesuaian ini memakai notebook dengan tujuh
-aksi, `remaining_exponent=1`, dan `relocation_cost=60`.
+aksi, `remaining_exponent=1`, dan `relocation_cost=60`. Run PPO/TRPO di
+`logs/benchmark_results_v2/` memakai enam aksi dan relokasi ke baterai 0
+(versi pertengahan), jadi juga tidak sebanding dengan notebook versi ini.
 
 - **Static 14×14, 20×20, 25×25.** Nilai dasar PPO dan reward mengikuti 7×7
   latest. Energi Move/Clean/Stay masing-masing `0.25/0.50/0.025`,
@@ -88,13 +117,6 @@ aksi, `remaining_exponent=1`, dan `relocation_cost=60`.
   tidak ada di arsip. Horizon 6.500 berasal dari tabel laporan dan budget disamakan
   40 juta. Batch 14×14 static 40 juta di laporan lama dan retrain 8 juta adalah run
   berbeda.
-- **Dynamic 20×20, 25×25, 40×40.** Layout memakai layout tersebar yang sama dengan
-  static pada grid yang sama. Move success `0.9`, dan batas energi Move/Clean/Stay
-  7×7 dikali `(7/grid)^2`. Peluang spawn `0.01 × 43 / N_cleanable` mengikuti
-  cara penskalaan pada dynamic 50×50. Charge tetap `U(4.5,5.5)`. Budget semua
-  grid dynamic selain 7×7 adalah 40 juta.
-  Spawn memakai sampling vektor dari runner Colab Joy. Peluang per sel sama
-  dengan rumus di atas, dengan urutan pengambilan angka acak yang berbeda.
 - **Static 40×40 dan 50×50.** Mengikuti baseline awal 50×50 dari nol
   (`s1-50x50-discharge1p0-s0-10m`): 40 juta timestep (baseline awal 10 juta),
   layout tersebar (112 obstacle di 40×40, 175 di 50×50), `alpha_global=20`, dan
@@ -110,13 +132,22 @@ aksi, `remaining_exponent=1`, dan `relocation_cost=60`.
   40×40 dari nol, sehingga 40×40 memakai resep 50×50 dengan ukuran grid diganti.
   Dirt awal pada layout tersebar: 1.487 (40×40) dan 2.260 (50×50). Baseline awal 50×50
   dengan lima obstacle menyisakan 1.723 dari 2.423 dirt dan tidak sebanding.
-- **Dynamic 14×14 dan 50×50.** Memakai konfigurasi dan logika spawn
-  langsung dari runner Colab `eval1m` dan arsip `discharge1p0`. Profil
-  14×14 memakai energi Move `U(0.225,0.275)` dan spawn `0.01`. Profil
-  50×50 memakai energi Move `U(0.009,0.011)` dan spawn `0.01 × 43 / N_cleanable`
-  (sekitar `0.000185` pada layout tersebar; arsip memakai `0.000172414` untuk lima obstacle).
-  Layout kedua profil ini diganti dengan layout tersebar, bukan lagi layout bawaan
-  runner arsipnya.
+
+**Dynamic 14×14 sampai 50×50.** Mengambil profil static grid yang sama (peta `map_seed` 2026, horizon,
+reward, hyperparameter, seed, 40 juta timestep, dari bobot acak) lalu menambah transisi stokastik
+(`dynamic_transitions()` di `build_notebooks.py`):
+
+- Slip: gerak yang valid gagal dengan peluang 0,2 (`movement_success_probability=0.8`); robot tetap di
+  tempat, energi tetap terpakai. Tabel rencana di issue menyebut 0,1; 0,2 dipilih belakangan.
+- Konsumsi Move/Clean/Stay = (energi static / 1,116) × m(b) × U(0,95; 1,05), m(b) naik linear dari 1,0
+  (penuh) ke 1,25 (kosong).
+- Pengisian CC-CV: +5 sampai 80%, lalu turun linear sampai +1,5 di 100%.
+- Dirt baru: tiap sel bebas kena dengan peluang `0,18 / N_cleanable` per langkah; tambahan
+  bobot × U(0, 1), maksimum 3; bobot 1 / 0,6 / 0,3 / 0 untuk dirt 0, <1,2, <2,4, ≥2,4.
+- `relocation_cost=1000` (static 300), baterai setelah relokasi 5%, baterai awal U(0, 100).
+
+Nilai return static dan dynamic tidak bisa dibandingkan langsung karena `c_reloc` berbeda.
+7×7 dynamic tetap memakai snapshot latest.
 
 PPO memakai 8 environment, rollout 256 per environment, batch 256,
 4 epoch, clip 0.10, gamma dan GAE 0.995, target KL 0.01, max grad norm 0.5,
@@ -128,9 +159,9 @@ tuning per algoritma. SAC memakai actor kategorikal, dua Q-network, target
 Polyak, dan suhu entropi yang dipelajari. Ekspektasi target soft Bellman dan
 loss actor dihitung atas semua aksi diskret. [Referensi SAC diskret](https://arxiv.org/abs/1910.07207)
 
-Model terakhir diuji dengan `argmax`. Static memakai satu rollout per seed
-training. Dynamic memakai 100 episode dari seed transisi `1000000–1000099`,
-termasuk dynamic 50×50 (arsip aslinya hanya 20 episode). Simpan
+Model terakhir diuji dengan `argmax`. Dengan baterai acak (grid 14–50), evaluasi
+final memakai 20 episode, static maupun dynamic. 7×7 dynamic memakai 100 episode dari seed transisi
+`1000000–1000099`. Simpan
 `manifest.json`, `source_snapshot.py`, `learning_curve.csv`, `policy_eval.csv`,
 `final_argmax_eval.csv`, `results.json`, dan model akhir untuk membandingkan
 hasil. `last_model.pt` menyimpan actor, critic, target dan suhu SAC.

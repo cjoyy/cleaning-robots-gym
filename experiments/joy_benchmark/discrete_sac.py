@@ -77,9 +77,36 @@ class DiscreteSAC:
                 target.lerp_(current, self.settings['tau'])
         self.updates += 1
 
-    def learn(self, total_timesteps, logger):
+    def save_state(self, path):
+        """Full training state (networks, optimizers, alpha, replay buffer, RNGs) so training can continue later."""
+        torch.save({'actor': self.actor.state_dict(), 'critics': self.critics.state_dict(),
+                    'targets': self.targets.state_dict(), 'log_alpha': self.log_alpha.detach().clone(),
+                    'policy_optimizer': self.policy_optimizer.state_dict(),
+                    'critic_optimizer': self.critic_optimizer.state_dict(),
+                    'alpha_optimizer': self.alpha_optimizer.state_dict(), 'replay': self.replay,
+                    'num_timesteps': self.num_timesteps, 'updates': self.updates,
+                    'numpy_rng': self.rng.bit_generator.state, 'torch_rng': torch.get_rng_state()}, path)
+
+    def load_state(self, path):
+        state = torch.load(path, weights_only=False)
+        self.actor.load_state_dict(state['actor'])
+        self.critics.load_state_dict(state['critics'])
+        self.targets.load_state_dict(state['targets'])
+        with torch.no_grad():
+            self.log_alpha.copy_(state['log_alpha'])
+        self.policy_optimizer.load_state_dict(state['policy_optimizer'])
+        self.critic_optimizer.load_state_dict(state['critic_optimizer'])
+        self.alpha_optimizer.load_state_dict(state['alpha_optimizer'])
+        self.replay = state['replay']
+        self.num_timesteps = state['num_timesteps']
+        self.updates = state['updates']
+        self.rng.bit_generator.state = state['numpy_rng']
+        torch.set_rng_state(state['torch_rng'])
+
+    def learn(self, total_timesteps, logger, resumed=False):
         observations = self.env.reset()
-        logger.evaluate(self)
+        if not resumed:
+            logger.evaluate(self)
         while self.num_timesteps < total_timesteps:
             if self.num_timesteps < self.settings['learning_starts']:
                 actions = self.rng.integers(self.action_count, size=self.env.num_envs)
