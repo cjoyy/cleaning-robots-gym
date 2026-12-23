@@ -2,9 +2,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import sys
 from typing import Dict, Optional
 
 from sb3_contrib import TRPO as SB3TRPO
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common.sb3_experiments import generate_sb3_plots, run_sb3_experiment
 

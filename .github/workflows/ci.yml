@@ -28,8 +28,8 @@ jobs:
           python -m pip install --upgrade build twine
           python -m build
           python -m twine check --strict dist/*
-          python scripts/check_distribution.py
+          python scripts/tools/check_distribution.py
       - name: Install and test wheel
         run: |
           python -c "import subprocess, sys; from pathlib import Path; wheel = next(Path('dist').glob('*.whl')); subprocess.check_call([sys.executable, '-m', 'pip', 'install', str(wheel)])"
-          python -I scripts/check_installation.py
+          python -I scripts/tools/check_installation.py

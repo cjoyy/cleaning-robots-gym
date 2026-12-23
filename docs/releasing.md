@@ -1,16 +1,34 @@
 # Panduan Lisensi dan Rilis PyPI
 
-Proyek: `cleaning-robots-gym`, tim IROS Lab, Fasilkom Universitas Indonesia.
+Proyek `cleaning-robots-gym`.
 Versi berikutnya yang disiapkan: `0.1.0a2`. Environment: `CleaningRobots-v0`.
 Versi `0.1.0a1` sudah digunakan untuk instalasi awal; jangan menimpa rilis itu.
 Menyiapkan file di repo tidak otomatis mengunggah package ke PyPI.
 
+## Arsip untuk reviewer
+
+Ekspor file sumber yang sudah siap dari root repo:
+
+```powershell
+python scripts/tools/export_review.py dist/review/environment-review.zip
+```
+
+Ekstrak ZIP di luar checkout, lalu jalankan `python -m pip install .` dan
+`python examples/custom_layout.py` dari direktori hasil ekstraksi. Arsip
+memuat simulator dan contoh pemakaian. Naskah, foto, riwayat Git, log, dan
+checkpoint eksperimen berada di bagian riset. Jika reviewer perlu mereplikasi
+tabel hasil, siapkan snapshot, konfigurasi, dan output evaluasi untuk run yang
+dirujuk di naskah.
+
+Nama paket dan kode yang sudah tersedia publik masih bisa dicocokkan melalui
+pencarian. Selama review anonim, bagikan arsip tanpa URL repo upstream atau
+PyPI. Gunakan kanal lampiran yang disepakati dengan editor.
+
 ## 1. Sepakati Lisensi dan Identitas
 
 Repo menggunakan MIT, dengan copyright `Cleaning Robots Gym contributors`.
-Nama lab dan afiliasi dicantumkan di README. Afiliasi ini tidak menetapkan siapa
-yang secara hukum memiliki semua kontribusi. Tim perlu memastikan hak atas kode
-dan kesesuaian dengan ketentuan institusi sebelum publikasi. Bila pemegang hak
+Tim perlu memastikan hak atas kode dan kesesuaian dengan ketentuan institusi
+sebelum publikasi. Bila pemegang hak
 yang benar adalah institusi, sesuaikan baris copyright berdasarkan keputusan tim.
 
 MIT mengizinkan penggunaan, modifikasi, distribusi, dan penggunaan komersial,
@@ -20,7 +38,7 @@ sebaiknya ditulis terpisah; MIT tidak mewajibkan sitasi akademik.
 File yang sudah disiapkan:
 
 - `LICENSE`: teks MIT.
-- `pyproject.toml`: nama, versi alpha, metadata lisensi, dan URL repo.
+- `pyproject.toml`: nama, versi alpha, metadata lisensi, dan dependensi.
 - `.github/workflows/publish.yml`: build, validasi, dan Trusted Publishing.
 - `.github/workflows/ci.yml`: pemeriksaan package pada push dan pull request.
 - `CHANGELOG.md`: catatan perubahan rilis.
@@ -33,7 +51,7 @@ Jalankan dari root repo dengan Python 3.10 atau lebih baru:
 python -m pip install --upgrade build twine
 python -m build --outdir dist/0.1.0a2
 python -m twine check --strict dist/0.1.0a2/*
-python scripts/check_distribution.py dist/0.1.0a2
+python scripts/tools/check_distribution.py dist/0.1.0a2
 ```
 
 Gunakan subfolder sesuai versi agar arsip rilis lama tidak tercampur. Jangan
@@ -47,7 +65,7 @@ $releaseWheel = (Get-ChildItem dist/0.1.0a2/*.whl).FullName
 .\.release-venv\Scripts\python.exe -m pip install "${releaseWheel}[video]"
 $env:SDL_VIDEODRIVER = "dummy"
 $env:SDL_AUDIODRIVER = "dummy"
-.\.release-venv\Scripts\python.exe -I scripts/check_installation.py --video
+.\.release-venv\Scripts\python.exe -I scripts/tools/check_installation.py --video
 ```
 
 Pemeriksaan mencakup API Gymnasium, reset/step, determinisme seed, konfigurasi
@@ -57,7 +75,7 @@ ini tidak menggantikan verifikasi persamaan MDP dan reproduksi hasil paper.
 ## 3. Masukkan Perubahan ke GitHub
 
 Commit dan push file package, scripts, dokumentasi, metadata, lisensi, dan
-`.github/workflows/` ke `ui-iros/cleaning-robots-gym`. `logs/`, virtual environment,
+`.github/workflows/` ke repo upstream. `logs/`, virtual environment,
 dan `dist/` diabaikan Git. Pastikan branch lokal tersinkron dengan repo yang benar;
 gunakan pull request sesuai proses tim. Jangan membuat release dari kode lama
 yang belum berisi file baru ini.
@@ -89,7 +107,7 @@ Nama project harus tersedia atau dimiliki tim; pending publisher tidak memesan n
 | Kolom | TestPyPI | PyPI |
 | --- | --- | --- |
 | PyPI Project Name | `cleaning-robots-gym` | `cleaning-robots-gym` |
-| Owner | `ui-iros` | `ui-iros` |
+| Owner | Pemilik repo upstream | Pemilik repo upstream |
 | Repository name | `cleaning-robots-gym` | `cleaning-robots-gym` |
 | Workflow name | `publish.yml` | `publish.yml` |
 | Environment name | `testpypi` | `pypi` |
@@ -110,7 +128,7 @@ Setelah berhasil, uji download dari TestPyPI dengan environment baru:
 python -m venv .testpypi-venv
 .\.testpypi-venv\Scripts\python.exe -m pip install "gymnasium>=0.29.1,<1.3.0" numpy PyYAML
 .\.testpypi-venv\Scripts\python.exe -m pip install --index-url https://test.pypi.org/simple/ --no-deps cleaning-robots-gym==0.1.0a2
-.\.testpypi-venv\Scripts\python.exe -I scripts/check_installation.py
+.\.testpypi-venv\Scripts\python.exe -I scripts/tools/check_installation.py
 ```
 
 Dependencies diinstal dari PyPI biasa; `--no-deps` menghindari pencarian dependency

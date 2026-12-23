@@ -13,6 +13,7 @@ import argparse
 import json
 import time
 from pathlib import Path
+import sys
 from typing import Dict, List, Optional, Tuple
 
 import gymnasium as gym
@@ -22,6 +23,9 @@ from stable_baselines3 import A2C as SB3A2C
 from stable_baselines3 import DQN as SB3DQN
 from stable_baselines3 import PPO as SB3PPO
 from stable_baselines3 import SAC as SB3SAC
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common.sb3_experiments import make_v0_env
 

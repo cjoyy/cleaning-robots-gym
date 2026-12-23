@@ -7,6 +7,7 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence
 
 import gymnasium as gym
@@ -20,6 +21,9 @@ from stable_baselines3 import DQN as SB3DQN
 from stable_baselines3 import PPO as SB3PPO
 from stable_baselines3 import SAC as SB3SAC
 from sb3_contrib import TRPO as SB3TRPO
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import _bootstrap  # noqa: F401 - enables direct execution from the checkout
 import cleaning_robots_gym  # noqa: F401 - registers CleaningRobots-v0

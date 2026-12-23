@@ -2,9 +2,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import sys
 from typing import Dict, Optional
 
 from stable_baselines3 import DQN as SB3DQN
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common.sb3_experiments import generate_sb3_plots, run_sb3_experiment
 

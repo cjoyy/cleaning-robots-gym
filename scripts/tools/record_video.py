@@ -8,7 +8,7 @@ import gymnasium as gym
 import numpy as np
 from gymnasium.wrappers import RecordVideo
 
-ROOT_DIR = Path(__file__).resolve().parents[1]
+ROOT_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT_DIR))
 
 import cleaning_robots_gym
@@ -45,9 +45,6 @@ def record_rollouts(
 
     prefix = f"cleaning-robots-v0-{algorithm or 'random'}-{seed}"
     paths = [output_dir / f"{prefix}-episode-{episode}.mp4" for episode in range(episodes)]
-    # if any(path.exists() for path in paths):
-    #     env.close()
-    #     raise FileExistsError("Recordings already exist; choose a new output_dir or seed")
     env = RecordVideo(
         env,
         video_folder=str(output_dir),

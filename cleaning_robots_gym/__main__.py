@@ -9,6 +9,17 @@ import gymnasium as gym
 import cleaning_robots_gym
 
 
+def viewer_cli(argv=None) -> int:
+    try:
+        from cleaning_robots_gym.viewer import main as viewer_main
+    except ImportError as exc:
+        raise SystemExit(
+            f"Viewer dependency unavailable ({exc}). "
+            "Install the render extra and ensure Tkinter is available."
+        ) from None
+    return viewer_main(argv)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--viewer", action="store_true", help="Open the interactive Tkinter viewer")
@@ -18,12 +29,7 @@ def main() -> int:
     parser.add_argument("--snapshot", type=Path, help="Save the last RGB frame as a PNG")
     argv = sys.argv[1:]
     if not argv or "--viewer" in argv:
-        try:
-            from cleaning_robots_gym.viewer import main as viewer_main
-        except ImportError as exc:
-            parser.error(f"Viewer dependencies are unavailable ({exc}). Install cleaning-robots-gym[render] and ensure Tkinter is available.")
-
-        return viewer_main([arg for arg in argv if arg != "--viewer"])
+        return viewer_cli([arg for arg in argv if arg != "--viewer"])
     args = parser.parse_args(argv)
     if args.steps < 0:
         parser.error("--steps must be nonnegative")

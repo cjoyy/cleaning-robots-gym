@@ -14,6 +14,48 @@ import numpy as np
 import cleaning_robots_gym
 
 
+def check_custom_layouts() -> None:
+    config = {
+        "grid_rows": 2,
+        "grid_cols": 2,
+        "dock_position": (1, 1),
+        "obstacle": {"positions": [(2, 2)]},
+        "dock": {"mode": "random", "positions": [(2, 2), (1, 2)]},
+        "initial_dirt_levels": [],
+        "dirt_dynamics": {"rho0": 1.0, "rho1": 1.0, "rho2": 1.0},
+        "initial_battery": 100,
+        "max_steps": 3,
+    }
+    with gym.make(cleaning_robots_gym.ENV_ID, config=config, max_episode_steps=3) as env:
+        config["obstacle"]["positions"].clear()
+        obs, _ = env.reset(seed=42)
+        assert env.observation_space.contains(obs)
+        assert env.unwrapped.dock_pos == (1, 2)
+        for step in range(1, 4):
+            obs, _, terminated, truncated, info = env.step(4)
+            assert env.observation_space.contains(obs)
+            assert info["obstacles"] == [(2, 2)]
+            assert info["total_dirt"] == 2 * step
+            assert not terminated and truncated == (step == 3)
+
+    random_config = {
+        "grid_rows": 4,
+        "grid_cols": 5,
+        "dock": {"mode": "random"},
+        "obstacle": {"mode": "random", "count": 7},
+        "dirt_dynamic": False,
+        "initial_dirt_levels": [],
+    }
+    with cleaning_robots_gym.CleaningRobotEnv(config=random_config) as env:
+        obs, _ = env.reset(seed=21)
+        dock, obstacles = env.dock_pos, env.obstacles
+        assert dock not in obstacles and len(obstacles) == 7
+        repeated, _ = env.reset(seed=21)
+        np.testing.assert_array_equal(obs, repeated)
+        assert (env.dock_pos, env.obstacles) == (dock, obstacles)
+        assert env.step(4)[4]["total_dirt"] == 0
+
+
 def check_installation(video: bool = False) -> None:
     env = cleaning_robots_gym.CleaningRobotEnv()
     try:
@@ -61,6 +103,8 @@ def check_installation(video: bool = False) -> None:
             assert truncated == (step == 499)
     finally:
         env.close()
+
+    check_custom_layouts()
 
     if video:
         from gymnasium.wrappers import RecordVideo

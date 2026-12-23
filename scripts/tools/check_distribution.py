@@ -18,7 +18,7 @@ def check_distribution(dist: Path) -> None:
         assert "cleaning_robots_gym/viewer.py" in names, "Wheel is missing the interactive viewer"
         assert "cleaning_robots_gym/utils/layouts.py" in names
         entry_name = next(name for name in names if name.endswith(".dist-info/entry_points.txt"))
-        assert "cleaning-robots-viewer = cleaning_robots_gym.viewer:main" in archive.read(entry_name).decode()
+        assert "cleaning-robots-viewer = cleaning_robots_gym.__main__:viewer_cli" in archive.read(entry_name).decode()
         assert any(name.endswith("/licenses/LICENSE") for name in names)
         metadata_name = next(name for name in names if name.endswith(".dist-info/METADATA"))
         metadata = BytesParser().parsebytes(archive.read(metadata_name))
@@ -31,9 +31,12 @@ def check_distribution(dist: Path) -> None:
         root = names[0].split("/")[0]
         assert f"{root}/{config}" in names
         assert f"{root}/LICENSE" in names
-        assert f"{root}/scripts/train.py" in names
+        assert f"{root}/examples/custom_layout.py" in names
+        assert f"{root}/scripts/tools/check_installation.py" in names
+        assert f"{root}/docs/configuration.md" in names
+        assert f"{root}/docs/media/cleaning-robots-v0.png" in names
         assert not any("/logs/" in name or "/__pycache__/" in name for name in names)
-        assert not any("/docs/paper/" in name or "meeting_followup" in name for name in names)
+        assert not any(name.startswith((f"{root}/paper/", f"{root}/experiments/")) for name in names)
     print(f"Release archives OK: {metadata['Name']} {metadata['Version']}")
 
 

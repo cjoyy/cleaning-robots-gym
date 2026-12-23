@@ -4,11 +4,15 @@ import multiprocessing as mp
 import time
 import traceback
 from pathlib import Path
+import sys
 from typing import Dict, List, Tuple
 
 import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import _bootstrap  # noqa: F401 - enables direct execution from the checkout
 from cleaning_robots_gym import VacuumCleaningEnv
 

@@ -20,7 +20,8 @@
 - Constrain Gymnasium to the range supported by Stable-Baselines3 2.7.
 - Require Gymnasium 1.2.x and MoviePy 2 for video/research extras.
 - Document PyPI installation, isolated environments, and Kaggle version conflicts.
-- Add preprint/software citations and GitHub citation metadata.
+- Document fixed and seeded random training layouts and dirt dynamics.
+- Separate rendering from environment transitions and rewards.
 
 ## 0.1.0a1
 

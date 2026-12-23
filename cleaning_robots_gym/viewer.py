@@ -15,7 +15,8 @@ import gymnasium as gym
 import numpy as np
 from PIL import Image, ImageTk
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cleaning_robots_gym
 from cleaning_robots_gym.envs.common.defaults import JOURNAL_CONFIG
 from cleaning_robots_gym.utils.layouts import validate_layout
