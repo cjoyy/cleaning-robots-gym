@@ -278,10 +278,20 @@ def train_seed(algorithm, grid, stage, seed, profile, output, smoke, stop_at=Non
         started = time.perf_counter()
         model = create_model(algorithm, env, seed, settings)
         if resume_dir is not None:
-            model.load_state(Path(resume_dir) / 'resume_state.pt')
+            if algorithm == 'SAC':
+                model.load_state(Path(resume_dir) / 'resume_state.pt')
+            else:
+                # PPO/TRPO: weights and optimizer come from last_model.zip, the step count from results.json.
+                model.set_parameters(Path(resume_dir) / 'last_model.zip', exact_match=True, device='cpu')
+                previous = json.loads((Path(resume_dir) / 'results.json').read_text(encoding='utf-8'))
+                model.num_timesteps = previous['actual_timesteps']
             print(f'Resumed from {model.num_timesteps:,} timesteps', flush=True)
         if algorithm == 'SAC':
             model.learn(stop_at or profile['timesteps'], log, resumed=resume_dir is not None)
+        elif resume_dir is not None:
+            # SB3 adds num_timesteps to total_timesteps here, so the schedules continue on the full budget.
+            model.learn(total_timesteps=profile['timesteps'] - model.num_timesteps, callback=log,
+                        reset_num_timesteps=False)
         else:
             model.learn(total_timesteps=profile['timesteps'], callback=log)
         log.checkpoint_if_due(model)
@@ -316,10 +326,10 @@ def run_selected(algorithm, grid, stage, seeds, workdir, tag, smoke=False, initi
     if not tag or any(char not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for char in tag):
         raise ValueError('RUN_TAG hanya boleh berisi huruf, angka, tanda hubung, atau garis bawah.')
     profile = profile_for(grid, stage, smoke, initial_battery)
-    if resume_dir is not None and (algorithm != 'SAC' or len(seeds) != 1):
-        raise ValueError('RESUME_DIR hanya untuk SAC dengan satu seed.')
-    if stop_at is not None and (algorithm not in ('SAC', 'PPO', 'TRPO') or (algorithm == 'SAC' and len(seeds) != 1)):
-        raise ValueError('STOP_AT hanya untuk PPO, TRPO, atau SAC dengan satu seed.')
+    if resume_dir is not None and (algorithm not in ('SAC', 'PPO', 'TRPO') or len(seeds) != 1):
+        raise ValueError('RESUME_DIR hanya untuk SAC, PPO, atau TRPO dengan satu seed.')
+    if stop_at is not None and algorithm == 'SAC' and len(seeds) != 1:
+        raise ValueError('STOP_AT untuk SAC hanya dengan satu seed.')
     if stop_at is not None and not 0 < stop_at < profile['timesteps']:
         raise ValueError('STOP_AT harus di antara 0 dan budget timestep.')
     root = Path(workdir) / 'joy_benchmark' / algorithm.lower() / f'{grid}x{grid}' / stage

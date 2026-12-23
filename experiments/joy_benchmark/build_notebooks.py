@@ -302,8 +302,8 @@ SEEDS = [0]  # Pilih seed yang sama untuk setiap algoritma yang dibandingkan.
 RUN_TAG = "run01"
 SMOKE_TEST = False  # True untuk uji 2.048 timestep dan horizon 12.
 INITIAL_BATTERY = None  # None memakai profil (100). Grid 14-50: (0., 100.) mengundi baterai awal seragam tiap episode.
-STOP_AT = None  # PPO/TRPO/SAC: hentikan di timestep ini (mis. 20_000_000); jadwal tetap memakai budget penuh. SAC juga menyimpan resume_state.pt.
-RESUME_DIR = None  # Hanya SAC: folder seed dari bagian pertama (berisi resume_state.pt) untuk melanjutkan sampai budget.
+STOP_AT = None  # Hentikan di timestep ini (mis. 20_000_000); jadwal tetap memakai budget penuh. SAC juga menyimpan resume_state.pt.
+RESUME_DIR = None  # SAC, PPO, TRPO: folder seed bagian pertama (SAC: resume_state.pt; PPO/TRPO: last_model.zip) untuk lanjut.
 WORKDIR = Path("/kaggle/working") if Path("/kaggle/working").is_dir() else Path.cwd()
 '''
     data = '\n\n'.join(f'{key} = {pformat(value, width=100, sort_dicts=False)}' for key, value in (
