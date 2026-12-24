@@ -1,6 +1,6 @@
 # Environment configuration
 
-Pass a configuration dictionary to `CleaningRobotEnv(config=config)` or
+For `CleaningRobots-v0`, pass a configuration dictionary to `CleaningRobotEnv(config=config)` or
 `gym.make(ENV_ID, config=config)`. The
 [custom layout example](../examples/custom_layout.py) shows a complete rollout.
 
@@ -32,3 +32,48 @@ for a fixed action sequence. Set `env.action_space.seed(...)` separately when
 sampling actions. For a custom horizon with `gym.make`, pass the same value as
 both `config["max_steps"]` and `max_episode_steps` so Gymnasium's time limit
 agrees with the environment.
+
+## Paper benchmark
+
+Construct `CleaningRobotsBenchmark-v0` with `scenario="static"` or
+`scenario="dynamic"`. Both scenarios use the paper layout and horizon
+for the selected `grid_size`. For both, the initial map seed is 2026,
+initial battery is uniform on [0, 100], and depletion after a non-Charge
+action returns the robot to a dock with a battery level of 5. The remaining
+dirt penalty has exponent 0.5.
+
+| Grid | Horizon | Static Move energy |
+| --- | ---: | ---: |
+| 7 × 7 | 500 | 1 |
+| 14 × 14 | 2,000 | 0.25 |
+| 20 × 20 | 4,000 | 0.1225 |
+| 25 × 25 | 6,500 | 0.0784 |
+| 40 × 40 | 10,000 | 0.03 |
+| 50 × 50 | 15,000 | 0.02 |
+
+| Setting | Static | Dynamic |
+| --- | ---: | ---: |
+| Move success probability | 1 | 0.8 |
+| Expected dirt events per step across the map | 0 | 0.18 |
+| Base energy divisor | 1 | 1.116 |
+| Consumption noise | 0 | 0.05 |
+| Maximum increase in consumption at low battery | 0 | 25% |
+| Charge taper floor (fraction of the base gain) | 100% | 30% |
+| Depletion cost | 300 | 1,000 |
+
+For custom scenarios, common entries in `config` include:
+
+| Option | Meaning |
+| --- | --- |
+| `obstacles` | `"paper"`, a list of cells, or a random obstacle count. |
+| `docks` | A list of dock cells or a random dock count. The first dock is the starting position. |
+| `obstacle_placement` | `"spread"` or `"uniform"` for random obstacle placement. |
+| `resample_obstacles`, `resample_docks` | Regenerate the corresponding random layout at reset. |
+| `movement_success_probability` | Probability that an attempted move to a free cell succeeds. |
+| `spawn_events_per_step` | Expected number of dirt events per step across cleanable cells. |
+| `initial_battery` | A pair of bounds for the initial battery level. |
+| `max_steps` | Episode horizon, enforced by the environment. |
+| `map_seed`, `layout_seed` | Seeds for the initial dirt map and custom random layout. |
+
+The benchmark is headless. Call `reset(seed=...)` to repeat the environment
+random stream and pass the same sequence of actions to repeat a rollout.

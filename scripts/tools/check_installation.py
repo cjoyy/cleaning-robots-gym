@@ -56,6 +56,35 @@ def check_custom_layouts() -> None:
         assert env.step(4)[4]["total_dirt"] == 0
 
 
+def check_benchmark_installation() -> None:
+    config = {
+        "docks": [(1, 2)],
+        "obstacles": [(2, 2)],
+        "initial_battery": (0., 0.),
+        "max_steps": 2,
+    }
+    with gym.make(
+        cleaning_robots_gym.BENCHMARK_ENV_ID,
+        scenario="dynamic",
+        grid_size=7,
+        config=config,
+        render_mode=None,
+    ) as env:
+        config["docks"].clear()
+        obs, info = env.reset(seed=2026)
+        assert env.observation_space.contains(obs)
+        assert env.unwrapped.dock == (1, 2)
+        assert info["initial_battery"] == 0.
+        for step in (1, 2):
+            obs, _, terminated, truncated, info = env.step(6)
+            assert env.observation_space.contains(obs)
+            assert info["action"] == "Stay"
+            assert not terminated and truncated == (step == 2)
+            if step == 1:
+                assert info["battery_depleted"] and info["reward_parts"]["relocation"] == -1000.
+                assert env.unwrapped.battery == 5.
+
+
 def check_installation(video: bool = False) -> None:
     env = cleaning_robots_gym.CleaningRobotEnv()
     try:
@@ -105,6 +134,7 @@ def check_installation(video: bool = False) -> None:
         env.close()
 
     check_custom_layouts()
+    check_benchmark_installation()
 
     if video:
         from gymnasium.wrappers import RecordVideo

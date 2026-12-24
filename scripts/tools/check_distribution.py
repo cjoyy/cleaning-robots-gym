@@ -15,6 +15,7 @@ def check_distribution(dist: Path) -> None:
     with zipfile.ZipFile(wheels[0]) as archive:
         names = archive.namelist()
         assert config in names, "Wheel is missing the environment configuration"
+        assert "cleaning_robots_gym/envs/benchmark_env.py" in names
         assert "cleaning_robots_gym/viewer.py" in names, "Wheel is missing the interactive viewer"
         assert "cleaning_robots_gym/utils/layouts.py" in names
         entry_name = next(name for name in names if name.endswith(".dist-info/entry_points.txt"))

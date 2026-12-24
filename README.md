@@ -76,6 +76,35 @@ with CleaningRobotEnv(config=config) as env:
     PPO("MlpPolicy", env, seed=42).learn(total_timesteps=10_000)
 ```
 
+## Run the paper benchmark
+
+Use `CleaningRobotsBenchmark-v0` for the benchmark simulator. It supports
+`scenario="static"` and `scenario="dynamic"`, with presets for grids of
+7, 14, 20, 25, 40, and 50 cells per side.
+
+```python
+import gymnasium as gym
+import cleaning_robots_gym
+
+with gym.make("CleaningRobotsBenchmark-v0", scenario="dynamic", grid_size=14) as env:
+    observation, info = env.reset(seed=2026)
+    observation, reward, terminated, truncated, info = env.step(4)  # Clean
+```
+
+The benchmark uses actions **North, South, East, West, Clean, Charge, Stay**
+at indices 0–6 and a 14-feature observation in `[-1, 1]`. Both presets sample
+initial battery uniformly from 0 to 100 and reuse a fixed initial dirt map.
+Static uses deterministic movement, fixed energy use, and no dirt growth.
+Dynamic adds slip, state-of-charge-dependent noisy consumption, tapered
+charging, and new dirt events. The environment returns raw rewards. Apply
+the experiment's 0.01 multiplier separately when reproducing training.
+
+Pass a `config` dictionary to override task settings. For example, set
+`config={"docks": [(1, 2)], "obstacles": [(2, 3), (3, 4)], "max_steps": 500}`.
+Coordinates are 1-based `(row, column)`. See the
+[benchmark configuration reference](docs/configuration.md#paper-benchmark)
+for preset settings and other overrides.
+
 ## Rendering
 
 Use `render_mode="rgb_array"` to capture frames or `render_mode="human"`
@@ -93,8 +122,8 @@ to open the live display after installing `".[render]"`.
 - `scripts/` contains repository tools and research utilities.
 - `experiments/` contains standalone research runs, results, and checkpoint artifacts.
 
-`CleaningRobots-v0` is the configurable package environment. Replaying
-manuscript results requires the matching experiment snapshot, configuration,
-and checkpoint for each run.
+To replay a specific manuscript result, use its saved checkpoint, run
+configuration, and evaluation mode. Benchmark parity is checked against the
+standalone snapshots embedded in the experiment notebook.
 
 [MIT License](LICENSE)
