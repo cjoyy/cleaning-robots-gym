@@ -47,9 +47,12 @@ tetap tersimpan di `policy_eval.csv`.
 per 32 transisi) dan SAC 1 update per langkah vektor (1 update per 8 transisi), di bawah praktik lazim
 (1/4 dan 1). Ini keterbatasan hasil DQN/SAC, static maupun dynamic.
 
-**Berhenti lebih awal (pilot).** `STOP_AT` juga berlaku untuk PPO dan TRPO: training berhenti di timestep itu,
-sedangkan jadwal learning rate dan entropi tetap dihitung terhadap budget 40 juta. PPO/TRPO tidak bisa
-dilanjutkan dari titik itu.
+**Berhenti lebih awal (pilot).** `STOP_AT` juga berlaku untuk PPO, TRPO, A2C, dan DQN: training berhenti di timestep itu,
+sedangkan jadwal learning rate dan entropi tetap dihitung terhadap budget 40 juta.
+
+**Melanjutkan PPO/TRPO.** `RESUME_DIR` menunjuk folder seed bagian pertama. Bobot dan state optimizer diambil
+dari `last_model.zip`, jumlah timestep dari `results.json`, lalu training berjalan sampai 40 juta. Episode
+dimulai baru dengan seed `seed + 1_000_003`, jadi hasilnya tidak identik bit per bit dengan run tanpa putus.
 
 **SAC dalam dua bagian.** SAC butuh sekitar 8 jam per 20 juta timestep, jadi 40 juta tidak muat dalam satu
 sesi Kaggle. Run SAC dibagi dua:
@@ -63,7 +66,7 @@ sesi Kaggle. Run SAC dibagi dua:
 `resume_state.pt` menyimpan jaringan, ketiga optimizer, `alpha`, seluruh replay buffer (100 ribu transisi)
 dan state RNG, sehingga yang berubah hanya episode yang sedang berjalan: setelah dilanjutkan, environment
 di-reset dan memakai seed baru (`seed + 1_000_003`). Baris `policy_eval.csv` pada timestep 20 juta muncul dua
-kali (evaluasi checkpoint dan evaluasi akhir bagian 1). Fitur ini hanya untuk SAC dengan satu seed.
+kali (evaluasi checkpoint dan evaluasi akhir bagian 1). Resume hanya untuk satu seed per notebook.
 
 Nilai dasar reward Joy memakai penalti `remaining` dengan `alpha_global=20`,
 `alpha_clean=15`, biaya Move/Clean/Charge/Stay `0.005/0.1/0.05/0`, dan biaya
