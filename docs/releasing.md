@@ -175,10 +175,10 @@ tidak boleh ditimpa. Untuk perbaikan, terbitkan versi baru. Jangan menghapus
 release hanya untuk mencoba menggunakan ulang nama file.
 
 Versi package dan versi environment berbeda. Perubahan dokumentasi atau tooling
-dapat menaikkan versi package tanpa mengubah `CleaningRobots-v0`. Setelah benchmark
-v0 dibekukan, perubahan substantif reward, dinamika transisi, observation/action
+dapat menaikkan versi package tanpa mengubah `CleaningRobots-v0`. Benchmark paper adalah
+`CleaningRobots-v1`. Setelah dibekukan, perubahan substantif reward, dinamika transisi, observation/action
 space, atau default konfigurasi benchmark harus diperlakukan sebagai perubahan
-benchmark dan direncanakan sebagai environment baru, misalnya `CleaningRobots-v1`.
+benchmark dan direncanakan sebagai environment baru, misalnya `CleaningRobots-v2`.
 Jangan mengubah benchmark jurnal diam-diam sambil tetap mengklaim hasil identik.
 Catat versi package dan commit yang digunakan untuk setiap eksperimen paper.
 

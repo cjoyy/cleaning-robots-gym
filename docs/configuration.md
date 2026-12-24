@@ -35,7 +35,7 @@ agrees with the environment.
 
 ## Paper benchmark
 
-Construct `CleaningRobotsBenchmark-v0` with `scenario="static"` or
+Construct `CleaningRobots-v1` with `scenario="static"` or
 `scenario="dynamic"`. Both scenarios use the paper layout and horizon
 for the selected `grid_size`. For both, the initial map seed is 2026,
 initial battery is uniform on [0, 100], and depletion after a non-Charge

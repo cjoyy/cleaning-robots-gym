@@ -78,7 +78,7 @@ with CleaningRobotEnv(config=config) as env:
 
 ## Run the paper benchmark
 
-Use `CleaningRobotsBenchmark-v0` for the benchmark simulator. It supports
+Use `CleaningRobots-v1` for the benchmark simulator. It supports
 `scenario="static"` and `scenario="dynamic"`, with presets for grids of
 7, 14, 20, 25, 40, and 50 cells per side.
 
@@ -86,7 +86,7 @@ Use `CleaningRobotsBenchmark-v0` for the benchmark simulator. It supports
 import gymnasium as gym
 import cleaning_robots_gym
 
-with gym.make("CleaningRobotsBenchmark-v0", scenario="dynamic", grid_size=14) as env:
+with gym.make("CleaningRobots-v1", scenario="dynamic", grid_size=14) as env:
     observation, info = env.reset(seed=2026)
     observation, reward, terminated, truncated, info = env.step(4)  # Clean
 ```

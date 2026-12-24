@@ -4,7 +4,7 @@
 
 ### 0.1.0a2 (planned)
 
-- Add `CleaningRobotsBenchmark-v0` settings for the start position, initial dirt, dirt levels, cleaning strength, dirt hotspots and ending when clean.
+- Rename the paper benchmark to `CleaningRobots-v1` and add settings for the start position, initial dirt, dirt levels, cleaning strength, dirt hotspots and ending when clean.
 - Remove the `VacuumCleaningEnv` alias (use `CleaningRobotEnv`) and call the project a cleaning robot throughout.
 - Add a runnable package demo and fix direct-file imports against an older global install.
 - Use a clear obstacle cross consistently in the grid and legend.

@@ -5,7 +5,7 @@ from cleaning_robots_gym.envs.cleaning_robot_env import register_env_variant
 from cleaning_robots_gym.utils.config import load_env_config
 
 ENV_ID = "CleaningRobots-v0"
-BENCHMARK_ENV_ID = "CleaningRobotsBenchmark-v0"
+BENCHMARK_ENV_ID = "CleaningRobots-v1"
 
 
 def register_envs() -> None:

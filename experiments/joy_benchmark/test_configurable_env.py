@@ -294,7 +294,14 @@ class StartDirtEndHotspotsLevels(unittest.TestCase):
 
 
 class PackagedEnvironmentMatchesTheNotebook(unittest.TestCase):
-    """gym.make('CleaningRobotsBenchmark-v0') must be the environment of the single notebook."""
+    """gym.make('CleaningRobots-v1') must be the environment of the single notebook."""
+
+    def test_gym_ids(self):
+        with gym.make('CleaningRobots-v1', scenario='static', grid_size=7) as new:
+            self.assertIsInstance(new.unwrapped, CleaningRobotsBenchmarkEnv)
+        with gym.make('CleaningRobots-v0') as old:
+            self.assertNotIsInstance(old.unwrapped, CleaningRobotsBenchmarkEnv)
+        self.assertNotIn('CleaningRobotsBenchmark-v0', gym.registry)
 
     def test_same_steps_with_every_setting(self):
         every = dict(obstacles=10, obstacle_placement='uniform', resample_obstacles=True, docks=2,
