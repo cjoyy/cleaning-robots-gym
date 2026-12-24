@@ -66,12 +66,18 @@ For custom scenarios, common entries in `config` include:
 | Option | Meaning |
 | --- | --- |
 | `obstacles` | `"paper"`, a list of cells, or a random obstacle count. |
-| `docks` | A list of dock cells or a random dock count. The first dock is the starting position. |
+| `docks` | A list of dock cells or a random dock count. |
+| `start_position` | `"dock"` (the first dock, default), `"random"` (any free cell), or a `(row, column)`. |
+| `dock_levels` | Resolution of the relative dock offsets: 1 to `grid_size - 1`, or `"exact"`. Defaults to 3 (less on grids smaller than 4). |
 | `obstacle_placement` | `"spread"` or `"uniform"` for random obstacle placement. |
 | `resample_obstacles`, `resample_docks` | Regenerate the corresponding random layout at reset. |
 | `movement_success_probability` | Probability that an attempted move to a free cell succeeds. |
 | `spawn_events_per_step` | Expected number of dirt events per step across cleanable cells. |
 | `initial_battery` | A pair of bounds for the initial battery level. |
+| `resample_dirt` | Draw a new initial dirt map in every episode. |
+| `dmax`, `initial_dirt_probs`, `clean_power` | Highest dirt level, one probability per level from 0 to `dmax`, and levels removed by one Clean. |
+| `dirt_hotspots` | `(row1, col1, row2, col2, factor)` areas where new dirt is `factor` times as likely; the total rate is unchanged. |
+| `end_when_clean` | Terminate the episode once no dirt is left. Otherwise it is only truncated at `max_steps`. |
 | `max_steps` | Episode horizon, enforced by the environment. |
 | `map_seed`, `layout_seed` | Seeds for the initial dirt map and custom random layout. |
 

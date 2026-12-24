@@ -801,4 +801,3 @@ class CleaningRobotEnv(gym.Env):
             self._renderer = None
 
 
-VacuumCleaningEnv = CleaningRobotEnv

@@ -14,11 +14,11 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import _bootstrap  # noqa: F401 - enables direct execution from the checkout
-from cleaning_robots_gym import VacuumCleaningEnv
+from cleaning_robots_gym import CleaningRobotEnv
 
 
 def _build_policy_transition_and_reward(
-    env: VacuumCleaningEnv,
+    env: CleaningRobotEnv,
     states: List,
     state_index: Dict,
     policy: np.ndarray,
@@ -38,7 +38,7 @@ def _build_policy_transition_and_reward(
 
 
 def _solve_discounted_policy_value(
-    env: VacuumCleaningEnv,
+    env: CleaningRobotEnv,
     states: List,
     state_index: Dict,
     policy: np.ndarray,
@@ -50,7 +50,7 @@ def _solve_discounted_policy_value(
 
 
 def _solve_average_policy_value(
-    env: VacuumCleaningEnv,
+    env: CleaningRobotEnv,
     states: List,
     state_index: Dict,
     policy: np.ndarray,
@@ -75,7 +75,7 @@ def _solve_average_policy_value(
     return gain, bias
 
 
-def _initial_state_distribution(env: VacuumCleaningEnv, states: List, state_index: Dict) -> np.ndarray:
+def _initial_state_distribution(env: CleaningRobotEnv, states: List, state_index: Dict) -> np.ndarray:
     distribution = np.zeros(len(states), dtype=np.float64)
     battery_prob = 1.0 / float(env.battery_capacity + 1)
     obstacle_prob = 1.0 / float(len(env.possible_obstacle_sets))
@@ -103,7 +103,7 @@ def _initial_state_distribution(env: VacuumCleaningEnv, states: List, state_inde
 
 
 def _expected_action_reward_and_bias(
-    env: VacuumCleaningEnv,
+    env: CleaningRobotEnv,
     state_index: Dict,
     state,
     action_name: str,
@@ -285,7 +285,7 @@ class AverageRewardQLearning:
 
 
 class TabularValueIteration:
-    def __init__(self, env: VacuumCleaningEnv, discount_factor: float = 0.95,
+    def __init__(self, env: CleaningRobotEnv, discount_factor: float = 0.95,
                  max_iterations: int = 100, convergence_threshold: float = 1e-6):
         self.env = env
         self.gamma = discount_factor
@@ -682,7 +682,7 @@ def _run_with_timeout(func_name: str, args: tuple, kwargs: dict, timeout_seconds
 
 
 class TabularPolicyIteration:
-    def __init__(self, env: VacuumCleaningEnv, discount_factor: float = 0.95,
+    def __init__(self, env: CleaningRobotEnv, discount_factor: float = 0.95,
                  max_iterations: int = 100, convergence_threshold: float = 1e-6):
         self.env = env
         self.gamma = discount_factor
@@ -808,7 +808,7 @@ class TabularPolicyIteration:
 
 
 class AverageRewardValueIteration:
-    def __init__(self, env: VacuumCleaningEnv, max_iterations: int = 100,
+    def __init__(self, env: CleaningRobotEnv, max_iterations: int = 100,
                  convergence_threshold: float = 1e-6):
         self.env = env
         self.max_iterations = max_iterations
@@ -945,7 +945,7 @@ class AverageRewardValueIteration:
 
 
 class AverageRewardPolicyIteration:
-    def __init__(self, env: VacuumCleaningEnv, max_iterations: int = 100,
+    def __init__(self, env: CleaningRobotEnv, max_iterations: int = 100,
                  convergence_threshold: float = 1e-6):
         self.env = env
         self.max_iterations = max_iterations
@@ -1064,7 +1064,7 @@ class AverageRewardPolicyIteration:
 
 def generate_learning_curves(results: Dict, output_dir: Path, prefix: str, title: str):
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
-    fig.suptitle(f"Vacuum Cleaning Robot Environment - Learning Curves ({title})", 
+    fig.suptitle(f"Cleaning Robot Environment - Learning Curves ({title})", 
                  fontsize=16, fontweight="bold")
     
     # Q-Learning training

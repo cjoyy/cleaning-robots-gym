@@ -640,7 +640,7 @@ class CleaningRobotRenderer:
                 )
                 pygame.draw.circle(surface, colors["accent"], dot, 3)
 
-            draw_text("Vacuum Cleaner Simulation", (home.left + 170, home.top + 62), colors["text"], self._title_font)
+            draw_text("Cleaning Robot Simulation", (home.left + 170, home.top + 62), colors["text"], self._title_font)
             draw_text("Loading policy rollout...", (home.left + 172, home.top + 96), colors["muted"], self._font)
             draw_pill(pygame.Rect(home.left + 172, home.top + 130, 118, 26), dirt_mode, colors["accent_soft"], colors["accent"])
 

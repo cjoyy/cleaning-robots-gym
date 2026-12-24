@@ -20,6 +20,8 @@ import build_notebooks  # noqa: E402  (the environments the five existing notebo
 import configurable_env as ce  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, REPO)
+from cleaning_robots_gym.envs.benchmark_env import CleaningRobotsBenchmarkEnv  # noqa: E402
 GRIDS = (7, 14, 20, 25, 40, 50)
 # The deterministic (static) task as a special case of the configurable one.
 STATIC = dict(spawn_events_per_step=0., movement_success_probability=1., consumption_noise=0., discharge_rise=0.,
@@ -289,6 +291,31 @@ class StartDirtEndHotspotsLevels(unittest.TestCase):
         for bad in (dict(dmax=5), dict(dmax=0), dict(dmax=2.5), dict(clean_power=0)):
             with self.assertRaises(ValueError, msg=bad):
                 env(8, **bad)
+
+
+class PackagedEnvironmentMatchesTheNotebook(unittest.TestCase):
+    """gym.make('CleaningRobotsBenchmark-v0') must be the environment of the single notebook."""
+
+    def test_same_steps_with_every_setting(self):
+        every = dict(obstacles=10, obstacle_placement='uniform', resample_obstacles=True, docks=2,
+                     resample_docks=True, dock_levels='exact', start_position='random', resample_dirt=True, dmax=5,
+                     initial_dirt_probs=(.3, .2, .2, .1, .1, .1), clean_power=2., dirt_hotspots=[(1, 1, 4, 8, 3)],
+                     end_when_clean=True, max_steps=200)
+        cases = (('dynamic', 8, every), ('static', 14, {}), ('dynamic', 3, dict(obstacles=0)),
+                 ('static', 8, dict(obstacles=45, obstacle_placement='uniform', start_position=(1, 1))))
+        for scenario, grid, config in cases:
+            packaged = CleaningRobotsBenchmarkEnv(scenario=scenario, grid_size=grid, config=config)
+            notebook = env(grid, **(dict(STATIC, **config) if scenario == 'static' else config))
+            rng = np.random.default_rng(2)
+            for seed in (3, None, None):
+                np.testing.assert_array_equal(packaged.reset(seed=seed)[0], notebook.reset(seed=seed)[0])
+                for _ in range(200):
+                    action = int(rng.integers(7))
+                    a, b = packaged.step(action), notebook.step(action)
+                    np.testing.assert_array_equal(a[0], b[0])
+                    self.assertEqual(a[1:], b[1:])
+                    if b[2] or b[3]:
+                        break
 
 
 if __name__ == '__main__':

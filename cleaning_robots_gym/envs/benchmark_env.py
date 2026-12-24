@@ -1,7 +1,13 @@
 """Headless benchmark dynamics based on the standalone experiment environment.
 
-The benchmark presets follow the notebooks at commit 6c74f3c1.
-Coordinates are 1-based (row, column). The simulator truncates on max_steps.
+The benchmark presets follow experiments/joy_benchmark/configurable_env.py, the environment of the single
+notebook. With default values they reproduce the trained notebooks step by step.
+
+The deterministic (static) task is the special case spawn_events_per_step=0, movement_success_probability=1,
+consumption_noise=0, discharge_rise=0 and charge_taper_floor=1.
+
+Cells are (row, column), 1-based; row 1 is the northern edge. Episodes are truncated at max_steps; they
+terminate earlier only with end_when_clean.
 """
 from collections import deque
 from collections.abc import Mapping
@@ -32,16 +38,21 @@ class TaskConfig:
     resample_obstacles: bool = False   # True: new random obstacles in every episode
     resample_docks: bool = False       # True: new random dock cells in every episode
     layout_seed: int = 2026
+    start_position: object = 'dock'    # 'dock' (the first one), 'random' (any free cell) or (row, column)
     dock_levels: object = 3            # relative dock distance: 1 (sign only) ... grid_size-1, or 'exact'
     # Episode
     max_steps: int = 2000
+    end_when_clean: bool = False       # True: the episode ends once no dirt is left
     # Dirt
     map_seed: int = 2026               # initial dirt map
-    dmax: float = 3.
-    initial_dirt_probs: tuple = (.45, .25, .20, .10)  # P(level 0), ..., P(level 3)
+    resample_dirt: bool = False        # True: a new initial dirt map in every episode
+    dmax: float = 3.                   # highest dirt level (a whole number)
+    initial_dirt_probs: tuple = (.45, .25, .20, .10)  # P(level 0), ..., P(level dmax)
+    clean_power: float = 1.            # dirt levels removed by one Clean
     spawn_events_per_step: float = .18  # expected new-dirt events per step over the whole grid
     spawn_max: float = 1.
     dirt_weights: tuple = (1., .6, .3, 0.)  # size of a new-dirt event on a clean / low / medium / high cell
+    dirt_hotspots: tuple = ()          # (row1, col1, row2, col2, factor): new dirt is factor times as likely there
     # Motion
     movement_success_probability: float = .8
     # Battery
@@ -95,6 +106,7 @@ def make_task(grid_size, energy_divisor=1.116, **overrides):
     for name, value in energies.items():
         task.setdefault(name, round(value / energy_divisor, 8))
     task.setdefault('max_steps', horizon)
+    task.setdefault('dock_levels', min(3, max(1, grid_size - 1)))
     task['grid_size'] = grid_size
     return task
 
@@ -147,12 +159,17 @@ def uniform_obstacles(grid, count, rng, docks):
             chosen = set(rng.sample(cells, count))
             if connected(grid, chosen):
                 return chosen
-        chosen = set()  # dense layouts: add one obstacle at a time
-        for cell in rng.sample(cells, len(cells)):
-            if len(chosen) == count:
-                return chosen
-            if connected(grid, chosen | {cell}):
-                chosen.add(cell)
+        chosen = set()  # dense layouts: add one obstacle at a time, in passes, while it keeps the grid connected
+        order = rng.sample(cells, len(cells))
+        added = True
+        while added and len(chosen) < count:
+            added = False
+            for cell in order:
+                if len(chosen) < count and cell not in chosen and connected(grid, chosen | {cell}):
+                    chosen.add(cell)
+                    added = True
+        if len(chosen) == count:
+            return chosen
     raise ValueError(f'{count} obstacles cannot be placed on a {grid}x{grid} grid with all free cells reachable')
 
 
@@ -228,8 +245,17 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
     def _validate(c):
         if c.grid_size < 2 or c.max_steps < 1 or c.capacity <= 0:
             raise ValueError('Invalid grid, horizon or battery capacity')
-        if c.dmax != 3:
-            raise ValueError('Dirt levels are 0 to 3, so dmax must be 3')
+        if c.dmax < 1 or c.dmax != int(c.dmax):
+            raise ValueError('dmax must be a whole number of at least 1')
+        if c.clean_power <= 0:
+            raise ValueError('clean_power must be positive')
+        if c.start_position not in ('dock', 'random') and not (
+                isinstance(c.start_position, (tuple, list)) and len(c.start_position) == 2):
+            raise ValueError("start_position must be 'dock', 'random' or (row, column)")
+        for spot in c.dirt_hotspots:
+            if (len(spot) != 5 or not (1 <= spot[0] <= spot[2] <= c.grid_size)
+                    or not (1 <= spot[1] <= spot[3] <= c.grid_size) or spot[4] < 0):
+                raise ValueError('A hotspot is (row1, col1, row2, col2, factor >= 0) inside the grid')
         if c.dock_levels != 'exact' and not 1 <= c.dock_levels <= max(1, c.grid_size - 1):
             raise ValueError("dock_levels must be 1 to grid_size-1, or 'exact'")
         if c.obstacle_placement not in ('spread', 'uniform'):
@@ -243,8 +269,9 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
             raise ValueError('movement_success_probability must be in [0, 1]')
         if len(c.initial_battery) != 2 or not 0 <= c.initial_battery[0] <= c.initial_battery[1] <= c.capacity:
             raise ValueError('initial_battery must be (low, high) within [0, capacity]')
-        if len(c.initial_dirt_probs) != 4 or min(c.initial_dirt_probs) < 0 or not np.isclose(sum(c.initial_dirt_probs), 1):
-            raise ValueError('initial_dirt_probs must be four probabilities that sum to one')
+        if (len(c.initial_dirt_probs) != int(c.dmax) + 1 or min(c.initial_dirt_probs) < 0
+                or not np.isclose(sum(c.initial_dirt_probs), 1)):
+            raise ValueError('initial_dirt_probs must be dmax+1 probabilities that sum to one')
         if len(c.dirt_weights) != 4 or min(c.dirt_weights) < 0:
             raise ValueError('dirt_weights must be four nonnegative numbers')
         if not (0 <= c.consumption_noise < 1 and c.discharge_rise >= 0 and 0 < c.charge_taper_start < 1
@@ -287,20 +314,37 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
         if not docks:
             raise ValueError('At least one dock is needed')
 
+        start = None
+        if c.start_position not in ('dock', 'random'):
+            start = self._inside([c.start_position], 'start_position')[0]
         if fixed is None:
+            keep = docks if start is None or start in docks else docks + [start]
             place = spread_obstacles if c.obstacle_placement == 'spread' else uniform_obstacles
-            fixed = place(n, c.obstacles, random.Random(seed), docks)
+            fixed = place(n, c.obstacles, random.Random(seed), keep)
         if set(docks) & fixed:
             raise ValueError(f'Dock on an obstacle: {sorted(set(docks) & fixed)}')
+        if start in fixed:
+            raise ValueError(f'start_position {start} is on an obstacle')
         if not connected(n, fixed):
             raise ValueError('Some free cells cannot be reached; move or remove obstacles')
 
         self.obstacles, self.docks = fixed, list(docks)
         self._dock_set = set(docks)
-        self.dock = self.docks[0]  # the robot starts here
+        self.dock = self.docks[0]
+        self.start = self.dock if start is None else start  # not used when the start is random
         self.cleanable_cells = [p for p in self.cells if p not in self.obstacles and p not in self.docks]
         if not self.cleanable_cells:
             raise ValueError('No cell left to clean')
+        self._spawn_probability = c.spawn_events_per_step / len(self.cleanable_cells)
+        if c.dirt_hotspots:
+            weight = np.ones(len(self.cleanable_cells))
+            for row1, col1, row2, col2, factor in c.dirt_hotspots:
+                for i, (row, col) in enumerate(self.cleanable_cells):
+                    if row1 <= row <= row2 and col1 <= col <= col2:
+                        weight[i] *= factor
+            if not weight.sum():
+                raise ValueError('The hotspots leave no cell where new dirt can appear')
+            self._spawn_probability = c.spawn_events_per_step * weight / weight.sum()
 
     def _valid(self, p):
         return 1 <= p[0] <= self.rows and 1 <= p[1] <= self.cols and p not in self.obstacles
@@ -335,12 +379,16 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
         if ((c.resample_obstacles and isinstance(c.obstacles, int)) or
                 (c.resample_docks and isinstance(c.docks, int))):
             self._build_layout(int(self.np_random.integers(2 ** 31)), c.resample_obstacles, c.resample_docks)
-        self.pos = self.dock
+        if c.start_position == 'random':
+            free = [p for p in self.cells if p not in self.obstacles]
+            self.pos = free[int(self.np_random.integers(len(free)))]
+        else:
+            self.pos = self.start
         self.battery = (float(c.initial_battery[0]) if c.initial_battery[0] == c.initial_battery[1]
                         else float(self.np_random.uniform(*c.initial_battery)))
         self.reset_battery = self.battery
-        map_rng = np.random.default_rng(c.map_seed)
-        self.dirt = ArrayDirt({p: int(map_rng.choice(4, p=c.initial_dirt_probs)) for p in self.cleanable_cells})
+        map_rng = np.random.default_rng(int(self.np_random.integers(2 ** 31)) if c.resample_dirt else c.map_seed)
+        self.dirt = ArrayDirt({p: int(map_rng.choice(int(c.dmax) + 1, p=c.initial_dirt_probs)) for p in self.cleanable_cells})
         self.initial_dirt = float(self.dirt.data.sum())
         self.steps = 0
         self.depletions = 0
@@ -377,7 +425,7 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
             if self.pos in self._dock_set:
                 parts['clean'] -= c.dock_clean_penalty
             elif self.dirt[self.pos] > 0:
-                removed = min(self.dirt[self.pos], 1.)
+                removed = min(self.dirt[self.pos], c.clean_power)
                 self.dirt[self.pos] -= removed
                 parts['clean'] += c.alpha_clean * removed / c.dmax
             else:
@@ -405,7 +453,7 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
         exogenous = 0.
         dirt = self.dirt.data
         if c.spawn_events_per_step > 0:
-            hit = np.flatnonzero(self.np_random.random(dirt.size) < c.spawn_events_per_step / dirt.size)
+            hit = np.flatnonzero(self.np_random.random(dirt.size) < self._spawn_probability)
             if hit.size:
                 old = dirt[hit]
                 weight = np.asarray(c.dirt_weights)[np.where(old == 0, 0, np.where(old < .4 * c.dmax, 1,
@@ -417,7 +465,9 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
         denominator = c.dmax * len(self.cleanable_cells)
         parts['global_cleanliness'] = -c.alpha_global * (after / denominator) ** c.remaining_exponent
         self.steps += 1
-        return self._obs(), float(sum(parts.values())), False, self.steps >= self.max_steps, {
+        terminated = bool(c.end_when_clean and after == 0)
+        truncated = not terminated and self.steps >= self.max_steps
+        return self._obs(), float(sum(parts.values())), terminated, truncated, {
             'action': self.ACTIONS[a], 'is_success': after == 0, 'total_dirt': after,
             'normalized_dirt': after / denominator, 'dirt_removed': removed, 'exogenous_added': exogenous,
             'reward_parts': parts, 'battery_depleted': depleted, 'manual_reset': depleted, 'blocked': blocked,

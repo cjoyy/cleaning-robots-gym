@@ -1,7 +1,6 @@
 from gymnasium.envs.registration import register, registry
 
 from cleaning_robots_gym.envs.cleaning_robot_env import CleaningRobotEnv
-from cleaning_robots_gym.envs.cleaning_robot_env import VacuumCleaningEnv
 from cleaning_robots_gym.envs.cleaning_robot_env import register_env_variant
 from cleaning_robots_gym.utils.config import load_env_config
 
@@ -25,7 +24,6 @@ __all__ = [
     "BENCHMARK_ENV_ID",
     "CleaningRobotEnv",
     "ENV_ID",
-    "VacuumCleaningEnv",
     "load_env_config",
     "register_envs",
 ]

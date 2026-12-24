@@ -1,7 +1,7 @@
 # Cleaning Robots Gym
 
 Cleaning Robots Gym is a [Gymnasium](https://gymnasium.farama.org/) environment
-for training and evaluating robot vacuum policies. The robot navigates a
+for training and evaluating cleaning robot policies. The robot navigates a
 partially observed grid, cleans dirt, and returns to its dock to charge.
 Movement and dirt accumulation can be stochastic.
 
