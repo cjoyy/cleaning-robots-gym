@@ -259,16 +259,25 @@ def inputs():
                                 'every non-Charge action that ends at battery 0 relocates the robot to the dock with 5% battery '
                                 'and pays relocation_cost.')
 
-    # Dynamic 14x14-50x50: the static profile of the same grid (map, horizon, reward, hyperparameters, budget)
+    # 7x7 uses the same final setup as the larger grids (archived 7x7 layout, energy, horizon and 10M budget).
+    entry = profiles['7:static']
+    entry.update(environment='static_large', eval_interval=1_000_000)
+    entry['task'] = dict(entry['task'], remaining_exponent=.5, relocation_cost=300., relocation_battery=5.,
+                         replay_probability=0., initial_battery=[0., 100.])
+    entry['provenance'] = ('7x7 task of the archived latest static run with the final 14x14-50x50 setup: seven actions '
+                           '(Stay), remaining_exponent 0.5, relocation_cost 300, relocation with 5% battery, initial '
+                           'battery uniform 0-100.')
+
+    # Dynamic 7x7-50x50: the static profile of the same grid (map, horizon, reward, hyperparameters, budget)
     # with the stochastic transitions of dynamic_transitions.
-    for grid in GRIDS[1:]:
+    for grid in GRIDS:
         task = dict(profiles[f'{grid}:static']['task'], movement_success_probability=1. - SLIP_PROBABILITY,
                     consumption_noise=.05, discharge_rise=.25, charge_taper_start=.8, charge_taper_floor=.3,
                     spawn_events_per_step=SPAWN_EVENTS_PER_STEP, spawn_max=1., relocation_cost=1000.,
                     initial_battery=[0., 100.])
         for name in ('move_energy', 'clean_energy', 'stay_energy'):
             task[name] = [round(bound / 1.116, 8) for bound in task[name]]
-        profiles[f'{grid}:dynamic'] = profile(task, 'dynamic_large', 40_000_000, 1_000_000,
+        profiles[f'{grid}:dynamic'] = profile(task, 'dynamic_large', profiles[f'{grid}:static']['timesteps'], 1_000_000,
             f'Dynamic (issue 16) from the static {grid}x{grid} profile: slip {SLIP_PROBABILITY}, '
             f'{SPAWN_EVENTS_PER_STEP} dirt events per step, noisy consumption (energy / 1.116), CC-CV charging, '
             'relocation_cost 1000, initial battery uniform 0-100.', validation=5, final=20)
@@ -315,11 +324,11 @@ WORKDIR = Path("/kaggle/working") if Path("/kaggle/working").is_dir() else Path.
              'Pilih ukuran grid, stage, seed, dan tag. Setiap seed memakai model baru. '
              'Notebook menyimpan manifest, kurva reward, hasil argmax, dan model akhir di `joy_benchmark/`. '
              'Gunakan Kaggle CPU dan pilih **Save & Run All**. Instalasi versi paket memerlukan internet bila versinya berbeda.\n\n'
-             'Dynamic 14×14 sampai 50×50 memakai profil static grid yang sama ditambah slip 0,2, 0,18 kejadian dirt baru per '
+             'Dynamic 7×7 sampai 50×50 memakai profil static grid yang sama ditambah slip 0,2, 0,18 kejadian dirt baru per '
              'langkah, konsumsi baterai stokastik, pengisian CC-CV, `relocation_cost=1000`, dan baterai awal acak 0–100. '
              'Grid 14×14 sampai 50×50 memakai '
              'layout obstacle tersebar (sekitar 7% sel, sel tunggal, seed 2026); 7×7 tetap memakai layout arsip. '
-             'Static 14×14 sampai 50×50 memakai tujuh aksi (termasuk Stay), `remaining_exponent=0.5`, dan '
+             'Static 7×7 sampai 50×50 memakai tujuh aksi (termasuk Stay), `remaining_exponent=0.5`, dan '
              '`relocation_cost=300`; setiap aksi selain Charge yang membuat baterai 0 (juga di dock) memindahkan robot ke dock '
              'dengan baterai `relocation_battery=5` dan kena `relocation_cost`. '
              'Detail keputusan dan batas reproduksi ada di `experiments/joy_benchmark/README.md`.')),
