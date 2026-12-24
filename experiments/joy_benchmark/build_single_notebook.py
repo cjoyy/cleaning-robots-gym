@@ -41,15 +41,21 @@ RESAMPLE_OBSTACLES = False      # True: posisi obstacle diacak ulang tiap episod
 DOCKS = [(1, 1)]           # daftar posisi dock, atau jumlah dock acak (mis. 2)
 RESAMPLE_DOCKS = False          # True: posisi dock diacak ulang tiap episode
 LAYOUT_SEED = 2026         # menentukan obstacle/dock acak
-DOCK_LEVELS = 3            # ketelitian jarak relatif ke dock: 1 (arah saja) ... GRID_SIZE-1, atau 'exact'
+START_POSITION = 'dock'    # posisi awal robot: 'dock' (dock pertama), 'random' (sel bebas acak), atau (baris, kolom)
+DOCK_LEVELS = None         # ketelitian jarak relatif ke dock: 1 (arah saja) ... GRID_SIZE-1, atau 'exact' (None: 3)
 HORIZON = None             # panjang episode
+END_WHEN_CLEAN = False          # True: episode selesai begitu bersih; selain itu hanya dipotong di HORIZON
 
 # ---- Dirt ----
 MAP_SEED = 2026
-INITIAL_DIRT_PROBS = (0.45, 0.25, 0.20, 0.10)   # peluang level 0, 1, 2, 3
+RESAMPLE_DIRT = False      # True: dirt awal diacak ulang tiap episode
+DIRT_LEVELS = 3            # level dirt tertinggi
+INITIAL_DIRT_PROBS = (0.45, 0.25, 0.20, 0.10)   # peluang level 0 ... DIRT_LEVELS (DIRT_LEVELS + 1 angka)
+CLEAN_POWER = 1.0          # level dirt yang hilang sekali Clean
 SPAWN_EVENTS_PER_STEP = 0.18                    # kejadian dirt baru per langkah, seluruh grid (0 = tidak ada)
 SPAWN_MAX = 1.0
 DIRT_WEIGHTS = (1.0, 0.6, 0.3, 0.0)             # besar dirt baru pada sel bersih / rendah / sedang / tinggi
+DIRT_HOTSPOTS = []         # area yang lebih cepat kotor: [(baris1, kolom1, baris2, kolom2, kali), ...]
 
 # ---- Gerak dan baterai ----
 MOVE_SUCCESS = 0.8         # 1 = tidak pernah slip
@@ -110,10 +116,13 @@ TASK = configurable_env.make_task(
     blocked_move_penalty=BLOCKED_MOVE_PENALTY, stay_cost=STAY_COST, clean_cost=CLEAN_COST,
     waste_penalty=WASTE_PENALTY, dock_clean_penalty=DOCK_CLEAN_PENALTY, charge_cost=CHARGE_COST,
     full_charge_penalty=FULL_CHARGE_PENALTY, away_charge_penalty=AWAY_CHARGE_PENALTY,
-    relocation_cost=RELOCATION_COST)
+    relocation_cost=RELOCATION_COST, start_position=START_POSITION, end_when_clean=END_WHEN_CLEAN,
+    resample_dirt=RESAMPLE_DIRT, dmax=DIRT_LEVELS,
+    clean_power=CLEAN_POWER, dirt_hotspots=DIRT_HOTSPOTS)
 
 DETERMINISTIC = (SPAWN_EVENTS_PER_STEP == 0 and MOVE_SUCCESS == 1 and CONSUMPTION_NOISE == 0
-                 and DISCHARGE_RISE == 0 and CHARGE_TAPER_FLOOR == 1)
+                 and DISCHARGE_RISE == 0 and CHARGE_TAPER_FLOOR == 1 and START_POSITION != 'random'
+                 and not (RESAMPLE_DIRT or RESAMPLE_OBSTACLES or RESAMPLE_DOCKS))
 STAGE = 'static' if DETERMINISTIC else 'dynamic'   # nama folder output
 GRID = GRID_SIZE
 PROFILES = {f'{GRID}:{STAGE}': dict(
@@ -127,9 +136,10 @@ OBSTACLES_BY_GRID = {}
 preview = configurable_env.StandaloneCleaningRobotEnv(configurable_env.TaskConfig(**TASK))
 print(json.dumps(TASK, indent=2))
 print(f'{len(preview.cleanable_cells)} sel bisa dibersihkan, {len(preview.obstacles)} obstacle, '
-      f'dock di {preview.docks}')
+      f'dock di {preview.docks}, start di {"sel acak" if START_POSITION == "random" else preview.start}')
 for row in range(1, GRID + 1):
-    print(' '.join('D' if (row, col) in preview.docks else '#' if (row, col) in preview.obstacles else '.'
+    print(' '.join('S' if (row, col) == preview.start != preview.dock and START_POSITION != 'random' else
+                   'D' if (row, col) in preview.docks else '#' if (row, col) in preview.obstacles else '.'
                    for col in range(1, GRID + 1)))'''
 
 TRAIN = '''output, results = run_selected(ALGORITHM, GRID, STAGE, SEEDS, WORKDIR, RUN_TAG, SMOKE_TEST, None, STOP_AT, RESUME_DIR)

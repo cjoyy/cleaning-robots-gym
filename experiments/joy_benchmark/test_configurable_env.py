@@ -130,6 +130,17 @@ class Configuration(unittest.TestCase):
             with self.assertRaises(ValueError, msg=bad):
                 env(8, **bad)
 
+    def test_tiny_grids_work_with_default_dock_levels(self):
+        for grid in (2, 3):
+            e = env(grid, obstacles=0)
+            self.assertEqual(e.dock_levels, grid - 1)
+            e.reset(seed=0)
+
+    def test_dense_uniform_obstacles(self):
+        for seed in range(10):
+            e = env(8, obstacles=45, obstacle_placement='uniform', layout_seed=seed)
+            self.assertEqual((len(e.obstacles), len(e.cleanable_cells)), (45, 18))
+
     def test_dock_levels_from_sign_only_to_exact_offset(self):
         for levels, expected in ((1, (-1, 1)), (3, (-1 / 3, 1 / 3)), ('exact', (-.3, .1)), (10, (-.3, .1))):
             e = env(11, obstacles=0, dock_levels=levels)
@@ -181,6 +192,103 @@ class Configuration(unittest.TestCase):
             docks_only.reset(seed=seed)
             self.assertEqual(docks_only.obstacles, obstacles)
             self.assertFalse(set(docks_only.docks) & obstacles)
+
+
+class StartDirtEndHotspotsLevels(unittest.TestCase):
+
+    def test_start_cell_listed(self):
+        e = env(8, start_position=(5, 5))
+        e.reset(seed=0)
+        self.assertEqual(e.pos, (5, 5))
+
+    def test_random_start_is_a_free_cell_fixed_by_the_seed(self):
+        e = env(8, obstacles=20, obstacle_placement='uniform', start_position='random')
+        starts = []
+        for seed in [*range(30), 0]:
+            e.reset(seed=seed)
+            self.assertNotIn(e.pos, e.obstacles)
+            starts.append(e.pos)
+        self.assertGreater(len(set(starts)), 5)
+        self.assertEqual(starts[0], starts[-1])
+
+    def test_listed_start_is_kept_free_of_random_obstacles(self):
+        e = env(8, obstacles=40, obstacle_placement='uniform', resample_obstacles=True, start_position=(6, 6))
+        for seed in range(20):
+            e.reset(seed=seed)
+            self.assertNotIn((6, 6), e.obstacles)
+
+    def test_invalid_start_is_rejected(self):
+        for bad in ((2, 4), (0, 1), (9, 9), 'corner'):
+            with self.assertRaises(ValueError, msg=bad):
+                env(7, start_position=bad)
+
+    def test_initial_dirt_fixed_by_default_or_new_every_episode(self):
+        def dirt(e, seed):
+            e.reset(seed=seed)
+            return e.dirt.data.copy()
+
+        fixed = env(10)
+        np.testing.assert_array_equal(dirt(fixed, 1), dirt(fixed, 2))
+        fresh = env(10, resample_dirt=True)
+        self.assertFalse(np.array_equal(dirt(fresh, 1), dirt(fresh, 2)))
+        np.testing.assert_array_equal(dirt(fresh, 1), dirt(fresh, 1))
+
+    def test_episode_can_end_when_everything_is_clean(self):
+        for flag in (False, True):
+            e = env(8, obstacles=0, initial_dirt_probs=(1, 0, 0, 0), spawn_events_per_step=0, end_when_clean=flag)
+            e.reset(seed=0)
+            e.pos, e.battery = (4, 4), 100.
+            e.dirt[(4, 4)] = 1.
+            self.assertEqual(e.step(4)[2], flag)
+
+    def test_otherwise_the_episode_is_only_cut_at_the_horizon(self):
+        e = env(8, obstacles=0, end_when_clean=True, max_steps=3)
+        e.reset(seed=0)
+        e.pos, e.battery = (4, 4), 1e-9
+        ends = [e.step(2)[2:5] for _ in range(3)]
+        self.assertTrue(ends[0][2]['battery_depleted'])  # an empty battery leads to a rescue, not to the end
+        self.assertEqual([(t, c) for t, c, _ in ends], [(False, False), (False, False), (False, True)])
+
+    def test_hotspots_move_new_dirt_without_changing_its_total_rate(self):
+        def hits(factor):
+            e = env(8, obstacles=0, initial_dirt_probs=(1, 0, 0, 0), spawn_events_per_step=2,
+                    dirt_hotspots=[(1, 1, 4, 8, factor)])
+            top = bottom = 0
+            for seed in range(300):
+                e.reset(seed=seed)
+                e.step(6)
+                for (row, _), value in e.dirt.items():
+                    if value:
+                        top, bottom = top + (row <= 4), bottom + (row > 4)
+            return top, bottom
+
+        top, bottom = hits(0)
+        self.assertEqual(top, 0)
+        self.assertTrue(450 < bottom < 750, bottom)  # 2 events per step over 300 steps
+        top, bottom = hits(9)
+        self.assertGreater(top, 5 * bottom)
+        self.assertTrue(450 < top + bottom < 750, top + bottom)
+
+    def test_invalid_hotspots_are_rejected(self):
+        for bad in ([(1, 1, 9, 9, 2)], [(3, 3, 2, 2, 2)], [(1, 1, 2, 2, -1)], [(1, 1, 8, 8, 0)], [(1, 1, 2, 2)]):
+            with self.assertRaises(ValueError, msg=bad):
+                env(8, dirt_hotspots=bad)
+
+    def test_number_of_dirt_levels_and_cleaning_strength(self):
+        e = env(10, dmax=5, initial_dirt_probs=(.1, .1, .2, .2, .2, .2), clean_power=2)
+        obs = e.reset(seed=0)[0]
+        self.assertEqual(e.dirt.data.max(), 5)
+        self.assertTrue(e.observation_space.contains(obs))
+        e.pos, e.battery = (5, 5), 100.
+        e.dirt[(5, 5)] = 5.
+        info = e.step(4)[4]
+        self.assertEqual((e.dirt[(5, 5)], info['dirt_removed']), (3., 2.))
+        self.assertAlmostEqual(info['reward_parts']['clean'], -.1 + 15 * 2 / 5)
+
+    def test_invalid_dirt_levels_are_rejected(self):
+        for bad in (dict(dmax=5), dict(dmax=0), dict(dmax=2.5), dict(clean_power=0)):
+            with self.assertRaises(ValueError, msg=bad):
+                env(8, **bad)
 
 
 if __name__ == '__main__':
