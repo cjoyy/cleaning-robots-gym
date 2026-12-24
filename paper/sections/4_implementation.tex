@@ -1,0 +1,88 @@
+\section{Implementation and Experimental Setup}
+\label{sec:implementation}
+\label{subsec:gym_environment}
+
+\subsection{Gymnasium package}
+\label{subsec:installation_usage}
+\label{subsec:environment_interface}
+
+The review archive \nolinkurl{environment-review.zip} contains the
+configurable package. From the extracted directory, run
+\texttt{python -m pip install .}, followed by
+\nolinkurl{python examples/custom_layout.py}. Importing
+\texttt{cleaning\_robots\_gym} registers \texttt{CleaningRobots-v0}.
+The Gymnasium interface exposes \texttt{reset(seed=...)} and
+\texttt{step(action)}. The configuration accepts the grid dimensions,
+dock and obstacle locations, movement success probability, and dirt
+dynamics. Rendering is optional.
+
+The package provides a reusable simulator and a default scenario.
+The benchmark below uses standalone environment snapshots with the
+dynamics in Section~\ref{sec:mdp}. Use those snapshots with the matching
+run configurations and checkpoints to reproduce the results. In
+particular, the packaged environment and the benchmark use different
+action indices and observation normalization.
+
+\subsection{Experimental setup}
+\label{subsec:experimental_setup}
+
+The benchmark uses five fixed square grids
+(Table~\ref{tab:benchmark_grids}). The robot starts at the dock at
+\((1,1)\), with a battery level drawn uniformly from \([0,100]\).
+Each grid uses a fixed obstacle layout and fixed initial dirt map
+generated with map seed 2026. Initial dirt levels \(0,1,2,3\) have
+probabilities \(0.45,0.25,0.20,0.10\). The policy observes the 14
+features in Appendix~\ref{app:standalone_observation} and may choose
+any of the seven actions. Each Clean removes up to one dirt unit.
+The horizon truncates the episode even if the grid becomes clean.
+Depletion after a non-Charge action leaves the robot at the dock
+with a battery level of 5. Each grid has its own horizon and energy
+cost so that cleaning larger maps requires more steps without making
+a single charge cover the entire task.
+
+\begin{table*}[t]
+\centering\small
+\caption{Grid settings for the large-grid benchmark. The dynamic scenario uses the same geometry and horizon with the energy adjustment in the text.}
+\label{tab:benchmark_grids}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Grid & Obstacles & Cleanable cells & Initial dirt & Horizon & Static move energy & Static clean energy \\
+\midrule
+\(14\times14\) & 14 & 181 & 163 & 2,000 & 0.25 & 0.50 \\
+\(20\times20\) & 28 & 371 & 357 & 4,000 & 0.1225 & 0.245 \\
+\(25\times25\) & 44 & 580 & 558 & 6,500 & 0.0784 & 0.1568 \\
+\(40\times40\) & 112 & 1,487 & 1,487 & 10,000 & 0.03 & 0.06 \\
+\(50\times50\) & 175 & 2,324 & 2,260 & 15,000 & 0.02 & 0.04 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Static scenario.}
+Movement succeeds for valid targets. Dirt changes through cleaning alone.
+Stay consumes one tenth of the energy of Move, and Charge at the dock
+adds up to 5 units.
+
+\paragraph{Dynamic scenario.}
+Valid moves succeed with probability 0.8. For Move, Clean, and Stay,
+the simulator divides the corresponding static energy by 1.116 and
+multiplies it by the battery-dependent factor
+\(1+0.25(1-b/B_{\max})\) and an independent uniform factor from
+\([0.95,1.05]\). Charge adds 5 units up to 80\% state of charge.
+Above that level the gain falls linearly towards 1.5 units at full
+charge, with the battery level capped at capacity. Each cleanable cell
+has a dirt-event probability of \(0.18/N_{\mathrm{clean}}\) per step.
+The base increment is uniform on \([0,1]\), with category weights
+\(1,0.6,0.3,0\) from clean to high dirt.
+
+\paragraph{Reward.}
+The maximum dirt level per cell, \(D_{\max}\), is 3. The global
+remaining-dirt penalty uses \(\alpha_{\mathrm{global}}=20\) and
+\(q=0.5\). The local cleaning weight is
+\(\alpha_{\mathrm{clean}}=15\). For example, removing one unit gives
+a local reward of 4.9 after the cleaning cost of 0.1. Cleaning at the
+dock or on an empty cell costs an additional 2. Move costs 0.005,
+including slips and blocked moves. Stay has no direct reward cost.
+Charge costs 0.05, with an additional 2 at full battery level or 5
+away from the dock. A depletion event costs 300 in the static scenario
+and 1,000 in the dynamic scenario. Training multiplies the total reward
+by 0.01. Evaluation return uses the original reward units.

@@ -1,0 +1,5 @@
+- A grid-based MDP models navigation, cleaning, charging, and battery use.
+- The policy observes nearby cells while the simulator tracks the dirt map.
+- The Gymnasium package supports custom obstacles, docks, and dirt dynamics.
+- Five learned policies were evaluated on static grids up to 50 by 50.
+- The sweep baseline ended all static rollouts with zero dirt and depletion.

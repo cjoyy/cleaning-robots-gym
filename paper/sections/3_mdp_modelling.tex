@@ -1,0 +1,969 @@
+\section{MDP Modelling}
+\label{sec:mdp}
+
+The simulator models vacuum cleaning as a Markov Decision Process (MDP).
+The robot navigates a grid, removes dirt, and manages its battery. Depending
+on the scenario, movement, energy use, and dirt accumulation can be
+stochastic. The policy receives a partial observation of the simulator state
+and selects one of seven actions at each step.
+
+We define the MDP model as
+\[
+\mathcal{M}
+=
+\left(
+\mathcal{S},
+\mathcal{A},
+\mathcal{T},
+p,
+R,
+\mathring{p}
+\right),
+\]
+where \(\mathcal{S}\) is the state set, \(\mathcal{A}\) is the action set,
+\(\mathcal{T}\) is the time set, \(p\) is the one-step state-transition
+distribution, \(R\) is the reward rule for a realized transition, and
+\(\mathring{p}\) is the initial-state distribution. The state, action, and
+sampled transition outcomes jointly determine the next state and the
+reward \citep{sutton2018reinforcement}.
+
+The environment evolves in discrete time steps indexed by \(\mathcal{T}=\{0,1,2,\ldots\}\). 
+Each transition from \(t\) to \(t+1\) represents one decision step in which
+the robot selects and executes a single action. A decision step may be mapped
+to a real-time duration depending on the physical implementation. For example,
+one step may correspond to five seconds of robot operation. However, this
+duration is specified separately as an implementation parameter. The
+experimental rollout limit truncates the continuing process at a fixed
+step count.
+
+Figure~\ref{fig:mdp_overview} gives an overview of the agent--environment
+interaction. The agent receives a partial observation, selects one of the
+seven actions, and receives a reward from the environment.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={draw=black, line width=0.8pt, rounded corners=8pt, fill=white},
+    card/.style={draw=gray!70, line width=0.6pt, rounded corners=4pt, fill=gray!5,
+                 text width=4.3cm, minimum height=1.4cm, align=center, inner sep=3pt,
+                 font=\footnotesize},
+    lbl/.style={font=\footnotesize, align=center, text width=3.4cm}
+]
+
+% ---------- Agent ----------
+\draw[box] (0,1.4) rectangle (4.5,6.6);
+\node[font=\bfseries\large] at (2.25,6.0) {Agent};
+\node[align=center, font=\small] at (2.25,5.2) {Receives observation $o_t$};
+\node[align=center, font=\small] at (2.25,3.3) {Output action $a_t$};
+
+% ---------- Environment ----------
+\draw[box] (8,1.4) rectangle (18.3,6.6);
+\node[font=\bfseries\large] at (13.15,6.1) {Environment};
+\node[font=\small] at (13.15,5.55)
+    {Grid $\mathcal{G}=\{1,\dots,H\}\times\{1,\dots,W\}$, obstacles $O$, dock $g_D$};
+
+\node[card] at (10.6,4.35) {\textbf{Position} $g$\\[1pt]Robot cell on the grid};
+\node[card] at (15.7,4.35) {\textbf{Battery} $b$\\[1pt]Remaining energy in $[0,B_{\max}]$};
+\node[card] at (10.6,2.65) {\textbf{Dirt map} $\mathbf d$\\[1pt]Dirt at every cleanable cell};
+\node[card] at (15.7,2.65) {\textbf{Observation features}\\[1pt]Local status $\mathbf z$ and dock offset $\boldsymbol\delta$};
+
+% ---------- Arrows ----------
+% 1. Action (Agent -> Environment) di paling atas
+\draw[-{Stealth[length=3mm]}, thick] (4.5,5.2) -- (8,5.2);
+\node[lbl, align=center] at (6.25,5.85) {action $a_t\in\mathcal{A}$\\\scriptsize(N, S, E, W, Clean, Charge, Stay)};
+
+% 2. Observation (environment to agent)
+\draw[-{Stealth[length=3mm]}, thick] (8,3.3) -- (4.5,3.3);
+\node[lbl] at (6.25,3.75) {observation $o_t=(g,b,\mathbf{z},\boldsymbol{\delta})$};
+
+% 3. Reward (Environment -> Agent) di bawah
+\draw[-{Stealth[length=3mm]}, thick, dashed] (8,2.0) -- (4.5,2.0);
+\node[lbl] at (6.25,2.45) {reward $r_{t+1}$};
+
+\end{tikzpicture}
+}
+\caption{Agent--environment interaction. The simulator updates the full
+state \(s_t=(g_t,b_t,\mathbf d_t)\) and projects it onto the policy observation
+\(o_t\).}
+\label{fig:mdp_overview}
+\end{figure*}
+
+% ==================== Fig. grid + local observation (combined, single tikzpicture) ====================
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[scale=1.3, legendtext/.style={font=\small, align=center}]
+
+\newcommand{\drawdockicon}[2]{%
+\begin{scope}[shift={(#1,#2)}]
+    \draw[black, line width=0.8pt, rounded corners=1.2pt]
+        (-0.14,-0.16) rectangle (0.14,0.17);
+    \draw[black, line width=0.45pt, rounded corners=0.8pt]
+        (-0.085,-0.07) rectangle (0.085,0.09);
+    \draw[black, line width=0.8pt]
+        (-0.18,-0.20) -- (0.18,-0.20);
+    \draw[black, line width=0.55pt]
+        (-0.08,-0.16) -- (-0.08,-0.20);
+    \draw[black, line width=0.55pt]
+        ( 0.08,-0.16) -- ( 0.08,-0.20);
+    \draw[black, line width=0.7pt, line join=round]
+        (0.015,0.07) --
+        (-0.045,-0.005) --
+        (0.00,-0.005) --
+        (-0.02,-0.085) --
+        (0.055,0.01) --
+        (0.01,0.01);
+\end{scope}
+}
+
+\newcommand{\drawroboticon}[3][1]{%
+\begin{scope}[shift={(#2,#3)}, scale=#1]
+    \draw[black, dashed, line width=0.65pt] (0,0) circle (0.35);
+    \draw[black, line width=0.9pt, fill=white] (0,0) circle (0.24);
+    \draw[black, line width=0.6pt, fill=white] (0,0.10) circle (0.055);
+    \draw[black, line width=0.55pt] (0,0) circle (0.10);
+    \fill[black] (0,0) circle (0.018);
+    \fill[black] (-0.10,0.02) circle (0.015);
+    \fill[black] ( 0.10,0.02) circle (0.015);
+    \draw[black, line width=0.55pt]
+        (-0.09,-0.06) arc[start angle=210,end angle=330,radius=0.13];
+    \draw[black, line width=0.4pt] (-0.18,-0.02) -- (-0.23,-0.05);
+    \draw[black, line width=0.4pt] (-0.18,-0.02) -- (-0.23, 0.00);
+    \draw[black, line width=0.4pt] ( 0.18,-0.02) -- ( 0.23,-0.05);
+    \draw[black, line width=0.4pt] ( 0.18,-0.02) -- ( 0.23, 0.00);
+\end{scope}
+}
+
+% ---------------- PANEL (a): full 5x5 grid, original dirt/obstacle layout ----------------
+\def\W{5}
+\def\H{5}
+
+\draw[step=1cm, gray!55, line width=0.45pt] (0,0) grid (\W,\H);
+\draw[black, line width=0.8pt] (0,0) rectangle (\W,\H);
+
+\draw[<->, thick] (0,-0.55) -- (\W,-0.55);
+\node[font=\small] at (2.5,-0.85) {width $W$};
+\draw[<->, thick] (-0.45,0) -- (-0.45,\H);
+\node[font=\small, rotate=90] at (-0.80,2.5) {height $H$};
+
+% Dock
+\fill[green!10] (0,4) rectangle (1,5);
+\drawdockicon{0.5}{4.62}
+\node[font=\scriptsize] at (0.5,4.16) {Dock $(d)$};
+
+% Dry dirt (low)
+\fill[pattern=north east lines, pattern color=orange!85!black] (4,4) rectangle (5,5);
+\fill[pattern=north east lines, pattern color=orange!85!black] (1,3) rectangle (2,4);
+
+% Wet dirt (medium)
+\fill[pattern=north west lines, pattern color=blue!75] (3,3) rectangle (4,4);
+\fill[pattern=north west lines, pattern color=blue!75] (0,2) rectangle (1,3);
+
+% Sticky dirt (high)
+\fill[pattern=horizontal lines, pattern color=red!75] (4,2) rectangle (5,3);
+\fill[pattern=horizontal lines, pattern color=red!75] (2,1) rectangle (3,2);
+
+% Obstacles
+\fill[black] (1,1) rectangle (2,2);
+\node[text=white, font=\bfseries] at (1.5,1.5) {$O_1$};
+\fill[black] (3,1) rectangle (4,2);
+\node[text=white, font=\bfseries] at (3.5,1.5) {$O_2$};
+\fill[black] (4,0) rectangle (5,1);
+\node[text=white, font=\bfseries] at (4.5,0.5) {$O_3$};
+
+% Robot cell, with icon in upper part and label in lower part (same pattern as Dock)
+\fill[gray!5] (2,2) rectangle (3,3);
+\drawroboticon{2.5}{2.62}
+\node[font=\scriptsize] at (2.5,2.16) {Robot $(r)$};
+
+% dashed observation window + redraw grid/border on top of fills
+\draw[red, thick, dashed] (1,1) rectangle (4,4);
+\draw[step=1cm, gray!55, line width=0.45pt] (0,0) grid (\W,\H);
+\draw[black, line width=0.8pt] (0,0) rectangle (\W,\H);
+
+\node[font=\normalsize] at (2.5,-1.3) {(a) Household grid environment.};
+
+% ---------------- single red dashed arrow, pointing right from (a) to (b) ----------------
+\def\bx{7.0}
+\draw[red, thick, dashed, -{Stealth[length=4mm]}] (4.1,2.5) -- (\bx-0.1,2.5);
+
+% ---------------- PANEL (b): enlarged 3x3 local observation, vertically centered with (a) ----------------
+\begin{scope}[shift={(\bx,-1.0)}, xscale=1.4, yscale=1.4]
+
+\draw[step=1cm, gray!55, line width=0.45pt] (0,1) grid (3,4);
+\draw[black, line width=0.8pt] (0,1) rectangle (3,4);
+
+\fill[pattern=north east lines, pattern color=orange!85!black] (0,3) rectangle (1,4); % NW: low
+\fill[pattern=north west lines, pattern color=blue!75]         (2,3) rectangle (3,4); % NE: medium
+\fill[black]                                                   (0,1) rectangle (1,2); % SW: obstacle
+\fill[pattern=horizontal lines, pattern color=red!75]          (1,1) rectangle (2,2); % S: high
+\fill[black]                                                   (2,1) rectangle (3,2); % SE: obstacle
+
+\draw[step=1cm, gray!55, line width=0.45pt] (0,1) grid (3,4);
+\draw[red, thick, dashed] (0,1) rectangle (3,4);
+\draw[black, line width=0.8pt] (0,1) rectangle (3,4);
+
+% robot icon shifted to upper part of its cell, label in lower part (same pattern as panel a)
+\fill[gray!5] (1,2) rectangle (2,3);
+\drawroboticon[0.8]{1.5}{2.6}
+\node[font=\normalsize] at (1.5,2.18) {$z_{\text{self}}$};
+
+\node[font=\normalsize] at (0.5,3.5)  {$z_{NW}$};
+\node[font=\normalsize] at (1.5,3.5)  {$z_{N}$};
+\node[font=\normalsize] at (2.5,3.5)  {$z_{NE}$};
+\node[font=\normalsize] at (0.5,2.5)  {$z_{W}$};
+\node[font=\normalsize] at (2.5,2.5)  {$z_{E}$};
+\node[font=\normalsize, text=white] at (0.5,1.5)  {$z_{SW}$};
+\node[font=\normalsize] at (1.5,1.5)  {$z_{S}$};
+\node[font=\normalsize, text=white] at (2.5,1.5)  {$z_{SE}$};
+
+\end{scope}
+
+\node[font=\normalsize] at (\bx+2.1,-1.3) {(b) Local grid-status observation $\mathbf{z}$.};
+
+% ---------------- shared legend (enlarged) ----------------
+% MANUAL CONFIG — adjust these to position/center the legend:
+\def\legendxshift{2}   % horizontal shift of the whole legend block
+\def\legendyshift{-2.9}  % vertical shift of the whole legend block
+\def\legendgap{1.5}      % horizontal spacing between legend items
+
+\begin{scope}[shift={(\legendxshift,\legendyshift)}]
+    \def\s{0.55}
+
+    \begin{scope}[shift={(-1*\legendgap,0)}]
+        \fill[green!10] (0,0) rectangle (\s,\s);
+        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \drawdockicon{0.27}{0.30}
+        \node[legendtext] at (0.27,-0.42) {Dock $(d)$};
+    \end{scope}
+
+    \begin{scope}[shift={(0*\legendgap,0)}]
+        \fill[gray!5] (0,0) rectangle (\s,\s);
+        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \drawroboticon[0.7]{0.27}{0.27}
+        \node[legendtext] at (0.27,-0.42) {Robot $(r)$};
+    \end{scope}
+
+    \begin{scope}[shift={(1*\legendgap,0)}]
+        \fill[pattern=north east lines, pattern color=orange!85!black] (0,0) rectangle (\s,\s);
+        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \node[legendtext] at (0.27,-0.46) {Low \\Dirt Level};
+    \end{scope}
+
+    \begin{scope}[shift={(2*\legendgap,0)}]
+        \fill[pattern=north west lines, pattern color=blue!75] (0,0) rectangle (\s,\s);
+        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \node[legendtext] at (0.27,-0.46) {Medium \\Dirt Level};
+    \end{scope}
+
+    \begin{scope}[shift={(3*\legendgap,0)}]
+        \fill[pattern=horizontal lines, pattern color=red!75] (0,0) rectangle (\s,\s);
+        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \node[legendtext] at (0.27,-0.46) {High \\Dirt Level};
+    \end{scope}
+
+    \begin{scope}[shift={(4*\legendgap,0)}]
+        \fill[black] (0,0) rectangle (\s,\s);
+        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \node[legendtext] at (0.27,-0.42) {Obstacle\\$(O)$};
+    \end{scope}
+
+    \begin{scope}[shift={(5*\legendgap,0)}]
+        \fill[white] (0,0) rectangle (\s,\s);
+        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \node[legendtext] at (0.27,-0.46) {Clean\\$(d_k=0)$};
+    \end{scope}
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{An illustrative example of a household grid environment including
+the dock location, robot position, dirt tiles, and obstacle cells; the
+dashed red arrow points from the robot's \(3\times3\) local observation
+window to its corresponding local grid-status observation
+\(\mathbf{z}\), consisting of the robot's current cell
+(\(z_{\text{self}}\)) and its eight surrounding cells.}
+\label{fig:grid_and_local_obs}
+\end{figure*}
+
+\subsection{Simulator State and Policy Observation}
+\label{subsec:state_set}
+
+Let \(\mathcal C=\mathcal G\setminus(O\cup\{g_D\})\) be the set of
+cleanable cells, and let \(\mathcal D\) be the set of allowed dirt levels
+for one cell. The simulator state contains the position \(g_t\), the
+battery level \(b_t\), and the dirt map \(\mathbf d_t=(d_{t,x})_{x\in\mathcal C}\).
+\[
+\mathcal S=(\mathcal G\setminus O)\times[0,B_{\max}]\times\mathcal D^{|\mathcal C|}.
+\]
+For static discrete dirt, \(\mathcal D=\{0,1,\ldots,D_{\max}\}\) with
+integer \(D_{\max}\). For continuous dirt,
+\(\mathcal D=[0,D_{\max}]\). The grid dimensions, obstacles, and dock
+are fixed for each scenario.
+
+The policy receives \(o_t=(g_t,b_t,\mathbf z_t,\boldsymbol\delta_t)\).
+The nine local cell statuses \(\mathbf z_t\) and the two dock offsets
+\(\boldsymbol\delta_t\) are deterministic functions of the simulator state
+and map. Two states with the same observation can differ in dirt outside
+the local window and therefore yield different global rewards. The policy
+thus operates under partial observability.
+
+
+% ============================================================
+\subsubsection{Robot Position}
+\label{subsubsec:grid_environment}
+
+The grid has \(H\) rows and \(W\) columns. We write a cell as \(g=(i,j)\),
+with rows increasing southward and columns eastward.
+\[
+\mathcal{G}=\{1,\dots,H\}\times\{1,\dots,W\}.
+\]
+A single fixed cell serves as the docking station, \(g_D\in\mathcal{G}\).
+
+The environment may contain fixed obstacle cells,
+\[
+O\subset\mathcal{G}\setminus\{g_D\}, \qquad |O|=n,
+\]
+representing furniture, walls, or other locations that the robot cannot traverse.
+
+The robot occupies one traversable cell \(g\in\mathcal G\setminus O\).
+
+\subsubsection{Battery Level}
+\label{subsubsec:battery}
+
+Let \(B_{\max}>0\) denote the maximum battery capacity. The battery level
+is represented by a continuous scalar \(b\in[0,B_{\max}]\),
+where \(b=0\) represents a fully depleted battery level and
+\(b=B_{\max}\) represents a fully charged battery level.
+
+The parameter \(B_{\max}\) defines the battery-capacity scale of the
+model. Its numerical value is not fixed by the MDP formulation and is
+specified as part of the experimental configuration.
+
+\subsubsection{Local Grid Status}
+\label{subsubsec:local}
+
+We model the robot as having local observability of its surroundings.
+At each time step, the robot observes the status of its current cell and
+the eight surrounding cells, including the diagonal cells. Although nine
+cells are observed, the robot can move only in the four cardinal
+directions: north, south, east, and west.
+
+Let \(\mathbf{z}\) denote the local grid-status observation. Each component
+of \(\mathbf{z}\) represents the observed status of one cell. Let~\(D_{\max}>0\) denote the maximum dirt level of a cleanable cell. The
+cell-status set is defined as
+\[
+Z
+=
+\{\text{Blocked},\text{Dock}\}
+\cup
+\mathcal D.
+\]
+
+For each traversable non-dock cell \(x\in\mathcal{G}\setminus(\{g_D\}\cup O)\),
+the dirt level satisfies
+\[
+d_x\in\mathcal D,\qquad
+\begin{cases}
+d_x=0 & \text{(clean)},\\
+d_x=D_{\max} & \text{(maximum dirt)}.
+\end{cases}
+\]
+
+The dock remains clean, with \(d_{g_D}=0\). Obstacle cells are outside
+the dirt map.
+
+A cell is assigned the status \(\text{Blocked}\) if it lies outside the
+grid or belongs to the obstacle set \(O\). The docking station is assigned
+the status \(\text{Dock}\). Otherwise, the observed cell status is given
+by its dirt level \(d_x\).
+
+The local grid-status observation is defined as
+\[
+\mathbf{z}
+=
+\left(
+z_{\text{self}},
+z_N,
+z_E,
+z_S,
+z_W,
+z_{NW},
+z_{NE},
+z_{SE},
+z_{SW}
+\right),
+\]
+where \(z_{\text{self}}\) represents the status of the robot's current
+cell; \(z_N,z_E,z_S,z_W\) represent the four cardinal neighboring cells;
+and \(z_{NW},z_{NE},z_{SE},z_{SW}\) represent the four diagonal
+neighboring cells.
+
+\subsubsection{Scaled Relative Dock Distance}
+\label{subsubsec:dockdist}
+
+To make the navigation representation consistent across different grid sizes, we define a scaled relative distance between the robot and the docking station,
+\[
+\boldsymbol{\delta}_t=(\delta^x_t,\delta^y_t),
+\qquad
+\delta^x_t,\delta^y_t\in\{-\Delta_{\max},\ldots,\Delta_{\max}\}.
+\]
+Here, \(\Delta_{\max}\in\mathbb{Z}_{>0}\) is a fixed parameter that
+defines the range of the scaled distance representation, independent of
+the actual grid size \(W\times H\). Its numerical value is not fixed by
+the MDP formulation and is specified as part of the experimental
+configuration.
+
+This feature gives the agent approximate information about the dock's direction and distance from its current position. Negative values indicate that the dock is located to the west or south of the robot, positive values indicate that the dock is located to the east or north of the robot, and \(0\) indicates alignment with the dock on the corresponding axis. The full derivation, including the ceiling-based scaling rule and how this feature can be estimated from robot odometry, is provided in Appendix~\ref{app:dock_distance}.
+
+\subsection{Action Set}
+
+At each time step, the robot selects one action from a fixed set of
+possible actions, representing the physical operations it can perform:
+moving to a local cell, remaining in place, cleaning its current cell,
+or recharging at the dock. The action set is defined as
+\[
+\mathcal{A}
+=
+\{
+\text{N},
+\text{S},
+\text{E},
+\text{W},
+\text{Clean},
+\text{Charge},
+\text{Stay}
+\}.
+\]
+
+
+\begin{itemize}
+    \item $\{N,S,E,W\}$: movement actions that attempt to move the robot
+    by one grid cell north, south, east, or west, respectively.
+
+    \item $\text{Stay}$: a non-movement action in which the robot remains
+    at its current position without cleaning or charging.
+
+    \item $\text{Clean}$: a non-movement action in which the robot remains
+    at its current position and attempts to clean the current cell. Its
+    effect on the dirt level and its associated cost are defined in the
+    transition and reward functions.
+
+    \item $\text{Charge}$: a non-movement action in which the robot remains
+    at its current position and attempts to recharge its battery. Charging
+    is effective only when the robot is located at the docking station.
+\end{itemize}
+
+The policy can select any of the seven actions. The standalone simulator
+uses the listed order as indices \(0\) through \(6\).
+A blocked move leaves the position unchanged before any relocation and
+still consumes battery. Cleaning at the dock or in an already clean cell
+removes no dirt and still consumes battery. Charging away from the dock
+leaves the battery level unchanged and incurs an additional cost. Dirt
+can accumulate after any action in a dynamic scenario.
+
+\subsection{One-Step State-Transition Distribution}
+\label{subsec:transition}
+
+The one-step state-transition distribution, denoted by~\texorpdfstring{$p$}{p},
+describes how the environment changes from the current state~\(s_t\) to the
+next state~\(s_{t+1}\) after the robot selects action~\(a_t\). We define this
+transition through updates to the robot position \(g_t\), battery level
+\(b_t\), and dirt map \(\mathbf d_t\). The new local status and dock
+offset are derived from the resulting state.
+ 
+Navigation uncertainty is modeled using a movement success probability
+\(p_{\mathrm{move}}\in[0,1]\). Battery consumption and charging are modeled
+using action-dependent random variables to represent variability in energy
+usage across time steps and battery levels. Dirt changes are modeled through the cleaning
+effect and exogenous dirt dynamics, which are then projected into the robot's local grid-status observation.
+
+\subsubsection{Position Transition}
+
+Let \(u(a)\) denote the displacement vector associated with a movement
+action. The intended next position is given by
+\(\tilde g(a)=g+u(a)\). Let \(\bar g\) denote the intermediate robot
+position after the movement outcome but before any forced dock relocation
+caused by battery depletion.
+
+For movement actions \(a\in\{\text{N},\text{S},\text{E},\text{W}\}\), the
+intermediate position transition is defined as
+\[
+p(\bar g\mid s,a)=
+\begin{cases}
+p_{\mathrm{move}},
+& \tilde g(a)\in\mathcal{G}\setminus O
+\text{ and } \bar g=\tilde g(a),\\
+1-p_{\mathrm{move}},
+& \tilde g(a)\in\mathcal{G}\setminus O
+\text{ and } \bar g=g,\\
+1,
+& \tilde g(a)\notin\mathcal{G}\setminus O
+\text{ and } \bar g=g,\\
+0,
+& \text{otherwise}.
+\end{cases}
+\]
+
+This means that a valid movement succeeds with probability
+\(p_{\mathrm{move}}\), while a slip occurs with probability
+\(1-p_{\mathrm{move}}\). A probability of one gives deterministic
+movement for every valid target. If the robot attempts to move outside the grid or
+into an obstacle, it remains in the same position.
+
+For non-movement actions \(a\in\{\text{Stay},\text{Clean},\text{Charge}\}\),
+the intermediate robot position remains the same, \\ \(p(\bar g\mid s,a)=\mathbb{I}[\bar g=g]\).
+
+\subsubsection{Battery-Level Transition}
+
+Let \(\bar b\) denote the intermediate battery level after the selected
+action but before any battery-depletion relocation is applied. Battery
+consumption is modeled as stochastic and action-dependent. Let
+\(C_t^{\mathrm{move}}\), \(C_t^{\mathrm{stay}}\), and
+\(C_t^{\mathrm{clean}}\) denote the non-negative random battery
+consumption associated with movement, staying, and cleaning,
+respectively, drawn from the distributions \(P_{\mathrm{move}}\),
+\(P_{\mathrm{stay}}\), and \(P_{\mathrm{clean,energy}}\) conditional on
+the starting battery level \(b\).
+
+Let \(Q_t^{\mathrm{charge}}\) denote the non-negative random battery gain
+produced by an effective charging action, drawn from the distribution
+\(P_{\mathrm{charge}}\) conditional on \(b\).
+
+The intermediate battery level is defined as
+\[
+\bar b =
+\begin{cases}
+\max\{b-C_t^{\mathrm{move}},0\}, & a\in\{\text{N},\text{S},\text{E},\text{W}\}, \\
+\max\{b-C_t^{\mathrm{stay}},0\}, & a=\text{Stay}, \\
+\max\{b-C_t^{\mathrm{clean}},0\}, & a=\text{Clean}, \\
+\min\{b+Q_t^{\mathrm{charge}},B_{\max}\}, & a=\text{Charge}\land g=g_D, \\
+b, & a=\text{Charge}\land g\neq g_D.
+\end{cases}
+\]
+
+This formulation allows battery consumption and charging to vary across
+time steps while remaining dependent on the selected action. The specific
+probability distributions and their numerical parameters are reported in
+the experimental setup.
+
+\subsubsection{Battery-Depletion Relocation}
+
+The benchmark applies a depletion event whenever an action other than
+\(\text{Charge}\) leaves the battery at zero, including at the dock.
+Define \(\eta_t=\mathbb I[\bar b=0\land a_t\ne\text{Charge}]\).
+If \(\eta_t=1\), the simulator sets \(g'=g_D\) and \(b'=b_{\mathrm{reloc}}\),
+where \(b_{\mathrm{reloc}}\) is a preset recovery battery level.
+If \(\eta_t=0\), then \(g'=\bar g\) and \(b'=\bar b\).
+The intervention leaves the dirt map and episode clock in place. The
+robot can select Charge at the dock to replenish the battery further.
+
+\subsubsection{Cleaning Effect}
+
+The \(\text{Clean}\) action acts on the robot's current cell before any
+battery-depletion relocation. Let \(\kappa_{\mathrm{clean}}>0\) be the
+configured amount of dirt the robot attempts to remove.
+
+If the robot performs the \(\text{Clean}\) action on a cleanable current
+cell \(g\), the intermediate dirt level after cleaning is
+\(d_g^*=\max\{d_g-\kappa_{\mathrm{clean}},0\}\), so the realized amount of
+dirt removed is \(\Delta d_t^{\mathrm{clean}}=d_g-d_g^*\). All other
+cells remain unchanged, \(d_x^*=d_x\) for \(x\neq g\).
+
+If the selected action is not Clean, the cleaning operation does
+not modify any dirt level. Since the dock is always clean, the intermediate value trivially satisfies \(d_{g_D}^*=0\).
+
+The same configured amount applies to every cleanable cell. The realized
+removal is limited by the dirt present before cleaning.
+
+\subsubsection{Exogenous Dirt Dynamics}
+
+In a static scenario, the dirt map after cleaning is the next dirt map.
+In a dynamic scenario, the simulator samples dirt events after the action.
+Their probability is independent of the action. The increment can still
+depend on the dirt level left by cleaning.
+
+For the purpose of modeling exogenous dirt accumulation, the continuous
+dirt level is divided into four qualitative categories, defined as
+\[
+\operatorname{cat}(d)=
+\begin{cases}
+\text{Clean},
+& d=0,
+\\
+\text{Low},
+& 0<d<0.4D_{\max},
+\\
+\text{Medium},
+& 0.4D_{\max}\le d<0.8D_{\max},
+\\
+\text{High},
+& 0.8D_{\max}\le d\le D_{\max}.
+\end{cases}
+\]
+
+The categories are derived from the continuous dirt value~\(d_x\) rather than
+replacing it, and are used only to determine the magnitude of exogenous dirt
+accumulation.
+
+For every \(x\in\mathcal C\), draw an independent event indicator
+\(I_{t,x}\sim\operatorname{Bernoulli}(p_{\mathrm{dirt}})\) at each step.
+When an event occurs, draw a non-negative base increment
+\(U_{t,x}\sim P_{\mathrm{dirt}}\) using the same distribution for all
+dirt categories.
+
+Let \(w_{\mathrm{Clean}}\), \(w_{\mathrm{Low}}\), \(w_{\mathrm{Medium}}\),
+and \(w_{\mathrm{High}}\) denote category-dependent dirt-accumulation
+weights. The realized exogenous dirt increment is
+\[
+\Delta_{t,x}^{\mathrm{exo}}=
+\begin{cases}
+w_{\operatorname{cat}(d_x^*)}\,U_{t,x}, & I_{t,x}=1,\\
+0, & I_{t,x}=0.
+\end{cases}
+\]
+
+The resulting next dirt level is
+{\small\(
+d'_x = \min\bigl\{d_x^* + \Delta_{t,x}^{\mathrm{exo}},\, D_{\max}\bigr\}.
+\)}
+
+The category weight determines the size of the increase. The upper bound
+caps the new dirt level, and the dock remains clean with \(d'_{g_D}=0\).
+
+The experimental setup specifies \(p_{\mathrm{dirt}}\),
+\(P_{\mathrm{dirt}}\), and the category-dependent weights.
+
+\subsubsection{Local Grid-Status Update}
+
+After the robot position and dirt conditions are updated, the environment
+updates the local grid-status observation around the new robot position,
+producing the updated observation vector, following the same nine-cell
+structure and status rule defined in Section~\ref{subsubsec:local}.
+
+\subsubsection{Scaled Relative Dock Distance Update}
+
+The scaled relative dock distance is updated deterministically after the
+robot position is updated, using the same definition and scaling rule
+given in Section~\ref{subsubsec:dockdist}. The updated value is computed
+from the new robot position, the fixed dock position, and the grid size.
+
+\subsection{Reward Function}
+
+The reward function is designed to encourage effective cleaning,
+discourage unnecessary operational costs, and promote autonomous
+battery management. Battery depletion on a non-charging action
+is treated as a severe operational failure because it requires
+external intervention. Rather than enforcing a predefined
+return-to-dock rule, the agent learns battery-management behavior
+through the consequences of its actions.
+
+The reward is defined over the immediate effect of each transition,
+while the overall objective is evaluated through the accumulated
+discounted return. To support environments with different grid sizes,
+reward components are parameterized according to their operational
+meaning, distinguishing costs associated with individual actions
+from rewards associated with environment-wide cleanliness.
+
+The realized reward for one transition is defined as
+\[
+r_{t+1} =
+r_{\mathrm{move}}
++ r_{\mathrm{clean}}
++ r_{\mathrm{charge}}
++ r_{\mathrm{reloc}}.
+\]
+Each term is defined below. Stay has no direct action cost, but its
+battery consumption follows the transition model and it still receives
+the global cleanliness penalty. The relocation term uses the depletion
+indicator from the sampled transition.
+
+\subsubsection{Movement Reward}
+
+A movement action consumes operational resources even when the intended
+movement is unsuccessful. Therefore, every cardinal movement action
+incurs a fixed movement cost, regardless of whether the robot reaches
+the intended cell, slips, or is blocked. Non-movement actions do not
+receive a movement reward. The movement reward is defined as
+\[
+r_{\mathrm{move}}
+=
+\begin{cases}
+-c_{\mathrm{move}},
+& a\in\{\mathrm{N},\mathrm{S},\mathrm{E},\mathrm{W}\},\\
+0,
+& a\notin\{\mathrm{N},\mathrm{S},\mathrm{E},\mathrm{W}\}.
+\end{cases}
+\]
+Here, \(c_{\mathrm{move}}>0\) is the movement cost.
+
+\subsubsection{Cleaning Reward}
+
+The cleaning reward consists of a local component and a global
+cleanliness component. The local component evaluates the dirt removed
+from the robot's current cell, whereas the global component evaluates
+the amount of dirt remaining throughout the environment.
+
+Recall that \(d_g\) denotes the dirt level of the current cell before
+cleaning and \(d_g^*\) denotes its intermediate dirt level immediately
+after the cleaning effect and before exogenous dirt accumulation. 
+
+The realized fraction of dirt removed locally is
+\(
+\displaystyle
+\frac{d_g-d_g^*}{D_{\max}}.
+\)
+
+When the selected action is \(a=\mathrm{Clean}\), the local cleaning
+reward is defined as
+\[
+r_{\mathrm{clean}}^{\mathrm{local}}
+=
+\begin{cases}
+\displaystyle
+\alpha_{\mathrm{clean}}
+\left(
+\frac{d_g-d_g^*}{D_{\max}}
+\right)
+-c_{\mathrm{clean}},
+& g\neq g_D,\ d_g>0,\\[8pt]
+-c_{\mathrm{clean}}-c_{\mathrm{waste}},
+& g\neq g_D,\ d_g=0,\\
+-c_{\mathrm{clean}}-c_{\mathrm{dock}},
+& g=g_D.
+\end{cases}
+\]
+For all actions other than \(\mathrm{Clean}\),
+\(r_{\mathrm{clean}}^{\mathrm{local}}=0\).
+
+In addition to the local cleaning reward, the environment provides a
+global cleanliness penalty based on the dirt remaining after the transition.
+Let \(D_{\mathrm{env},t+1}\) denote the total dirt after the action and
+exogenous dirt accumulation, and let \(N_{\mathrm{clean}}\) denote the
+number of cleanable cells, excluding obstacles and the docking station.
+The global cleanliness component is defined as
+\begin{equation}
+r_{\mathrm{clean}}^{\mathrm{global}}
+=-\alpha_{\mathrm{global}}\left(\frac{D_{\mathrm{env},t+1}}{D_{\max}N_{\mathrm{clean}}}\right)^q .
+\end{equation}
+Here, \(\alpha_{\mathrm{global}}>0\) is the global cleanliness weight and
+\(q>0\) controls how strongly the penalty responds to small amounts of
+remaining dirt.
+Normalization by the maximum total dirt capacity makes the component
+comparable across grid sizes. The penalty applies to every action,
+including Stay and Charge. It vanishes when no dirt remains and increases
+in magnitude as the remaining dirt increases.
+
+The total dirt is maintained internally for reward computation and is not
+included in the agent's local observation. This reward definition is used
+with the discounted-return objective; it does not depend on selecting an
+average-reward learning algorithm.
+
+The total cleaning-related reward at time step \(t\) is therefore
+\[
+r_{\mathrm{clean}}
+=
+r_{\mathrm{clean}}^{\mathrm{local}}
++
+r_{\mathrm{clean}}^{\mathrm{global}}.
+\]
+
+The local component provides immediate feedback for cleaning the
+current cell, while the global component evaluates the overall
+amount of dirt remaining in the environment.
+
+
+\subsubsection{Charging Reward}
+
+Charging enables the robot to replenish its battery and continue
+cleaning without external intervention. Since charging is a
+supporting operation rather than a cleaning objective, it incurs
+an operational cost without providing a direct positive reward.
+
+For the \(\mathrm{Charge}\) action, the reward is defined as
+\[
+r_{\mathrm{charge}}
+=
+\begin{cases}
+-c_{\mathrm{charge}},
+& z_{\mathrm{self}}=\mathrm{Dock},\; b<B_{\max},\\
+-c_{\mathrm{charge}}-c_{\mathrm{full}},
+& z_{\mathrm{self}}=\mathrm{Dock},\; b=B_{\max},\\
+-c_{\mathrm{charge}}-c_{\mathrm{away}},
+& z_{\mathrm{self}}\neq\mathrm{Dock}.
+\end{cases}
+\]
+
+For all actions other than \(\mathrm{Charge}\),
+\(r_{\mathrm{charge}}=0\).
+
+Here, \(c_{\mathrm{charge}}>0\) is the operational cost of
+charging, while \(c_{\mathrm{full}}>0\) and \(c_{\mathrm{away}}>0\)
+penalize charging at full battery and away from the dock,
+respectively.
+
+
+\subsubsection{Battery-Depletion Relocation Penalty}
+
+Battery depletion on a non-charging action triggers an intervention
+and incurs the largest action-related penalty.
+
+The robot in \citet[p.~461]{sutton2018reinforcement} learns to
+return to its charger before depletion. Here, the policy receives the current
+battery level and dock offset. The relocation penalty provides feedback
+when depletion triggers an intervention.
+
+Given the depletion indicator \(\eta_t\), the relocation penalty is
+\[
+r_{\mathrm{reloc}}
+=
+\begin{cases}
+-c_{\mathrm{reloc}},
+& \eta_t=1,\\
+0,
+& \eta_t=0.
+\end{cases}
+\]
+Here, \(c_{\mathrm{reloc}}>0\) represents the cost of external
+intervention and is kept constant across grid sizes. Its numerical
+value is specified in the experimental setup.
+
+
+The numerical reward constants used in the experiments are reported in
+Section~\ref{subsec:experimental_setup}. The action-specific reward components are summarized
+in Table~\ref{tab:reward_symbolic}.
+
+\begin{table*}[t]
+\centering
+\caption{Action-specific reward components in symbolic form.}
+\label{tab:reward_symbolic}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{
+@{}
+>{\raggedright\arraybackslash}p{0.16\textwidth}
+>{\raggedright\arraybackslash}X
+>{\centering\arraybackslash}p{0.28\textwidth}
+@{}
+}
+\toprule
+\textbf{Action} & \textbf{Condition} & \textbf{Action-specific reward} \\
+\midrule
+
+N, S, E, W
+& Any movement outcome
+& $-c_{\mathrm{move}}$ \\
+
+Stay
+& Any condition
+& $0$ \\
+
+\midrule
+
+Clean
+& At a cleanable cell with $d_g>0$
+& $\displaystyle
+\alpha_{\mathrm{clean}}
+\frac{d_g-d_g^*}{D_{\max}}
+-c_{\mathrm{clean}}$ \\
+
+Clean
+& At a cleanable cell with $d_g=0$
+& $-c_{\mathrm{clean}}-c_{\mathrm{waste}}$ \\
+
+Clean
+& At the docking station
+& $-c_{\mathrm{clean}}-c_{\mathrm{dock}}$ \\
+
+\midrule
+
+Charge
+& At the dock with $b<B_{\max}$
+& $-c_{\mathrm{charge}}$ \\
+
+Charge
+& At the dock with $b=B_{\max}$
+& $-c_{\mathrm{charge}}-c_{\mathrm{full}}$ \\
+
+Charge
+& Away from the dock
+& $-c_{\mathrm{charge}}-c_{\mathrm{away}}$ \\
+
+\midrule
+
+Non-Charge
+& Battery reaches zero, $\eta_t=1$
+& $-c_{\mathrm{reloc}}$ \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+
+\subsection{Initial State Distribution}
+
+The initial state distribution defines the starting condition of the robot at
+the beginning of an episode. It specifies how the robot's initial position,
+battery level, and the environment's dirt configuration are generated before
+the episode begins.
+
+\subsubsection{Fixed Configuration Parameters}
+
+The grid size, dock location, and obstacle layout are treated as fixed
+environment configuration parameters,
+\[
+(W,H,g_D,O),
+\]
+and are therefore not sampled as part of the dynamic state.
+
+\subsubsection{Initial Robot Position}
+
+The robot always starts from the docking station~ \(g_0=g_D\).
+
+\subsubsection{Initial Battery Level}
+
+The initial battery level is sampled from an initial battery distribution
+\(P_B\) supported on the valid battery range,
+\[
+b_0\sim P_B,
+\qquad
+\operatorname{supp}(P_B)\subseteq[0,B_{\max}].
+\]
+
+The MDP formulation does not require a particular form for \(P_B\).
+The specific initial battery distribution used in the experiments is
+reported in the experimental setup.
+
+\subsubsection{Initial Dirt Levels}
+
+For each cleanable non-dock cell \(x\in\mathcal{G}\setminus(\{g_D\}\cup O)\),
+the initial dirt level is sampled from an initial dirt distribution supported on the valid dirt range,
+\[
+d_{0,x}\sim P_{D,0},
+\qquad
+\operatorname{supp}(P_{D,0})
+\subseteq
+[0,D_{\max}].
+\]
+
+The initial dirt levels are sampled independently across cleanable cells.
+Consistent with the dock always being clean, the docking station is
+initialized as clean as well.
+
+For a fixed-map protocol, one realization of the initial dirt map is
+reused at every reset. After initialization, dirt changes according to
+the cleaning and accumulation rules. The experimental setup specifies
+the initial dirt distribution and reset protocol.
+
+\subsubsection{Initial Observation and State}
+
+Given the initial robot position and initial dirt condition, the initial
+local grid-status vector is obtained following the same
+projection rule defined in Section~\ref{subsec:state_set}. Since the robot
+starts at the dock, the initial scaled relative dock distance is
+\(\boldsymbol{\delta}_0=(0,0)\).
+The initial state is \(s_0=(g_D,b_0,\mathbf d_0)\) and the initial observation
+is \(o_0=(g_D,b_0,\mathbf z_0,\boldsymbol\delta_0)\).

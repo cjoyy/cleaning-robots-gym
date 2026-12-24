@@ -1,0 +1,59 @@
+\appendix
+\section{Derivation of the Scaled Relative Dock Distance}
+\label{app:dock_distance}
+
+The simulator derives the dock offset from the exact grid position.
+A physical robot could instead project an odometric pose estimate onto
+the grid before computing the offset.
+
+Let \(g_t=(i_t,j_t)\) be the robot position and \(g_D=(i_D,j_D)\) the dock.
+Grid rows increase southward, so the northward displacement subtracts the
+dock row from the robot row. The eastward and northward displacements are
+\[
+\Delta x_t=j_D-j_t,
+\qquad
+\Delta y_t=i_t-i_D.
+\]
+
+For \(W,H>1\), the quantized horizontal dock offset is
+\[
+\delta^x_t=
+\begin{cases}
+0, & \Delta x_t=0,\\
+\operatorname{sign}(\Delta x_t)
+\left\lceil
+\Delta_{\max}\frac{|\Delta x_t|}{W-1}
+\right\rceil, & \Delta x_t\neq 0,
+\end{cases}
+\]
+and the quantized vertical dock offset is
+\[
+\delta^y_t=
+\begin{cases}
+0, & \Delta y_t=0,\\
+\operatorname{sign}(\Delta y_t)
+\left\lceil
+\Delta_{\max}\frac{|\Delta y_t|}{H-1}
+\right\rceil, & \Delta y_t\neq 0.
+\end{cases}
+\]
+If an axis has length one, its offset is zero. The standalone PPO policy
+receives the normalized features
+\(\delta^x_t/\Delta_{\max}\) and \(\delta^y_t/\Delta_{\max}\).
+
+\section{Standalone Policy Observation Encoding}
+\label{app:standalone_observation}
+
+The standalone simulator supplies row, column, and battery level first,
+followed by the nine local statuses and the two dock offsets. For the
+experimental grids with \(H,W>1\), the first three inputs are
+\[
+\frac{2(i_t-1)}{H-1}-1,\qquad
+\frac{2(j_t-1)}{W-1}-1,\qquad
+\frac{2b_t}{B_{\max}}-1.
+\]
+Each local status is assigned a scalar \(v\), with \(v=0\) for Blocked,
+\(v=1\) for Dock, and \(v=2+d_x\) for a cleanable cell \(x\).
+The corresponding input is \(2v/(2+D_{\max})-1\). The nine entries follow
+the order in Section~\ref{subsubsec:local}. Together with the normalized
+dock offsets, this gives 14 input features in \([-1,1]\).

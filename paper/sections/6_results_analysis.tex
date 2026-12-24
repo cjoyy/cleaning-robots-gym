@@ -1,0 +1,91 @@
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{Static benchmark}
+
+Figure~\ref{fig:static_checkpoint_dirt} shows the dirt remaining at
+each static checkpoint. Table~\ref{tab:static_benchmark} reports the
+40M endpoint. Sweep-and-recharge finished with zero dirt and no
+depletion events in every static baseline episode. It also achieved
+the highest mean unscaled return at all five grid sizes. Its access
+to a map, route memory, and a shortest-path planner makes it a
+reference for mapped coverage.
+
+Among the learned policies, PPO left less than 0.7\% of dirt capacity
+on average at every grid size, and had the lowest final dirt on four
+grids. TRPO left less dirt at \(40\times40\) (0.29\% versus 0.41\%)
+but depleted the battery 2.47 times per episode there, compared with
+zero for PPO. TRPO achieved the highest mean return among the learned
+policies on four grids. PPO achieved the highest learned-policy mean
+return at \(50\times50\) (\(-56{,}054\) versus \(-63{,}766\) for TRPO).
+At that size, PPO's final dirt was \(0.66\pm0.69\)\% and TRPO's was
+\(2.66\pm4.79\)\% (mean and sample standard deviation across the ten
+training-seed means). The variation limits claims about their relative
+performance on individual runs. The random policy left 24.18--26.57\%
+of grid dirt capacity, although its depletion count also varied with
+grid scale.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/benchmark_static_checkpoints.pdf}
+\caption{Mean final dirt at four static training checkpoints. Each learned
+point averages ten evaluation episodes for each of ten training seeds.
+The dotted line shows the uniform random baseline for the corresponding
+grid.}
+\label{fig:static_checkpoint_dirt}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Static results at the 40M checkpoint. Each cell reports mean final
+dirt (percentage of capacity) / depletion events per episode.}
+\label{tab:static_benchmark}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & \(14\times14\) & \(20\times20\) & \(25\times25\) & \(40\times40\) & \(50\times50\) \\
+\midrule
+PPO    & 0.04 / 0.04 & 0.22 / 0.08 & 0.25 / 0.02 & 0.41 / 0.00 & 0.66 / 1.38 \\
+TRPO   & 0.09 / 0.02 & 0.46 / 0.01 & 0.32 / 0.07 & 0.29 / 2.47 & 2.66 / 4.79 \\
+A2C    & 0.29 / 0.20 & 1.45 / 0.05 & 1.24 / 0.00 & 1.21 / 2.02 & 8.80 / 0.00 \\
+DQN    & 16.00 / 9.34 & 20.97 / 10.29 & 23.81 / 3.55 & 25.60 / 10.03 & 24.64 / 10.05 \\
+SAC    & 15.15 / 0.28 & 16.86 / 1.59 & 15.73 / 0.80 & 20.28 / 5.48 & 18.81 / 7.53 \\
+Sweep  & 0.00 / 0.00 & 0.00 / 0.00 & 0.00 / 0.00 & 0.00 / 0.00 & 0.00 / 0.00 \\
+Random & 24.18 / 33.30 & 25.17 / 29.30 & 25.06 / 28.80 & 26.57 / 12.20 & 25.73 / 13.10 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Exploratory dynamic comparison}
+
+The archived dynamic summary (Table~\ref{tab:dynamic_benchmark}) reports
+persistent dirt accumulation across all methods. The sweep heuristic
+left 2.8--3.9\% of dirt capacity and recorded no depletion. The summary
+reports lower final dirt for TRPO on \(14\times14\) and
+\(20\times20\), and for PPO on \(25\times25\). Sweep had the lowest
+final dirt at \(40\times40\) and \(50\times50\). These comparisons
+use unequal training budgets and summary-level learned-policy data.
+A clean final state and low dirt throughout the rollout are distinct
+outcomes. For example, at \(40\times40\), the dynamic summary reports
+lower final dirt for Sweep than TRPO (3.0\% versus 3.2\%), whereas
+TRPO has lower time-averaged dirt (9.0\% versus 10.0\%). These are
+descriptive comparisons within the archived setup.
+
+\begin{table*}[t]
+\centering\small
+\caption{Exploratory dynamic benchmark. Mean final dirt as a percentage of
+grid dirt capacity, as reported in the archived summary.}
+\label{tab:dynamic_benchmark}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Method & Checkpoint & \(14\times14\) & \(20\times20\) & \(25\times25\) & \(40\times40\) & \(50\times50\) \\
+\midrule
+PPO    & 20M & 2.8  & 3.0  & 3.1  & 3.8  & 6.3  \\
+TRPO   & 20M & 2.4  & 2.5  & 7.1  & 3.2  & 3.7  \\
+A2C    & 40M & 4.5  & 9.6  & 4.5  & 4.9  & 5.4  \\
+DQN    & 40M & 25.6 & 44.9 & 37.9 & 37.0 & 33.5 \\
+SAC    & 20M & 17.0 & 20.9 & 21.0 & 22.1 & 23.2 \\
+Sweep  & --  & 3.9  & 3.3  & 3.8  & 3.0  & 2.8  \\
+Random & --  & 40.7 & 40.6 & 40.8 & 37.6 & 36.3 \\
+\bottomrule
+\end{tabular}
+\end{table*}

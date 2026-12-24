@@ -1,0 +1,678 @@
+\section{Related Works}
+\label{sec:related_works}
+
+% ============================================================
+% SHARED TABLE COMMANDS
+% ============================================================
+
+\providecommand{\NA}{\textit{N.A.}}
+\providecommand{\Yes}{\(\checkmark\)}
+\providecommand{\No}{\(\times\)}
+
+\providecommand{\tabitem}[1]{%
+    \noindent\textbullet\hspace{0.28em}#1\par\vspace{1.2pt}
+}
+
+
+% ============================================================
+% PATHMAKUMAR FIGURE
+% ============================================================
+
+\begin{figure*}[t]
+\centering
+
+\begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        keepaspectratio
+    ]{figs/pathmakumar_fig4a.png}
+    \small (a)
+\end{minipage}
+\hfill
+\begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        keepaspectratio
+    ]{figs/pathmakumar_fig4b.png}
+    \small (b)
+\end{minipage}
+
+\caption{
+    Simulation environment and reduced $7 \times 7$ representation
+    used for PPO-based dirt exploration by
+    \protect\citet{Pathmakumar2021}.
+    Panel (a) shows the simulated indoor environment, while panel
+    (b) shows the compact grid representation used for policy
+    training. Reproduced from \protect\citet{Pathmakumar2021}
+    under the Creative Commons Attribution 4.0 License.
+}
+\label{fig:pathmakumar_env}
+
+\end{figure*}
+
+
+% ============================================================
+% RELATED-WORK INTRODUCTION
+% ============================================================
+
+Research on autonomous cleaning robots has addressed localization,
+coverage-path planning, dirt exploration, and adaptive navigation using
+probabilistic planning and reinforcement learning. However, most prior
+studies focus on a specific component of the cleaning process rather than
+integrating navigation, cleaning, dirt conditions, battery management,
+charging, and docking within a single decision model.
+
+Commercial robot vacuums provide a complementary perspective because
+modern products combine mapping, obstacle avoidance, systematic coverage,
+dirt-aware cleaning, and automatic docking. Nevertheless, their internal
+decision-making mechanisms are generally proprietary. This section
+therefore compares representative academic approaches and commercial
+systems with the integrated MDP formulation proposed in this work.
+
+
+% ============================================================
+\subsection{Academic Research on Cleaning-Robot Decision Making}
+\label{subsec:academic_related_work}
+
+
+% ============================================================
+% TABLE 1: FORMAL MDP / POMDP COMPARISON
+% ============================================================
+
+\begin{table*}[!t]
+\centering
+
+\caption{
+Formal comparison of sequential decision-process formulations in
+representative cleaning-robot studies and the proposed work.
+}
+\label{tab:related_work_comparison}
+
+\fontsize{6.8}{8.0}\selectfont
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\setlength{\parskip}{0pt}
+
+\begin{tabularx}{\textwidth}{
+>{\raggedright\arraybackslash\bfseries}p{0.095\textwidth}
+*{4}{>{\raggedright\arraybackslash\hsize=0.88\hsize}X}
+>{\raggedright\arraybackslash\hsize=1.48\hsize\columncolor{thiswork}}X
+}
+
+\toprule
+
+Aspect
+&
+\textbf{Pinheiro et al.}\newline\citep{Pinheiro2015}
+&
+\textbf{Moon et al.}\newline\citep{Moon2022}
+&
+\textbf{Lakshmanan et al.}\newline\citep{Lakshmanan2020}
+&
+\textbf{Noh et al.}\newline\citep{Noh2022}
+&
+\textbf{This work}
+\\
+
+\midrule
+
+% ---------------- Modeling ----------------
+Modeling
+&
+POMDP
+&
+MDP
+&
+MDP
+&
+MDP
+&
+\textbf{MDP}
+\\
+
+\midrule
+
+% ---------------- State set ----------------
+State set
+&
+\tabitem Robot pose: current grid location and orientation
+\tabitem Belief over possible robot poses because the exact pose may be unknown
+&
+\tabitem Coordinates \((x,y)\) of the environment tiles
+\tabitem Cleaning status associated with each tile
+\tabitem Tiles distinguish uncleaned, cleaned, and obstacle areas
+&
+\tabitem Current robot shape / morphology
+\tabitem Cleaning or coverage status of the workspace
+\tabitem Environment and obstacle map
+&
+\NA
+&
+\tabitem \textbf{Robot position: current grid cell}
+\tabitem \textbf{Dirt level of every cleanable cell}
+\tabitem \textbf{Continuous battery level}
+\tabitem \textbf{Policy observes local status and dock offset}
+\\
+
+\midrule
+
+% ---------------- Action set ----------------
+Action set
+&
+\tabitem Move forward
+\tabitem Move backward
+\tabitem Turn left
+\tabitem Turn right
+\tabitem Navigation actions only; no separate cleaning or charging action
+&
+\tabitem Choose one of eight movement directions
+\tabitem Direction changes are discretized in \(45^{\circ}\) increments
+\tabitem A tile is cleaned by visiting it; there is no separate \textit{Clean} action
+\tabitem No explicit charging action
+&
+\tabitem Move up, down, left, or right
+\tabitem Rotate clockwise or counter-clockwise
+\tabitem Transform among seven tetromino morphologies: O, Z, L, T, J, S, and I
+\tabitem Cleaning is achieved through area coverage rather than a separate \textit{Clean} action
+&
+\NA
+&
+\tabitem \textbf{North, South, East, West: movement actions}
+\tabitem \textbf{Stay: remain at the current cell}
+\tabitem \textbf{Clean: clean the current cell}
+\tabitem \textbf{Charge: recharge at the docking station}
+\\
+
+\midrule
+
+% ---------------- Time set ----------------
+Time set
+&
+\tabitem Discrete decision steps
+&
+\tabitem Discrete episodic steps
+&
+\tabitem Discrete decision steps
+&
+\tabitem Discrete episodic steps
+&
+\tabitem \textbf{Discrete-time process}
+\tabitem \textbf{Infinite-horizon MDP formulation}
+\tabitem \textbf{Finite rollout horizon used for experiments}
+\\
+
+\midrule
+
+% ---------------- Transition ----------------
+One-step transition distribution
+&
+\NA
+&
+\NA
+&
+\NA
+&
+\NA
+&
+\tabitem \textbf{\(p(s_{t+1}\mid s_t,a_t)\) explicitly defined}
+\tabitem \textbf{Stochastic movement}
+\tabitem \textbf{Stochastic battery consumption and charging}
+\tabitem \textbf{Cleaning removes up to a configured amount}
+\tabitem \textbf{Exogenous dirt accumulation}
+\tabitem \textbf{Battery-depletion relocation}
+\\
+
+\midrule
+
+% ---------------- Reward ----------------
+Reward set / function
+&
+\NA
+&
+\tabitem Reward for visiting uncleaned tiles
+\tabitem Penalty for revisiting cleaned tiles
+\tabitem Penalty for walls or obstacles
+\tabitem Additional rotation penalty
+&
+\tabitem Reward for newly covered area
+\tabitem Translation cost
+\tabitem Rotation cost
+\tabitem Morphology-transformation cost
+&
+\tabitem Energy-efficient coverage objective
+&
+\tabitem \textbf{Reward for dirt removed and penalty for dirt remaining}
+\tabitem \textbf{Movement, cleaning, and charging costs}
+\tabitem \textbf{Additional costs for ineffective cleaning or charging}
+\tabitem \textbf{Battery-depletion relocation penalty}
+\\
+
+\midrule
+
+% ---------------- Initial state ----------------
+Initial-state distribution
+&
+\tabitem Experiments use 20 predefined initial robot poses
+\tabitem A different initial pose is used in each experimental round
+&
+\tabitem All floor tiles are reset to the uncleaned state when simulation starts
+\tabitem Initial robot-position distribution is not explicitly specified
+&
+\NA
+&
+\NA
+&
+\tabitem \textbf{Robot starts at the dock: \(g_0=g_D\)}
+\tabitem \textbf{Battery level sampled from \(P_B\)}
+\tabitem \textbf{Dirt levels sampled from an initial dirt distribution}
+\tabitem \textbf{Initial local observation induced by sampled dirt}
+\tabitem \textbf{Initial relative dock distance: \(\boldsymbol{\delta}_0=(0,0)\)}
+\\
+
+\midrule
+
+% ---------------- Gym ----------------
+Gym compatible
+&
+No
+&
+No
+&
+No
+&
+No
+&
+\textbf{Yes}
+\\
+
+\midrule
+
+% ---------------- Learning algorithm ----------------
+Learning algorithm
+&
+\NA
+&
+PPO
+&
+ACER
+&
+Actor--critic DRL
+&
+\textbf{PPO, TRPO, A2C, DQN, and discrete SAC}
+\\
+
+\bottomrule
+
+\end{tabularx}
+
+
+% ============================================================
+% TABLE 1 NOTE
+% ============================================================
+
+\vspace{2pt}
+
+{\fontsize{5.5}{6.4}\selectfont
+\raggedright
+\textit{N.A.}: not explicitly specified in the reviewed source.
+For the initial-state row, a fixed or predefined initialization is
+reported when available even if the study does not define a probability
+distribution over initial states.
+\par
+}
+
+\end{table*}
+
+\vspace{4pt}
+
+\citet{Pinheiro2015} formulated cleaning-task planning for low-cost
+robotic vacuum cleaners as a POMDP, emphasizing localization uncertainty
+in multi-room environments. Their approach maintains a belief over the
+robot's possible pose and combines localization with task planning.
+In contrast, our work assumes an explicit spatial state and extends the
+decision problem to dirt conditions, cleaning, battery management,
+charging, stochastic movement, and docking.
+
+\citet{Pathmakumar2021} formulated dirt exploration for a
+cleaning-auditing robot as a finite MDP and trained a PPO policy using a
+compact grid representation. Although methodologically related through
+reinforcement learning and grid-based decision modeling, the study focuses
+on cleanliness auditing rather than autonomous cleaning and is therefore
+not included in the direct comparison in
+Table~\ref{tab:related_work_comparison}.
+
+% ============================================================
+% CONTINUATION OF SECTION 2.1 AFTER TABLE 1
+% ============================================================
+
+\citet{Moon2022} applied PPO to cleaning-path generation using local state
+information, reward shaping, and guidance toward uncleaned regions.
+Similarly, \citet{Noh2022} investigated an adaptive deep-RL coverage
+policy instead of relying on a predefined coverage pattern. Both studies
+demonstrate the value of learned navigation, but their primary objective
+remains coverage-path optimization.
+
+\citet{Lakshmanan2020} studied reinforcement-learning-based complete
+coverage for the hTetro reconfigurable cleaning robot, jointly optimizing
+trajectory and robot morphology. This demonstrates that reinforcement
+learning can support complex cleaning strategies, although the problem is
+different from the fixed-form domestic vacuum robot considered here.
+
+
+% ============================================================
+\subsection{Representative Commercial Robot Vacuum Systems}
+\label{subsec:commercial_vacuum_systems}
+
+Table~\ref{tab:commercial_vacuum_comparison} compares the reviewed
+commercial robot vacuum systems in terms of sensing, SLAM, coverage
+strategy, AI-based perception, dirt-adaptive cleaning, reinforcement
+learning, and autonomous recharge management, together with the
+corresponding characteristics of the proposed environment.
+
+
+% ============================================================
+% TABLE 2: COMMERCIAL ROBOT VACUUM COMPARISON
+% ============================================================
+
+\begin{table*}[!t]
+\centering
+
+\caption{
+Comparison of sensing, mapping, coverage strategies, AI capabilities,
+and autonomous recharge management in representative commercial robot
+vacuum systems and the proposed work.
+}
+\label{tab:commercial_vacuum_comparison}
+
+\fontsize{7}{8.2}\selectfont
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{2pt}
+
+\begin{tabularx}{\textwidth}{
+>{\raggedright\arraybackslash}p{0.125\textwidth}   % System
+>{\raggedright\arraybackslash}p{0.200\textwidth}   % Sensors
+>{\centering\arraybackslash}p{0.050\textwidth}     % SLAM (sempit)
+>{\raggedright\arraybackslash}p{0.240\textwidth}   % Coverage Strategy
+>{\centering\arraybackslash}p{0.075\textwidth}     % AI-based Perception
+>{\centering\arraybackslash}p{0.090\textwidth}     % Dirt-adaptive Cleaning
+>{\centering\arraybackslash}p{0.040\textwidth}     % RL (sempit)
+>{\centering\arraybackslash}X                      % Recharge (sisa lebar)
+}
+
+\toprule
+
+\multirow{2}{*}{\textbf{System}}
+&
+\multirow{2}{*}{\textbf{Sensors}}
+&
+\multirow{2}{*}{\textbf{SLAM}}
+&
+\multirow{2}{*}{\textbf{Coverage Strategy}}
+&
+\multicolumn{3}{c}{\textbf{AI Capability}}
+&
+\multirow{2}{*}{
+\shortstack{
+\textbf{Autonomous}\\
+\textbf{Recharge}\\
+\textbf{Management}
+}
+}
+\\
+
+\cmidrule(lr){5-7}
+
+&
+&
+&
+&
+\shortstack{
+\textbf{AI-based}\\
+\textbf{Perception}
+}
+&
+\shortstack{
+\textbf{Dirt-adaptive}\\
+\textbf{Cleaning}
+}
+&
+\textbf{RL}
+&
+\\
+
+\midrule
+
+
+% ------------------------------------------------------------
+% Xiaomi S20
+% ------------------------------------------------------------
+
+Xiaomi S20
+\citep{XiaomiS20Official}
+&
+LDS laser and auxiliary navigation / safety sensors
+&
+\NA
+&
+Zigzag vacuuming and Y-shaped mopping
+&
+\NA
+&
+\NA
+&
+\NA
+&
+\Yes
+\\
+
+\addlinespace[2pt]
+
+
+% ------------------------------------------------------------
+% 360 S6
+% ------------------------------------------------------------
+
+360 S6
+\citep{Qihoo360S6Official}
+&
+LDS LiDAR and obstacle / anti-drop sensors
+&
+\Yes
+&
+M-shaped systematic coverage
+&
+\NA
+&
+\NA
+&
+\NA
+&
+\Yes
+\\
+
+\addlinespace[2pt]
+
+
+% ------------------------------------------------------------
+% Roborock S7 MaxV
+% ------------------------------------------------------------
+
+Roborock S7 MaxV
+\citep{RoborockS7MaxVOfficial}
+&
+LiDAR, RGB camera, and structured-light 3D sensing
+&
+\NA
+&
+Map-based route planning; explicit fixed coverage pattern not specified
+&
+\Yes
+&
+\NA
+&
+\NA
+&
+\Yes
+\\
+
+\addlinespace[2pt]
+
+
+% ------------------------------------------------------------
+% Narwal Freo X Ultra
+% ------------------------------------------------------------
+
+Narwal Freo X Ultra
+\citep{NarwalFreoXUltraOfficial}
+&
+Laser ranging, structured-light, infrared, ultrasonic, and dirt sensors
+&
+\Yes
+&
+Matrix-style cleaning path with repeated cleaning when required
+&
+\NA
+&
+\Yes
+&
+\NA
+&
+\Yes
+\\
+
+\addlinespace[2pt]
+
+
+% ------------------------------------------------------------
+% ECOVACS X5 OMNI
+% ------------------------------------------------------------
+
+ECOVACS X5 OMNI
+\citep{EcovacsX5OmniOfficial}
+&
+d-ToF laser, structured-light, anti-drop, and carpet sensors
+&
+\NA
+&
+Adaptive path planning; explicit fixed coverage pattern not specified
+&
+\NA
+&
+\Yes
+&
+\Yes
+&
+\Yes
+\\
+
+\addlinespace[3pt]
+
+\midrule
+
+\addlinespace[3pt]
+
+
+% ------------------------------------------------------------
+% THIS WORK
+% ------------------------------------------------------------
+
+\textbf{This work}
+&
+Simulated symbolic observations; no physical sensor model
+&
+\No
+&
+\textbf{
+Learned coverage behavior through the RL policy; no predefined
+coverage pattern
+}
+&
+\No
+&
+\Yes
+&
+\Yes
+&
+\Yes
+\\
+
+\bottomrule
+
+\end{tabularx}
+
+
+% ============================================================
+% TABLE 2 SYMBOLS AND ABBREVIATIONS
+% ============================================================
+
+\vspace{4pt}
+
+{\fontsize{6.5}{7.8}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\raggedright
+
+\textbf{Symbols:}\;
+\(\checkmark\), explicitly documented or implemented capability;\;
+\(\times\), explicitly not used in the corresponding system or model;\;
+\textit{N.A.}, not explicitly specified or not publicly disclosed in the
+reviewed documentation.
+
+\textbf{Note:}\;
+For autonomous recharge management, \(\checkmark\) indicates that the robot
+can autonomously return to its charging station when recharging is required.
+
+\textbf{Abbreviations:}\;
+AI, artificial intelligence;\;
+d-ToF, direct time-of-flight;\;
+LDS, laser distance sensor;\;
+LiDAR, light detection and ranging;\;
+RGB, red--green--blue;\;
+RL, reinforcement learning;\;
+SLAM, simultaneous localization and mapping.
+
+\par
+}
+
+\end{table*}
+
+% Table 2 must appear before its interpretation.
+\FloatBarrier
+
+
+% ============================================================
+% COMMERCIAL COMPARISON INTERPRETATION
+% ============================================================
+
+Compared with the reviewed commercial systems, the proposed work does
+not model physical sensing, learned perception, or SLAM. Instead, it
+focuses on the sequential decision layer, where coverage behavior,
+dirt-aware cleaning, stochastic movement, battery depletion, charging,
+and return-to-dock behavior are explicitly integrated within a
+reproducible MDP. While several commercial systems provide individual
+adaptive or AI-assisted capabilities, their underlying decision models
+are generally not publicly specified.
+
+
+% ============================================================
+\subsection{Research Gap and Positioning}
+\label{subsec:related_work_gap}
+
+The reviewed literature reveals a clear gap between academic formulations
+and commercial implementations. Academic studies provide explicit
+planning or reinforcement-learning methods, but generally focus on
+individual problems such as localization, dirt exploration, or coverage
+optimization. Commercial robot vacuums, in contrast, integrate a broader
+set of capabilities, including mapping, obstacle avoidance, adaptive
+cleaning, battery management, and docking, but the decision mechanisms
+that coordinate these capabilities are largely proprietary and are not
+described as reproducible sequential decision models.
+
+Our work targets this gap through a Gym-compatible MDP that
+explicitly integrates movement, heterogeneous and dynamic dirt, cleaning,
+stochastic motion, battery depletion, charging, and return-to-dock
+behavior within the same decision process. The standard Gymnasium
+interface allows policies to be trained and evaluated with shared
+definitions of dirt level, cleaning, and battery-depletion events.
