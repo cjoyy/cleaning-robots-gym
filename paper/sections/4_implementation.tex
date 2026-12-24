@@ -23,6 +23,15 @@ run configurations and checkpoints to reproduce the results. In
 particular, the packaged environment and the benchmark use different
 action indices and observation normalization.
 
+The repository also includes a standalone notebook,
+\nolinkurl{cleaning_robot.ipynb}, for configuring new experiments. It
+allows users to set the algorithm, grid size, obstacle and dock locations,
+transition parameters, training budget, and seed. The notebook saves
+the resolved task configuration, training records, checkpoints, and an
+argmax evaluation. These outputs can be used to run and document new
+experiments. The results in Section~\ref{sec:results} use the archived
+checkpoint evaluations described in the next section.
+
 \subsection{Experimental setup}
 \label{subsec:experimental_setup}
 
@@ -39,6 +48,14 @@ Depletion after a non-Charge action leaves the robot at the dock
 with a battery level of 5. Each grid has its own horizon and energy
 cost so that cleaning larger maps requires more steps without making
 a single charge cover the entire task.
+
+The updated training notebooks also provide a \(7\times7\) profile
+for both scenarios. It uses the archived five-obstacle layout, a horizon
+of 500 steps, and a budget of 10 million transitions. The profile uses the
+same reward exponent, random initial battery, and recovery battery rule
+as the larger grids. The \(7\times7\) profile is available for future
+evaluation. The aggregate tables below cover the five larger grids with
+archived comparison records.
 
 \begin{table*}[t]
 \centering\small
