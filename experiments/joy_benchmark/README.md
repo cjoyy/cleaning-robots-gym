@@ -1,6 +1,27 @@
 # Benchmark Joy untuk lima algoritma
 
-Unggah satu notebook dari [folder Kaggle](../kaggle/joy_benchmark/) dan pilih
+[Appendix benchmark](../../docs/benchmark-appendix.md) memuat hasil
+kontrol static dan rincian encoding observasi.
+
+Untuk run baru dengan layout atau dinamika kustom, gunakan
+[notebook configurable](../kaggle/joy_benchmark/cleaning_robot.ipynb).
+Bawaannya adalah PPO dynamic pada grid 14×14. Pengaturan mencakup obstacle,
+dock, posisi awal, dirt awal dan hotspot, serta terminasi episode.
+Untuk menggunakan preset yang sama dari Python:
+
+```python
+import gymnasium as gym
+import cleaning_robots_gym
+
+with gym.make("CleaningRobots-v1", scenario="static", grid_size=14) as env:
+    observation, info = env.reset(seed=2026)
+```
+
+Ganti `scenario` menjadi `"dynamic"` untuk preset stokastik. Kedua preset paket
+memakai baterai awal seragam dan mengembalikan reward mentah. Untuk training
+dengan skala reward benchmark, kalikan reward dengan `0.01`.
+
+Untuk memakai runner per algoritma, unggah notebook dari [folder Kaggle](../kaggle/joy_benchmark/) dan pilih
 `GRID`, `STAGE`, `SEEDS`, serta `RUN_TAG` di sel pengaturan. Gunakan CPU.
 Untuk batch beberapa seed, isi `SEEDS` dengan seed yang muat dalam sesi.
 `SMOKE_TEST=True` menjalankan 2.048 timestep dengan horizon 12. Run penuh
@@ -10,17 +31,17 @@ memakai tujuh aksi diskret `N, S, E, W, Clean, Charge, Stay`.
 
 | Grid | Static · timestep / horizon | Dynamic · timestep / horizon |
 |---|---|---|
-| 7×7 | 10 juta / 500 · snapshot latest | 10 juta / 500 · snapshot latest |
+| 7×7 | 10 juta / 500 · layout arsip, aturan benchmark terbaru | 10 juta / 500 · static + transisi dynamic |
 | 14×14 | 40 juta / 2.000 · baseline arsip Joy, energi rendah | 40 juta / 2.000 · static + transisi dynamic |
 | 20×20 | 40 juta / 4.000 · baseline arsip Joy, energi rendah | 40 juta / 4.000 · static + transisi dynamic |
 | 25×25 | 40 juta / 6.500 · konfigurasi baru | 40 juta / 6.500 · static + transisi dynamic |
 | 40×40 | 40 juta / 10.000 · resep baseline awal 50×50 dari nol, energi `0.03/0.06` | 40 juta / 10.000 · static + transisi dynamic |
 | 50×50 | 40 juta / 15.000 · baseline awal dari nol (`s1-50x50-discharge1p0-s0-10m`), energi `0.02/0.04` | 40 juta / 15.000 · static + transisi dynamic |
 
-**Baterai awal (static 14×14 sampai 50×50).** Bawaan profil `100` (titik tunggal). Isi
+**Baterai awal notebook per algoritma (static 14×14 sampai 50×50).** Bawaan profil `100` (titik tunggal). Isi
 `INITIAL_BATTERY = (0., 100.)` di sel pengaturan notebook untuk mengundi baterai awal seragam tiap
 episode (paper: `b₀ ~ P_B`). Peta dirt tetap ditentukan `map_seed`; seed reset hanya mengundi baterai.
-Dynamic 14×14 sampai 50×50 langsung memakai `(0., 100.)`. Dengan baterai acak, evaluasi static memakai 5 episode validasi dan 20 episode final (baterai berbeda),
+Static 7×7 dan semua profil dynamic memakai `(0., 100.)`. Dengan baterai acak, evaluasi static memakai 5 episode validasi dan 20 episode final (baterai berbeda),
 ditambah satu evaluasi baterai penuh di `final_argmax_full_battery_eval.csv` dan kunci
 `final_argmax_full_battery` di `results.json`, agar sebanding dengan run baterai tetap.
 
@@ -101,8 +122,7 @@ juga hampir hilang saat dirt tinggal sedikit. Karena itu profil static
   sedangkan 100% akan membuat depletion menjadi jalan pintas (teleport ke dock dan
   isi penuh sekaligus) sehingga `Charge` tidak perlu dipelajari. Transisi paper:
   `g' = g_D`, `b' = b_reloc`, `r -= c_reloc`.
-  Aturan ini diterapkan pada environment static 14×14 sampai 50×50 di kelima
-  notebook (static dan dynamic); 7×7 belum memakainya.
+  Aturan ini berlaku untuk seluruh ukuran grid pada profil static dan dynamic.
 
 Hasil benchmark 200 run sebelum penyesuaian ini memakai notebook dengan tujuh
 aksi, `remaining_exponent=1`, dan `relocation_cost=60`. Run PPO/TRPO di
@@ -136,8 +156,8 @@ aksi, `remaining_exponent=1`, dan `relocation_cost=60`. Run PPO/TRPO di
   Dirt awal pada layout tersebar: 1.487 (40×40) dan 2.260 (50×50). Baseline awal 50×50
   dengan lima obstacle menyisakan 1.723 dari 2.423 dirt dan tidak sebanding.
 
-**Dynamic 14×14 sampai 50×50.** Mengambil profil static grid yang sama (peta `map_seed` 2026, horizon,
-reward, hyperparameter, seed, 40 juta timestep, dari bobot acak) lalu menambah transisi stokastik
+**Dynamic 7×7 sampai 50×50.** Mengambil profil static grid yang sama (peta `map_seed` 2026, horizon,
+hyperparameter, seed, budget training, dari bobot acak) lalu menambah transisi stokastik
 (`dynamic_transitions()` di `build_notebooks.py`):
 
 - Slip: gerak yang valid gagal dengan peluang 0,2 (`movement_success_probability=0.8`); robot tetap di
@@ -150,7 +170,6 @@ reward, hyperparameter, seed, 40 juta timestep, dari bobot acak) lalu menambah t
 - `relocation_cost=1000` (static 300), baterai setelah relokasi 5%, baterai awal U(0, 100).
 
 Nilai return static dan dynamic tidak bisa dibandingkan langsung karena `c_reloc` berbeda.
-7×7 dynamic tetap memakai snapshot latest.
 
 PPO memakai 8 environment, rollout 256 per environment, batch 256,
 4 epoch, clip 0.10, gamma dan GAE 0.995, target KL 0.01, max grad norm 0.5,
@@ -162,14 +181,25 @@ tuning per algoritma. SAC memakai actor kategorikal, dua Q-network, target
 Polyak, dan suhu entropi yang dipelajari. Ekspektasi target soft Bellman dan
 loss actor dihitung atas semua aksi diskret. [Referensi SAC diskret](https://arxiv.org/abs/1910.07207)
 
-Model terakhir diuji dengan `argmax`. Dengan baterai acak (grid 14–50), evaluasi
-final memakai 20 episode, static maupun dynamic. 7×7 dynamic memakai 100 episode dari seed transisi
-`1000000–1000099`. Simpan
+Runner menguji model terakhir dengan `argmax`. Pada run penuh dengan
+baterai acak, evaluator runner memakai 20 episode final. Simpan
 `manifest.json`, `source_snapshot.py`, `learning_curve.csv`, `policy_eval.csv`,
 `final_argmax_eval.csv`, `results.json`, dan model akhir untuk membandingkan
 hasil. `last_model.pt` menyimpan actor, critic, target dan suhu SAC.
+
+Tabel static paper memakai evaluasi checkpoint dari [arsip v3](../logs/benchmark_results_v3/eval/eval_primary.csv).
+Protokolnya menggunakan sepuluh episode per training seed, dengan sampling
+untuk PPO, TRPO, A2C, dan SAC serta argmax untuk DQN. Label `battery=random`
+mencatat kondisi evaluasi. Untuk mengetahui batas baterai saat training,
+lihat `manifest.json` masing-masing run.
+[Ringkasan dynamic](../baselines/comparison.md) masih berupa pilot, dengan
+checkpoint 20M untuk PPO, TRPO, dan SAC serta 40M untuk A2C dan DQN. Kedua CSV
+dynamic learned-policy per episode belum tersedia. Agregat paper mencakup
+grid 14×14 sampai 50×50.
 
 Notebook menyertakan sumber environment dan konfigurasi sehingga dapat
 berjalan langsung di Kaggle. Setelah perubahan runner atau profil, regenerasi
 dengan `python experiments/joy_benchmark/build_notebooks.py`. Tambahkan
 `--check` untuk memverifikasi kelima file yang dihasilkan.
+Untuk notebook configurable, gunakan
+`python experiments/joy_benchmark/build_single_notebook.py --check`.

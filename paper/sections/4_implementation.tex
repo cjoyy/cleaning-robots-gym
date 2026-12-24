@@ -1,48 +1,55 @@
 \section{Implementation and Experimental Setup}
 \label{sec:implementation}
-\label{subsec:gym_environment}
 
 \subsection{Gymnasium package}
-\label{subsec:installation_usage}
 \label{subsec:environment_interface}
 
 The review archive \nolinkurl{environment-review.zip} contains the
 configurable package. From the extracted directory, run
 \texttt{python -m pip install .}, followed by
 \nolinkurl{python examples/custom_layout.py}. Importing
-\texttt{cleaning\_robots\_gym} registers \texttt{CleaningRobots-v0}.
-The Gymnasium interface exposes \texttt{reset(seed=...)} and
+\texttt{cleaning\_robots\_gym} registers
+\texttt{CleaningRobots-v1} and the general-purpose
+\texttt{\seqsplit{CleaningRobots-v0}}. To initialize an episode, call
+\texttt{reset} with a seed. To advance the simulator, call
 \texttt{step(action)}. The configuration accepts the grid dimensions,
 dock and obstacle locations, movement success probability, and dirt
 dynamics. Rendering is optional.
 
-The package provides a reusable simulator and a default scenario.
-The benchmark below uses standalone environment snapshots with the
-dynamics in Section~\ref{sec:mdp}. Use those snapshots with the matching
-run configurations and checkpoints to reproduce the results. In
-particular, the packaged environment and the benchmark use different
-action indices and observation normalization.
+Pass the benchmark ID to \texttt{gym.make} with the desired
+\texttt{grid\_size} and set \texttt{scenario} to \texttt{"static"}
+or \texttt{"dynamic"}. Its action order and observation encoding follow
+the standalone simulator, as documented in the repository supplement.
+Parity tests compare
+trajectories for both presets against the embedded standalone simulator
+with matched reset seeds and initial battery settings. Re-evaluating an
+archived checkpoint requires its original source snapshot, resolved
+configuration, and saved policy.
 
 The repository also includes a standalone notebook,
 \nolinkurl{cleaning_robot.ipynb}, for configuring new experiments. It
-allows users to set the algorithm, grid size, obstacle and dock locations,
-transition parameters, training budget, and seed. The notebook saves
-the resolved task configuration, training records, checkpoints, and an
-argmax evaluation. These outputs can be used to run and document new
-experiments. The results in Section~\ref{sec:results} use the archived
-checkpoint evaluations described in the next section.
+allows users to set the algorithm, training budget, seed, grid size,
+obstacles, docks, start position, initial dirt, dirt hotspots, and
+termination rule. It saves the resolved task configuration, training
+records, checkpoints, and an argmax evaluation. The benchmark presets
+start at the dock, use a fixed initial dirt map without hotspots, and
+run to the horizon. Section~\ref{sec:results} uses archived checkpoint
+evaluations.
 
 \subsection{Experimental setup}
 \label{subsec:experimental_setup}
 
 The benchmark uses five fixed square grids
 (Table~\ref{tab:benchmark_grids}). The robot starts at the dock at
-\((1,1)\), with a battery level drawn uniformly from \([0,100]\).
+\((1,1)\). Both package presets draw the starting battery uniformly
+from \([0,100]\), as specified by the evaluation protocol in
+Section~\ref{subsec:checkpoint_evaluation}.
 Each grid uses a fixed obstacle layout and fixed initial dirt map
 generated with map seed 2026. Initial dirt levels \(0,1,2,3\) have
-probabilities \(0.45,0.25,0.20,0.10\). The policy observes the 14
-features in Appendix~\ref{app:standalone_observation} and may choose
-any of the seven actions. Each Clean removes up to one dirt unit.
+probabilities \(0.45,0.25,0.20,0.10\). The policy receives the same 14
+features on every grid: row, column, battery level, nine local cell
+statuses, and two dock offsets. It may choose any of the seven actions.
+Each Clean removes up to one dirt unit.
 The horizon truncates the episode even if the grid becomes clean.
 Depletion after a non-Charge action leaves the robot at the dock
 with a battery level of 5. Each grid has its own horizon and energy
@@ -54,12 +61,13 @@ for both scenarios. It uses the archived five-obstacle layout, a horizon
 of 500 steps, and a budget of 10 million transitions. The profile uses the
 same reward exponent, random initial battery, and recovery battery rule
 as the larger grids. The \(7\times7\) profile is available for future
-evaluation. The aggregate tables below cover the five larger grids with
-archived comparison records.
+evaluation. The aggregate comparison covers the five larger grids with
+archived records.
 
-\begin{table*}[t]
+\begin{widetable}
 \centering\small
-\caption{Grid settings for the large-grid benchmark. The dynamic scenario uses the same geometry and horizon with the energy adjustment in the text.}
+\caption{Grid settings for the large-grid benchmark. The dynamic scenario
+uses the same geometry and horizon with the energy adjustment in the text.}
 \label{tab:benchmark_grids}
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
@@ -72,7 +80,7 @@ Grid & Obstacles & Cleanable cells & Initial dirt & Horizon & Static move energy
 \(50\times50\) & 175 & 2,324 & 2,260 & 15,000 & 0.02 & 0.04 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{widetable}
 
 \paragraph{Static scenario.}
 Movement succeeds for valid targets. Dirt changes through cleaning alone.

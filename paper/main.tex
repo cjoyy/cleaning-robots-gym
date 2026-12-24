@@ -1,48 +1,56 @@
-% Journal of Automation and Intelligence (JAI)
-% Overleaf-ready template based on Elsevier CAS double-column class v2.4.
-% Official journal requirement: latest Elsevier article class + BibTeX.
-% Main manuscript type assumed here: Full-length / Research Article.
+% Conceptualization
+% Data curation
+% Formal analysis
+% Funding acquisition
+% Investigation
+% Methodology
+% Project administration
+% Resources
+% Software
+% Supervision
+% Validation
+% Visualization
+% Writing – original draft
+% Writing – review & editing
 
-\documentclass[a4paper,fleqn,nologo]{cas-dc}
 
-% JAI uses numbered citations in square brackets.
-\usepackage{booktabs, tabularx, array, colortbl, xcolor}
-\definecolor{thiswork}{gray}{0.93}
+% Compile this entry point for submission. The single-column draft inputs it.
+\ifdefined\SingleColumnDraft
+  \documentclass[a4paper,fleqn,nologo]{cas-sc}
+\else
+  \documentclass[a4paper,fleqn,nologo]{cas-dc}
+\fi
 
-% Bullet kompak dengan indentasi gantung
-\providecommand{\tabitem}{}
-\renewcommand{\tabitem}{\par\hangindent=0.7em\hangafter=1\noindent\textbullet\hspace{0.25em}}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{cuted}
 \usepackage{placeins}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{graphicx}
-\usepackage{array}
 \usepackage{tabularx}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\usepackage{adjustbox}
-\usepackage{float}
-\usepackage{capt-of}
 \usepackage{tikz}
-\usetikzlibrary{patterns,shapes.geometric,positioning}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
-\usepackage{siunitx}
+\usetikzlibrary{arrows.meta,patterns}
 \usepackage{xurl}
-\usepackage{hyperref}
-\usepackage{cleveref}
-\usepackage{placeins}
-\usepackage{caption}
-\usepackage{wrapfig}
 \usepackage{indentfirst}
-\usepackage{needspace}
 \usepackage{seqsplit}
-\usepackage{amssymb}
-\usepackage{subcaption}
-\usepackage{listings}
-\usetikzlibrary{arrows.meta}
+
+% CAS expects key-value float options. Use the full text width in both layouts.
+\ifdefined\SingleColumnDraft
+  \newenvironment{widefigure}{\begin{figure}[pos=t]}{\end{figure}}
+  \newenvironment{widetable}{\begin{table}[pos=t]}{\end{table}}
+\else
+  \newenvironment{widefigure}{\begin{figure*}[pos=t]}{\end{figure*}}
+  \newenvironment{widetable}{\begin{table*}[pos=t]}{\end{table*}}
+\fi
+
+% Keep floats top-aligned on pages that contain only floats.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@dblfptop}{0pt}
+% CAS records the page total before the final column ships out.
+\AddToHook{enddocument/afterlastpage}{%
+  \immediate\write\@auxout{%
+    \string\gdef\string\lastpage{\number\ReadonlyShipoutCounter}}%
+}
+\makeatother
+
+% Keep operators with their operands in inline mathematical expressions.
 \relpenalty=10000
 \binoppenalty=10000
 
@@ -57,23 +65,18 @@
   urlcolor=blue
 }
 
-% Float placement: cas-common.sty already sets generous values
-% (\textfraction=.1, \floatpagefraction=.9, \dbltopfraction=.9,
-% \dblfloatpagefraction=.95). The previous \def lines here used
-% misspelled parameter names (\floatpagepagefraction,
-% \textpagefraction), so they did nothing; they have been removed
-% rather than "fixed" to avoid fighting the class defaults.
+% CAS calls both hooks even when the manuscript has no profile links.
+\providecommand{\printorcid}{}
+\providecommand{\printresearchgate}{}
 
-% Short running title and author list.
-\shorttitle{Cleaning Robots as an MDP}
+\shorttitle{An MDP Framework for Dynamic Robot Cleaning}
 \shortauthors{S.J.F. Harefa, F.A. Muljawan, C.J. Tarigan et al.}
 
 \begin{document}
 
-% TITLE 
-\title[mode=title]{Benchmarking Deep Reinforcement Learning for Cleaning Robots Using Highly Customized MDPs}
+\title[mode=title]{Evaluating a Scalable MDP Modeling Framework for Cleaning Robots in Dynamic Environments}
 
-% AUTHORS
+% Confirm the corresponding-author designation before submission.
 \author[1]{Simforianus Jonathan Flonas Harefa}
 \cormark[1]
 \ead{jonathanharefa9@gmail.com}
@@ -82,49 +85,51 @@ Conceptualization,
 Methodology,
 Software,
 Formal analysis,
-Investigation,
+Validation,
 Visualization,
 Writing -- original draft,
-Writing -- review \& editing
-}
+Writing -- review \& editing}
 
 \author[1]{Farrel Athalla Muljawan}
 \ead{farrelathalla0910@gmail.com}
 \credit{
+Conceptualization,
 Methodology,
 Software,
+Formal analysis,
 Validation,
-Investigation,
-Writing -- review \& editing
-}
+Visualization,
+Writing -- original draft,
+Writing -- review \& editing}
 
 \author[1]{Calvin Joy Tarigan}
 \cormark[1]
 \ead{joycalvin1604@gmail.com}
 \credit{
+Conceptualization,
 Methodology,
 Software,
+Formal analysis,
 Validation,
-Investigation,
-Writing -- review \& editing
-}
+Visualization,
+Writing -- original draft,
+Writing -- review \& editing,
+Project administration}
 
 \author[1]{Vektor Dewanto}
 \cormark[1]
 \ead{vektor@cs.ui.ac.id}
 \credit{
-Supervision,
 Conceptualization,
-Writing -- review \& editing
-}
+Methodology,
+Writing -- review \& editing,
+Supervision}
 
 \author[1]{Wisnu Jatmiko}
 \ead{wisnuj@cs.ui.ac.id}
 \credit{
 Supervision,
-Conceptualization,
-Writing -- review \& editing
-}
+Resources}
 
 \cortext[cor1]{Corresponding author.}
 
@@ -137,37 +142,34 @@ Writing -- review \& editing
   country={Indonesia}
 }
 
-% ABSTRACT AND KEYWORDS
 \begin{abstract}
-Autonomous cleaning robots must decide where to move, when to clean,
-and when to recharge as dirt and battery levels change. We formulate these
-decisions in a grid-based Markov decision process with stochastic movement,
-action-dependent energy use, dirt accumulation, and relocation after battery
-depletion. The simulator tracks the complete dirt map. The policy acts on
-local cell statuses, position, battery level, and relative dock offsets.
-The Gymnasium implementation supports configurable layouts, docks, and
-dirt dynamics. We compare five deep reinforcement-learning algorithms
-with random and sweep-and-recharge baselines on fixed grids from
-\(14\times14\) to \(50\times50\). In the static benchmark, the map-aware
-heuristic finished every evaluation episode without residual dirt or
-battery depletion. Among learned policies, PPO left less than \(0.7\%\)
-of dirt capacity on average at every size, while TRPO achieved the highest
-mean return on four sizes. A dynamic pilot examines policy performance
-with recurring dirt, stochastic movement, and variable energy use.
+We evaluate the scalability and robustness of a Markov decision process
+(MDP) modeling framework for robot vacuum cleaning under recurring dirt,
+movement uncertainty, and variable energy use. The framework represents
+navigation, cleaning, charging, and battery-depletion recovery in a common
+Gymnasium environment. It retains the same action and local observation
+spaces across grid sizes. We train policies from scratch for each
+combination of grid size and reinforcement learning algorithm, and compare
+them with uniform random and map-aware sweep-and-recharge baselines.
+Scalability refers to applying the framework across five grid sizes from
+\(14\times14\) to \(50\times50\) and five learning algorithms.
+We assess performance under the combined dynamics using final dirt,
+battery-depletion events, and cumulative reward. In the exploratory
+dynamic results, the sweep heuristic recorded no depletion, and PPO or
+TRPO left less final dirt than sweep on three sizes. The learned-policy
+summary uses 20M or 40M checkpoints depending on the algorithm.
+The repository documents static controls and the observation encoding.
 \end{abstract}
 
 \begin{keywords}
 Markov decision process \sep
 Reinforcement learning \sep
-Cleaning robot \sep
+Robot vacuum cleaner \sep
 Autonomous cleaning
 \end{keywords}
 
-\providecommand{\printorcid}{}
-\providecommand{\printresearchgate}{}
 \maketitle
 
-% MAIN ARTICLE
 \input{sections/1_introduction}
 \input{sections/2_related_work}
 \input{sections/3_mdp_modelling}
@@ -176,9 +178,7 @@ Autonomous cleaning
 \input{sections/6_results_analysis}
 \input{sections/7_conclusion}
 
-% END MATTER
 \input{sections/8_end_matter}
-\input{sections/9_appendix}
 
 \bibliographystyle{cas-model2-names}
 \bibliography{references}

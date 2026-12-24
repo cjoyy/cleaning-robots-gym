@@ -1,149 +1,81 @@
-% ============================================================
-% AUTHOR BIOGRAPHIES
-% ============================================================
+% The portrait and text form one block so they stay together at column breaks.
+\newcommand{\authorbiography}[3]{%
+    \par\medskip\noindent
+    \begin{minipage}[t]{0.21\linewidth}
+        \vspace{0pt}
+        \includegraphics[width=\linewidth]{authors/#1}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.75\linewidth}
+        \vspace{0pt}
+        \raggedright\small
+        \textbf{#2} #3
+    \end{minipage}%
+    \par
+}
 
+\authorbiography{simforianus_photo.png}{Simforianus Jonathan Flonas Harefa}{
+    is currently pursuing the bachelor's degree in Computer Science at
+    Universitas Indonesia, Depok, West Java, Indonesia. He previously served
+    as a Research Assistant at Universitas Indonesia, contributing to
+    research on reinforcement learning, and has also served as a Teaching
+    Assistant for Introduction to Artificial Intelligence and Data Science
+    courses. He is currently involved in an industry machine-learning
+    project focused on developing predictive forecasting models for machine
+    operating parameters. His research interests include reinforcement
+    learning, agentic AI, natural language processing and language models,
+    and predictive modeling.
+}
 
-% ------------------------------------------------------------
-% Simforianus Jonathan Flonas Harefa
-% ------------------------------------------------------------
+\authorbiography{farrel_photo.png}{Farrel Athalla Muljawan}{
+    is currently pursuing the bachelor's degree in Computer Science at
+    Universitas Indonesia, Depok, West Java, Indonesia. He currently works
+    as a Solution Engineer in the software industry and is involved in the
+    development of an AI-assisted presentation and interview coaching
+    system. His research interests include agentic artificial intelligence,
+    large language models, and reinforcement learning.
+}
 
-\Needspace{12\baselineskip}
-\par\medskip
+\authorbiography{calvin_photo.png}{Calvin Joy Tarigan}{
+    is currently pursuing the bachelor's degree in Computer Science at
+    Universitas Indonesia, Depok, West Java, Indonesia. He currently serves
+    as a Research Intern at the Intelligent Robot and Systems (IRoS)
+    Laboratory, Universitas Indonesia, and has also served as a Teaching
+    Assistant and Coordinator for several undergraduate courses. He is
+    involved in the development of agentic artificial intelligence systems,
+    with a particular focus on retrieval-augmented generation and multi-
+    agent orchestration. His research interests include agentic AI systems,
+    retrieval-augmented generation, large language model orchestration, and
+    reinforcement learning.
+}
 
-\begin{wrapfigure}[10]{l}{0.32\columnwidth}
-    \vspace{-5pt}
-    \centering
-    \includegraphics[
-        width=0.29\columnwidth,
-        keepaspectratio
-    ]{authors/simforianus_photo.png}
-    \vspace{-5pt}
-\end{wrapfigure}
+\authorbiography{vektor_photo.png}{Vektor Dewanto}{
+    received his S.T. degree in Electrical Engineering from Universitas
+    Indonesia and his M.Eng. degree in Systems Science and Computational
+    Intelligence from Tokyo Institute of Technology, Japan. He received his
+    Ph.D. with a thesis on discounting-free policy gradient reinforcement
+    learning from transient states. He currently serves as a Lecturer at the
+    Faculty of Computer Science, Universitas Indonesia, and is a member of
+    the Intelligent Robots and Systems (IRoS) Laboratory and the Machine
+    Learning and Computer Vision (MLCV) Laboratory. His research interests
+    include reinforcement learning, control, robotics, and applications of
+    machine learning to education, farming, sustainable energy, and health.
+}
 
-\noindent
-\textbf{Simforianus Jonathan Flonas Harefa} is currently pursuing the
-bachelor's degree in Computer Science at Universitas Indonesia, Depok,
-West Java, Indonesia. He previously served as a Research Assistant at
-Universitas Indonesia, contributing to research on reinforcement
-learning, and has also served as a Teaching Assistant for Introduction
-to Artificial Intelligence and Data Science courses. He is currently
-involved in an industry machine-learning project focused on developing
-predictive forecasting models for machine operating parameters. His
-research interests include reinforcement learning, agentic AI, natural
-language processing and language models, and predictive modeling.
-
-\par\medskip
-
-
-% ------------------------------------------------------------
-% Farrel Athalla Muljawan
-% ------------------------------------------------------------
-
-\Needspace{12\baselineskip}
-\par\medskip
-
-\begin{wrapfigure}[10]{l}{0.32\columnwidth}
-    \vspace{-5pt}
-    \centering
-    \includegraphics[
-        width=0.29\columnwidth,
-        keepaspectratio
-    ]{authors/farrel_photo.png}
-    \vspace{-5pt}
-\end{wrapfigure}
-
-\noindent
-\textbf{Farrel Athalla Muljawan} is currently pursuing the bachelor's
-degree in Computer Science at Universitas Indonesia, Depok, West Java,
-Indonesia. He currently works as a Solution Engineer in the software
-industry and is involved in the development of an AI-assisted
-presentation and interview coaching system. His research interests
-include agentic artificial intelligence, large language models, and
-reinforcement learning.
-
-\par\medskip
-
-
-% ------------------------------------------------------------
-% Calvin Joy Tarigan
-% ------------------------------------------------------------
-
-\Needspace{12\baselineskip}
-\par\medskip
-
-\begin{wrapfigure}[10]{l}{0.32\columnwidth}
-    \vspace{-5pt}
-    \centering
-    \includegraphics[
-        width=0.29\columnwidth,
-        keepaspectratio
-    ]{authors/calvin_photo.png}
-    \vspace{-5pt}
-\end{wrapfigure}
-
-\noindent
-\textbf{Calvin Joy Tarigan} is currently pursuing the bachelor's degree
-in Computer Science at Universitas Indonesia, Depok, West Java,
-Indonesia. He currently serves as a Research Intern at the Intelligent
-Robot and Systems (IRoS) Laboratory, Universitas Indonesia, and has also
-served as a Teaching Assistant and Coordinator for several undergraduate
-courses. He is involved in the development of agentic artificial
-intelligence systems, with a particular focus on retrieval-augmented
-generation and multi-agent orchestration. His research interests include
-agentic AI systems, retrieval-augmented generation, large language model
-orchestration, and reinforcement learning.
-
-\par\medskip
-
-
-% ------------------------------------------------------------
-% Vektor Dewanto
-% ------------------------------------------------------------
-
-\Needspace{12\baselineskip}
-\par\medskip
-
-\begin{wrapfigure}[10]{l}{0.32\columnwidth}
-    \vspace{-5pt}
-    \centering
-    \includegraphics[
-        width=0.29\columnwidth,
-        keepaspectratio
-    ]{authors/vektor_photo.png}
-    \vspace{-5pt}
-\end{wrapfigure}
-
-\noindent
-\textbf{Vektor Dewanto} received his S.T. degree in Electrical
-Engineering from Universitas Indonesia and his M.Eng. degree in Systems
-Science and Computational Intelligence from Tokyo Institute of
-Technology, Japan. He received his Ph.D. with a thesis on
-discounting-free policy gradient reinforcement learning from transient
-states. He currently serves as a Lecturer at the Faculty of Computer
-Science, Universitas Indonesia, and is a member of the Intelligent
-Robots and Systems (IRoS) Laboratory and the Machine Learning and
-Computer Vision (MLCV) Laboratory. His research interests include
-reinforcement learning, control, robotics, and applications of machine
-learning to education, farming, sustainable energy, and health.
-
-\par\medskip
-
-% ------------------------------------------------------------
-% Wisnu Jatmiko
-% ------------------------------------------------------------
-
-\Needspace{12\baselineskip}
-\par\medskip
-
-\begin{wrapfigure}[10]{l}{0.32\columnwidth}
-    \vspace{-5pt}
-    \centering
-    \includegraphics[
-        width=0.29\columnwidth,
-        keepaspectratio
-    ]{authors/wisnu_photo.png}
-    \vspace{-5pt}
-\end{wrapfigure}
-
-\noindent \textbf{Wisnu Jatmiko} received his S.T. degree in Electrical Engineering from Universitas Indonesia in 1997, and his M.Kom. degree in Computer Science from Universitas Indonesia in 2000. He received his Dr. Eng. degree in Micro-Nano Systems Engineering from Nagoya University, Japan, in 2007. He has been a faculty member at the Faculty of Computer Science, Universitas Indonesia, and was appointed as a full Professor in September 2017. He currently serves as the Dean of the Faculty of Computer Science, Universitas Indonesia, for the 2025--2029 term. Previously, he served as Research Manager at the Faculty of Computer Science from 2008--2012 and 2013--2017, and as Chair of the Computer Science Master's and Doctoral Programs from 2017--2021. He also served as Chair of the IEEE Indonesia Section from 2019--2020 and is an IEEE Senior Member. His research interests include micro-nano systems, real-time traffic monitoring systems, telehealth information systems, autonomous robotics, artificial intelligence, and data science and analytics.
-\par\medskip
+\authorbiography{wisnu_photo.png}{Wisnu Jatmiko}{
+    received his S.T. degree in Electrical Engineering from Universitas
+    Indonesia in 1997, and his M.Kom. degree in Computer Science from
+    Universitas Indonesia in 2000. He received his Dr. Eng. degree in Micro-
+    Nano Systems Engineering from Nagoya University, Japan, in 2007. He has
+    been a faculty member at the Faculty of Computer Science, Universitas
+    Indonesia, and was appointed as a full Professor in September 2017. He
+    currently serves as the Dean of the Faculty of Computer Science,
+    Universitas Indonesia, for the 2025--2029 term. Previously, he served as
+    Research Manager at the Faculty of Computer Science from 2008--2012 and
+    2013--2017, and as Chair of the Computer Science Master's and Doctoral
+    Programs from 2017--2021. He also served as Chair of the IEEE Indonesia
+    Section from 2019--2020 and is an IEEE Senior Member. His research
+    interests include micro-nano systems, real-time traffic monitoring
+    systems, telehealth information systems, autonomous robotics, artificial
+    intelligence, and data science and analytics.
+}

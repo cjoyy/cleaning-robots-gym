@@ -1,7 +1,7 @@
-\section{MDP Modelling}
+\section{MDP Modeling}
 \label{sec:mdp}
 
-The simulator models robotic cleaning as a Markov Decision Process (MDP).
+The simulator models vacuum cleaning as a Markov Decision Process (MDP).
 The robot navigates a grid, removes dirt, and manages its battery. Depending
 on the scenario, movement, energy use, and dirt accumulation can be
 stochastic. The policy receives a partial observation of the simulator state
@@ -27,20 +27,16 @@ distribution, \(R\) is the reward rule for a realized transition, and
 sampled transition outcomes jointly determine the next state and the
 reward \citep{sutton2018reinforcement}.
 
-The environment evolves in discrete time steps indexed by \(\mathcal{T}=\{0,1,2,\ldots\}\). 
-Each transition from \(t\) to \(t+1\) represents one decision step in which
-the robot selects and executes a single action. A decision step may be mapped
-to a real-time duration depending on the physical implementation. For example,
-one step may correspond to five seconds of robot operation. However, this
-duration is specified separately as an implementation parameter. The
-experimental rollout limit truncates the continuing process at a fixed
-step count.
+The environment advances in discrete steps indexed by
+\(\mathcal{T}=\{0,1,2,\ldots\}\). The robot selects one action per step.
+The benchmark truncates the continuing process at a fixed rollout
+horizon.
 
 Figure~\ref{fig:mdp_overview} gives an overview of the agent--environment
 interaction. The agent receives a partial observation, selects one of the
 seven actions, and receives a reward from the environment.
 
-\begin{figure*}[t]
+\begin{widefigure}
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -51,13 +47,11 @@ seven actions, and receives a reward from the environment.
     lbl/.style={font=\footnotesize, align=center, text width=3.4cm}
 ]
 
-% ---------- Agent ----------
 \draw[box] (0,1.4) rectangle (4.5,6.6);
 \node[font=\bfseries\large] at (2.25,6.0) {Agent};
-\node[align=center, font=\small] at (2.25,5.2) {Receives observation $o_t$};
-\node[align=center, font=\small] at (2.25,3.3) {Output action $a_t$};
+\node[align=center, font=\small] at (2.25,5.2) {Selects action $a_t$};
+\node[align=center, font=\small] at (2.25,3.3) {Receives observation $o_t$};
 
-% ---------- Environment ----------
 \draw[box] (8,1.4) rectangle (18.3,6.6);
 \node[font=\bfseries\large] at (13.15,6.1) {Environment};
 \node[font=\small] at (13.15,5.55)
@@ -66,18 +60,18 @@ seven actions, and receives a reward from the environment.
 \node[card] at (10.6,4.35) {\textbf{Position} $g$\\[1pt]Robot cell on the grid};
 \node[card] at (15.7,4.35) {\textbf{Battery} $b$\\[1pt]Remaining energy in $[0,B_{\max}]$};
 \node[card] at (10.6,2.65) {\textbf{Dirt map} $\mathbf d$\\[1pt]Dirt at every cleanable cell};
-\node[card] at (15.7,2.65) {\textbf{Observation features}\\[1pt]Local status $\mathbf z$ and dock offset $\boldsymbol\delta$};
+\node[card] at (15.7,2.65) {
+    \textbf{Observation features}\\[1pt]
+    Local status $\mathbf z$ and dock offset $\boldsymbol\delta$};
 
-% ---------- Arrows ----------
-% 1. Action (Agent -> Environment) di paling atas
 \draw[-{Stealth[length=3mm]}, thick] (4.5,5.2) -- (8,5.2);
-\node[lbl, align=center] at (6.25,5.85) {action $a_t\in\mathcal{A}$\\\scriptsize(N, S, E, W, Clean, Charge, Stay)};
+\node[lbl] at (6.25,5.85) {
+    action $a_t\in\mathcal{A}$\\
+    \scriptsize(N, S, E, W, Clean, Charge, Stay)};
 
-% 2. Observation (environment to agent)
 \draw[-{Stealth[length=3mm]}, thick] (8,3.3) -- (4.5,3.3);
 \node[lbl] at (6.25,3.75) {observation $o_t=(g,b,\mathbf{z},\boldsymbol{\delta})$};
 
-% 3. Reward (Environment -> Agent) di bawah
 \draw[-{Stealth[length=3mm]}, thick, dashed] (8,2.0) -- (4.5,2.0);
 \node[lbl] at (6.25,2.45) {reward $r_{t+1}$};
 
@@ -87,10 +81,9 @@ seven actions, and receives a reward from the environment.
 state \(s_t=(g_t,b_t,\mathbf d_t)\) and projects it onto the policy observation
 \(o_t\).}
 \label{fig:mdp_overview}
-\end{figure*}
+\end{widefigure}
 
-% ==================== Fig. grid + local observation (combined, single tikzpicture) ====================
-\begin{figure*}[t]
+\begin{widefigure}
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[scale=1.3, legendtext/.style={font=\small, align=center}]
@@ -135,36 +128,31 @@ state \(s_t=(g_t,b_t,\mathbf d_t)\) and projects it onto the policy observation
 \end{scope}
 }
 
-% ---------------- PANEL (a): full 5x5 grid, original dirt/obstacle layout ----------------
-\def\W{5}
-\def\H{5}
+% Panel (a) shows the full illustrative map.
+\def\gridWidth{5}
+\def\gridHeight{5}
 
-\draw[step=1cm, gray!55, line width=0.45pt] (0,0) grid (\W,\H);
-\draw[black, line width=0.8pt] (0,0) rectangle (\W,\H);
+\draw[step=1cm, gray!55, line width=0.45pt] (0,0) grid (\gridWidth,\gridHeight);
+\draw[black, line width=0.8pt] (0,0) rectangle (\gridWidth,\gridHeight);
 
-\draw[<->, thick] (0,-0.55) -- (\W,-0.55);
+\draw[<->, thick] (0,-0.55) -- (\gridWidth,-0.55);
 \node[font=\small] at (2.5,-0.85) {width $W$};
-\draw[<->, thick] (-0.45,0) -- (-0.45,\H);
+\draw[<->, thick] (-0.45,0) -- (-0.45,\gridHeight);
 \node[font=\small, rotate=90] at (-0.80,2.5) {height $H$};
 
-% Dock
 \fill[green!10] (0,4) rectangle (1,5);
 \drawdockicon{0.5}{4.62}
 \node[font=\scriptsize] at (0.5,4.16) {Dock $(d)$};
 
-% Dry dirt (low)
 \fill[pattern=north east lines, pattern color=orange!85!black] (4,4) rectangle (5,5);
 \fill[pattern=north east lines, pattern color=orange!85!black] (1,3) rectangle (2,4);
 
-% Wet dirt (medium)
 \fill[pattern=north west lines, pattern color=blue!75] (3,3) rectangle (4,4);
 \fill[pattern=north west lines, pattern color=blue!75] (0,2) rectangle (1,3);
 
-% Sticky dirt (high)
 \fill[pattern=horizontal lines, pattern color=red!75] (4,2) rectangle (5,3);
 \fill[pattern=horizontal lines, pattern color=red!75] (2,1) rectangle (3,2);
 
-% Obstacles
 \fill[black] (1,1) rectangle (2,2);
 \node[text=white, font=\bfseries] at (1.5,1.5) {$O_1$};
 \fill[black] (3,1) rectangle (4,2);
@@ -172,24 +160,21 @@ state \(s_t=(g_t,b_t,\mathbf d_t)\) and projects it onto the policy observation
 \fill[black] (4,0) rectangle (5,1);
 \node[text=white, font=\bfseries] at (4.5,0.5) {$O_3$};
 
-% Robot cell, with icon in upper part and label in lower part (same pattern as Dock)
 \fill[gray!5] (2,2) rectangle (3,3);
 \drawroboticon{2.5}{2.62}
 \node[font=\scriptsize] at (2.5,2.16) {Robot $(r)$};
 
-% dashed observation window + redraw grid/border on top of fills
 \draw[red, thick, dashed] (1,1) rectangle (4,4);
-\draw[step=1cm, gray!55, line width=0.45pt] (0,0) grid (\W,\H);
-\draw[black, line width=0.8pt] (0,0) rectangle (\W,\H);
+\draw[step=1cm, gray!55, line width=0.45pt] (0,0) grid (\gridWidth,\gridHeight);
+\draw[black, line width=0.8pt] (0,0) rectangle (\gridWidth,\gridHeight);
 
 \node[font=\normalsize] at (2.5,-1.3) {(a) Household grid environment.};
 
-% ---------------- single red dashed arrow, pointing right from (a) to (b) ----------------
-\def\bx{7.0}
-\draw[red, thick, dashed, -{Stealth[length=4mm]}] (4.1,2.5) -- (\bx-0.1,2.5);
+\def\localPanelX{7.0}
+\draw[red, thick, dashed, -{Stealth[length=4mm]}] (4.1,2.5) -- (\localPanelX-0.1,2.5);
 
-% ---------------- PANEL (b): enlarged 3x3 local observation, vertically centered with (a) ----------------
-\begin{scope}[shift={(\bx,-1.0)}, xscale=1.4, yscale=1.4]
+% Panel (b) reuses the highlighted cells from panel (a).
+\begin{scope}[shift={(\localPanelX,-1.0)}, xscale=1.4, yscale=1.4]
 
 \draw[step=1cm, gray!55, line width=0.45pt] (0,1) grid (3,4);
 \draw[black, line width=0.8pt] (0,1) rectangle (3,4);
@@ -204,7 +189,6 @@ state \(s_t=(g_t,b_t,\mathbf d_t)\) and projects it onto the policy observation
 \draw[red, thick, dashed] (0,1) rectangle (3,4);
 \draw[black, line width=0.8pt] (0,1) rectangle (3,4);
 
-% robot icon shifted to upper part of its cell, label in lower part (same pattern as panel a)
 \fill[gray!5] (1,2) rectangle (2,3);
 \drawroboticon[0.8]{1.5}{2.6}
 \node[font=\normalsize] at (1.5,2.18) {$z_{\text{self}}$};
@@ -220,58 +204,56 @@ state \(s_t=(g_t,b_t,\mathbf d_t)\) and projects it onto the policy observation
 
 \end{scope}
 
-\node[font=\normalsize] at (\bx+2.1,-1.3) {(b) Local grid-status observation $\mathbf{z}$.};
+\node[font=\normalsize] at (\localPanelX+2.1,-1.3) {(b) Local grid-status observation $\mathbf{z}$.};
 
-% ---------------- shared legend (enlarged) ----------------
-% MANUAL CONFIG — adjust these to position/center the legend:
-\def\legendxshift{2}   % horizontal shift of the whole legend block
-\def\legendyshift{-2.9}  % vertical shift of the whole legend block
-\def\legendgap{1.5}      % horizontal spacing between legend items
+\def\legendxshift{2}
+\def\legendyshift{-2.9}
+\def\legendgap{1.5}
 
 \begin{scope}[shift={(\legendxshift,\legendyshift)}]
-    \def\s{0.55}
+    \def\legendSwatchSize{0.55}
 
     \begin{scope}[shift={(-1*\legendgap,0)}]
-        \fill[green!10] (0,0) rectangle (\s,\s);
-        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \fill[green!10] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
+        \draw[gray!70] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
         \drawdockicon{0.27}{0.30}
         \node[legendtext] at (0.27,-0.42) {Dock $(d)$};
     \end{scope}
 
     \begin{scope}[shift={(0*\legendgap,0)}]
-        \fill[gray!5] (0,0) rectangle (\s,\s);
-        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \fill[gray!5] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
+        \draw[gray!70] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
         \drawroboticon[0.7]{0.27}{0.27}
         \node[legendtext] at (0.27,-0.42) {Robot $(r)$};
     \end{scope}
 
     \begin{scope}[shift={(1*\legendgap,0)}]
-        \fill[pattern=north east lines, pattern color=orange!85!black] (0,0) rectangle (\s,\s);
-        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \fill[pattern=north east lines, pattern color=orange!85!black] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
+        \draw[gray!70] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
         \node[legendtext] at (0.27,-0.46) {Low \\Dirt Level};
     \end{scope}
 
     \begin{scope}[shift={(2*\legendgap,0)}]
-        \fill[pattern=north west lines, pattern color=blue!75] (0,0) rectangle (\s,\s);
-        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \fill[pattern=north west lines, pattern color=blue!75] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
+        \draw[gray!70] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
         \node[legendtext] at (0.27,-0.46) {Medium \\Dirt Level};
     \end{scope}
 
     \begin{scope}[shift={(3*\legendgap,0)}]
-        \fill[pattern=horizontal lines, pattern color=red!75] (0,0) rectangle (\s,\s);
-        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \fill[pattern=horizontal lines, pattern color=red!75] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
+        \draw[gray!70] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
         \node[legendtext] at (0.27,-0.46) {High \\Dirt Level};
     \end{scope}
 
     \begin{scope}[shift={(4*\legendgap,0)}]
-        \fill[black] (0,0) rectangle (\s,\s);
-        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \fill[black] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
+        \draw[gray!70] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
         \node[legendtext] at (0.27,-0.42) {Obstacle\\$(O)$};
     \end{scope}
 
     \begin{scope}[shift={(5*\legendgap,0)}]
-        \fill[white] (0,0) rectangle (\s,\s);
-        \draw[gray!70] (0,0) rectangle (\s,\s);
+        \fill[white] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
+        \draw[gray!70] (0,0) rectangle (\legendSwatchSize,\legendSwatchSize);
         \node[legendtext] at (0.27,-0.46) {Clean\\$(d_k=0)$};
     \end{scope}
 \end{scope}
@@ -285,7 +267,7 @@ window to its corresponding local grid-status observation
 \(\mathbf{z}\), consisting of the robot's current cell
 (\(z_{\text{self}}\)) and its eight surrounding cells.}
 \label{fig:grid_and_local_obs}
-\end{figure*}
+\end{widefigure}
 
 \subsection{Simulator State and Policy Observation}
 \label{subsec:state_set}
@@ -309,8 +291,6 @@ and map. Two states with the same observation can differ in dirt outside
 the local window and therefore yield different global rewards. The policy
 thus operates under partial observability.
 
-
-% ============================================================
 \subsubsection{Robot Position}
 \label{subsubsec:grid_environment}
 
@@ -346,13 +326,13 @@ specified as part of the experimental configuration.
 
 We model the robot as having local observability of its surroundings.
 At each time step, the robot observes the status of its current cell and
-the eight surrounding cells, including the diagonal cells. Although nine
-cells are observed, the robot can move only in the four cardinal
+the eight surrounding cells, including the diagonals
+(Fig.~\ref{fig:grid_and_local_obs}). The robot moves in the four cardinal
 directions: north, south, east, and west.
 
-Let \(\mathbf{z}\) denote the local grid-status observation. Each component
-of \(\mathbf{z}\) represents the observed status of one cell. Let~\(D_{\max}>0\) denote the maximum dirt level of a cleanable cell. The
-cell-status set is defined as
+Each component of \(\mathbf{z}\) represents one cell status.
+Let \(D_{\max}>0\) denote the maximum dirt level of a cleanable cell.
+The cell-status set is
 \[
 Z
 =
@@ -403,7 +383,8 @@ neighboring cells.
 \subsubsection{Scaled Relative Dock Distance}
 \label{subsubsec:dockdist}
 
-To make the navigation representation consistent across different grid sizes, we define a scaled relative distance between the robot and the docking station,
+To use a common representation across grid sizes, we define a scaled
+relative distance between the robot and the dock.
 \[
 \boldsymbol{\delta}_t=(\delta^x_t,\delta^y_t),
 \qquad
@@ -415,7 +396,10 @@ the actual grid size \(W\times H\). Its numerical value is not fixed by
 the MDP formulation and is specified as part of the experimental
 configuration.
 
-This feature gives the agent approximate information about the dock's direction and distance from its current position. Negative values indicate that the dock is located to the west or south of the robot, positive values indicate that the dock is located to the east or north of the robot, and \(0\) indicates alignment with the dock on the corresponding axis. The full derivation, including the ceiling-based scaling rule and how this feature can be estimated from robot odometry, is provided in Appendix~\ref{app:dock_distance}.
+The sign gives the direction of the dock along each axis. Negative
+values point west or south, positive values point east or north, and
+zero indicates alignment on that axis. The repository supplement gives
+the quantization rule and the full observation encoding.
 
 \subsection{Action Set}
 
@@ -436,7 +420,6 @@ or recharging at the dock. The action set is defined as
 \text{Stay}
 \}.
 \]
-
 
 \begin{itemize}
     \item $\{N,S,E,W\}$: movement actions that attempt to move the robot
@@ -466,13 +449,13 @@ can accumulate after any action in a dynamic scenario.
 \subsection{One-Step State-Transition Distribution}
 \label{subsec:transition}
 
-The one-step state-transition distribution, denoted by~\texorpdfstring{$p$}{p},
+The one-step state-transition distribution, denoted by \(p\),
 describes how the environment changes from the current state~\(s_t\) to the
 next state~\(s_{t+1}\) after the robot selects action~\(a_t\). We define this
 transition through updates to the robot position \(g_t\), battery level
 \(b_t\), and dirt map \(\mathbf d_t\). The new local status and dock
 offset are derived from the resulting state.
- 
+
 Navigation uncertainty is modeled using a movement success probability
 \(p_{\mathrm{move}}\in[0,1]\). Battery consumption and charging are modeled
 using action-dependent random variables to represent variability in energy
@@ -513,7 +496,10 @@ movement for every valid target. If the robot attempts to move outside the grid 
 into an obstacle, it remains in the same position.
 
 For non-movement actions \(a\in\{\text{Stay},\text{Clean},\text{Charge}\}\),
-the intermediate robot position remains the same, \\ \(p(\bar g\mid s,a)=\mathbb{I}[\bar g=g]\).
+the intermediate position remains unchanged:
+\[
+p(\bar g\mid s,a)=\mathbb{I}[\bar g=g].
+\]
 
 \subsubsection{Battery-Level Transition}
 
@@ -571,8 +557,8 @@ cell \(g\), the intermediate dirt level after cleaning is
 dirt removed is \(\Delta d_t^{\mathrm{clean}}=d_g-d_g^*\). All other
 cells remain unchanged, \(d_x^*=d_x\) for \(x\neq g\).
 
-If the selected action is not Clean, the cleaning operation does
-not modify any dirt level. Since the dock is always clean, the intermediate value trivially satisfies \(d_{g_D}^*=0\).
+The cleaning operation leaves dirt unchanged for every other action.
+At the dock, \(d_{g_D}^*=0\).
 
 The same configured amount applies to every cleanable cell. The realized
 removal is limited by the dirt present before cleaning.
@@ -707,7 +693,7 @@ the amount of dirt remaining throughout the environment.
 
 Recall that \(d_g\) denotes the dirt level of the current cell before
 cleaning and \(d_g^*\) denotes its intermediate dirt level immediately
-after the cleaning effect and before exogenous dirt accumulation. 
+after the cleaning effect and before exogenous dirt accumulation.
 
 The realized fraction of dirt removed locally is
 \(
@@ -773,7 +759,6 @@ The local component provides immediate feedback for cleaning the
 current cell, while the global component evaluates the overall
 amount of dirt remaining in the environment.
 
-
 \subsubsection{Charging Reward}
 
 Charging enables the robot to replenish its battery and continue
@@ -803,7 +788,6 @@ charging, while \(c_{\mathrm{full}}>0\) and \(c_{\mathrm{away}}>0\)
 penalize charging at full battery and away from the dock,
 respectively.
 
-
 \subsubsection{Battery-Depletion Relocation Penalty}
 
 Battery depletion on a non-charging action triggers an intervention
@@ -829,12 +813,11 @@ Here, \(c_{\mathrm{reloc}}>0\) represents the cost of external
 intervention and is kept constant across grid sizes. Its numerical
 value is specified in the experimental setup.
 
-
 The numerical reward constants used in the experiments are reported in
 Section~\ref{subsec:experimental_setup}. The action-specific reward components are summarized
 in Table~\ref{tab:reward_symbolic}.
 
-\begin{table*}[t]
+\begin{widetable}
 \centering
 \caption{Action-specific reward components in symbolic form.}
 \label{tab:reward_symbolic}
@@ -899,9 +882,7 @@ Non-Charge
 
 \bottomrule
 \end{tabularx}
-\end{table*}
-
-
+\end{widetable}
 
 \subsection{Initial State Distribution}
 
@@ -921,7 +902,7 @@ and are therefore not sampled as part of the dynamic state.
 
 \subsubsection{Initial Robot Position}
 
-The robot always starts from the docking station~ \(g_0=g_D\).
+For the benchmark, the robot starts at the dock, \(g_0=g_D\).
 
 \subsubsection{Initial Battery Level}
 

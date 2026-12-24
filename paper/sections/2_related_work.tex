@@ -1,24 +1,14 @@
-\section{Related Works}
+\section{Related Work}
 \label{sec:related_works}
 
-% ============================================================
-% SHARED TABLE COMMANDS
-% ============================================================
+% These commands keep the comparison-table notation consistent across rows.
+\definecolor{thiswork}{gray}{0.93}
+\newcommand{\NA}{\textit{N.A.}}
+\newcommand{\Yes}{\(\checkmark\)}
+\newcommand{\No}{\(\times\)}
+\newcommand{\tabitem}{\par\hangindent=0.7em\hangafter=1\noindent\textbullet\hspace{0.25em}}
 
-\providecommand{\NA}{\textit{N.A.}}
-\providecommand{\Yes}{\(\checkmark\)}
-\providecommand{\No}{\(\times\)}
-
-\providecommand{\tabitem}[1]{%
-    \noindent\textbullet\hspace{0.28em}#1\par\vspace{1.2pt}
-}
-
-
-% ============================================================
-% PATHMAKUMAR FIGURE
-% ============================================================
-
-\begin{figure*}[t]
+\begin{widefigure}
 \centering
 
 \begin{minipage}{0.49\textwidth}
@@ -41,8 +31,7 @@
 
 \caption{
     Simulation environment and reduced $7 \times 7$ representation
-    used for PPO-based dirt exploration by
-    \protect\citet{Pathmakumar2021}.
+    used for PPO-based dirt exploration.
     Panel (a) shows the simulated indoor environment, while panel
     (b) shows the compact grid representation used for policy
     training. Reproduced from \protect\citet{Pathmakumar2021}
@@ -50,12 +39,7 @@
 }
 \label{fig:pathmakumar_env}
 
-\end{figure*}
-
-
-% ============================================================
-% RELATED-WORK INTRODUCTION
-% ============================================================
+\end{widefigure}
 
 Research on autonomous cleaning robots has addressed localization,
 coverage-path planning, dirt exploration, and adaptive navigation using
@@ -71,17 +55,10 @@ decision-making mechanisms are generally proprietary. This section
 therefore compares representative academic approaches and commercial
 systems with the integrated MDP formulation proposed in this work.
 
-
-% ============================================================
 \subsection{Academic Research on Cleaning-Robot Decision Making}
 \label{subsec:academic_related_work}
 
-
-% ============================================================
-% TABLE 1: FORMAL MDP / POMDP COMPARISON
-% ============================================================
-
-\begin{table*}[!t]
+\begin{widetable}
 \centering
 
 \caption{
@@ -118,7 +95,6 @@ Aspect
 
 \midrule
 
-% ---------------- Modeling ----------------
 Modeling
 &
 POMDP
@@ -134,7 +110,6 @@ MDP
 
 \midrule
 
-% ---------------- State set ----------------
 State set
 &
 \tabitem Robot pose: current grid location and orientation
@@ -158,7 +133,6 @@ State set
 
 \midrule
 
-% ---------------- Action set ----------------
 Action set
 &
 \tabitem Move forward
@@ -187,7 +161,6 @@ Action set
 
 \midrule
 
-% ---------------- Time set ----------------
 Time set
 &
 \tabitem Discrete decision steps
@@ -205,7 +178,6 @@ Time set
 
 \midrule
 
-% ---------------- Transition ----------------
 One-step transition distribution
 &
 \NA
@@ -226,7 +198,6 @@ One-step transition distribution
 
 \midrule
 
-% ---------------- Reward ----------------
 Reward set / function
 &
 \NA
@@ -251,7 +222,6 @@ Reward set / function
 
 \midrule
 
-% ---------------- Initial state ----------------
 Initial-state distribution
 &
 \tabitem Experiments use 20 predefined initial robot poses
@@ -273,7 +243,6 @@ Initial-state distribution
 
 \midrule
 
-% ---------------- Gym ----------------
 Gym compatible
 &
 No
@@ -289,7 +258,6 @@ No
 
 \midrule
 
-% ---------------- Learning algorithm ----------------
 Learning algorithm
 &
 \NA
@@ -307,11 +275,6 @@ Actor--critic DRL
 
 \end{tabularx}
 
-
-% ============================================================
-% TABLE 1 NOTE
-% ============================================================
-
 \vspace{2pt}
 
 {\fontsize{5.5}{6.4}\selectfont
@@ -323,7 +286,7 @@ distribution over initial states.
 \par
 }
 
-\end{table*}
+\end{widetable}
 
 \vspace{4pt}
 
@@ -337,15 +300,12 @@ charging, stochastic movement, and docking.
 
 \citet{Pathmakumar2021} formulated dirt exploration for a
 cleaning-auditing robot as a finite MDP and trained a PPO policy using a
-compact grid representation. Although methodologically related through
+compact grid representation (Fig.~\ref{fig:pathmakumar_env}).
+Although methodologically related through
 reinforcement learning and grid-based decision modeling, the study focuses
 on cleanliness auditing rather than autonomous cleaning and is therefore
 not included in the direct comparison in
 Table~\ref{tab:related_work_comparison}.
-
-% ============================================================
-% CONTINUATION OF SECTION 2.1 AFTER TABLE 1
-% ============================================================
 
 \citet{Moon2022} applied PPO to cleaning-path generation using local state
 information, reward shaping, and guidance toward uncleaned regions.
@@ -358,10 +318,8 @@ remains coverage-path optimization.
 coverage for the hTetro reconfigurable cleaning robot, jointly optimizing
 trajectory and robot morphology. This demonstrates that reinforcement
 learning can support complex cleaning strategies, although the problem is
-different from the fixed-form domestic cleaning robot considered here.
+different from the fixed-form domestic vacuum robot considered here.
 
-
-% ============================================================
 \subsection{Representative Commercial Robot Vacuum Systems}
 \label{subsec:commercial_vacuum_systems}
 
@@ -371,12 +329,7 @@ strategy, AI-based perception, dirt-adaptive cleaning, reinforcement
 learning, and autonomous recharge management, together with the
 corresponding characteristics of the proposed environment.
 
-
-% ============================================================
-% TABLE 2: COMMERCIAL ROBOT VACUUM COMPARISON
-% ============================================================
-
-\begin{table*}[!t]
+\begin{widetable}
 \centering
 
 \caption{
@@ -388,66 +341,34 @@ vacuum systems and the proposed work.
 
 \fontsize{7}{8.2}\selectfont
 \renewcommand{\arraystretch}{1.25}
-\setlength{\tabcolsep}{2pt}
+\setlength{\tabcolsep}{1.8pt}
 
 \begin{tabularx}{\textwidth}{
->{\raggedright\arraybackslash}p{0.125\textwidth}   % System
->{\raggedright\arraybackslash}p{0.200\textwidth}   % Sensors
->{\centering\arraybackslash}p{0.050\textwidth}     % SLAM (sempit)
->{\raggedright\arraybackslash}p{0.240\textwidth}   % Coverage Strategy
->{\centering\arraybackslash}p{0.075\textwidth}     % AI-based Perception
->{\centering\arraybackslash}p{0.090\textwidth}     % Dirt-adaptive Cleaning
->{\centering\arraybackslash}p{0.040\textwidth}     % RL (sempit)
->{\centering\arraybackslash}X                      % Recharge (sisa lebar)
+>{\raggedright\arraybackslash}p{0.125\textwidth}
+>{\raggedright\arraybackslash}p{0.200\textwidth}
+>{\centering\arraybackslash}p{0.050\textwidth}
+>{\raggedright\arraybackslash}p{0.240\textwidth}
+>{\centering\arraybackslash}p{0.075\textwidth}
+>{\centering\arraybackslash}p{0.090\textwidth}
+>{\centering\arraybackslash}p{0.040\textwidth}
+>{\centering\arraybackslash}X
 }
 
 \toprule
 
-\multirow{2}{*}{\textbf{System}}
-&
-\multirow{2}{*}{\textbf{Sensors}}
-&
-\multirow{2}{*}{\textbf{SLAM}}
-&
-\multirow{2}{*}{\textbf{Coverage Strategy}}
-&
-\multicolumn{3}{c}{\textbf{AI Capability}}
-&
-\multirow{2}{*}{
-\shortstack{
-\textbf{Autonomous}\\
-\textbf{Recharge}\\
-\textbf{Management}
-}
-}
-\\
-
+& & & & \multicolumn{3}{c}{\textbf{AI capability}} & \\
 \cmidrule(lr){5-7}
-
-&
-&
-&
-&
-\shortstack{
-\textbf{AI-based}\\
-\textbf{Perception}
-}
-&
-\shortstack{
-\textbf{Dirt-adaptive}\\
-\textbf{Cleaning}
-}
-&
-\textbf{RL}
-&
+\textbf{System}
+& \textbf{Sensors}
+& \textbf{SLAM}
+& \textbf{Coverage strategy}
+& \shortstack{\textbf{AI-based}\\\textbf{perception}}
+& \shortstack{\textbf{Dirt-adaptive}\\\textbf{cleaning}}
+& \textbf{RL}
+& \shortstack{\textbf{Autonomous}\\\textbf{recharge}}
 \\
 
 \midrule
-
-
-% ------------------------------------------------------------
-% Xiaomi S20
-% ------------------------------------------------------------
 
 Xiaomi S20
 \citep{XiaomiS20Official}
@@ -469,11 +390,6 @@ Zigzag vacuuming and Y-shaped mopping
 
 \addlinespace[2pt]
 
-
-% ------------------------------------------------------------
-% 360 S6
-% ------------------------------------------------------------
-
 360 S6
 \citep{Qihoo360S6Official}
 &
@@ -493,11 +409,6 @@ M-shaped systematic coverage
 \\
 
 \addlinespace[2pt]
-
-
-% ------------------------------------------------------------
-% Roborock S7 MaxV
-% ------------------------------------------------------------
 
 Roborock S7 MaxV
 \citep{RoborockS7MaxVOfficial}
@@ -519,11 +430,6 @@ Map-based route planning; explicit fixed coverage pattern not specified
 
 \addlinespace[2pt]
 
-
-% ------------------------------------------------------------
-% Narwal Freo X Ultra
-% ------------------------------------------------------------
-
 Narwal Freo X Ultra
 \citep{NarwalFreoXUltraOfficial}
 &
@@ -543,11 +449,6 @@ Matrix-style cleaning path with repeated cleaning when required
 \\
 
 \addlinespace[2pt]
-
-
-% ------------------------------------------------------------
-% ECOVACS X5 OMNI
-% ------------------------------------------------------------
 
 ECOVACS X5 OMNI
 \citep{EcovacsX5OmniOfficial}
@@ -573,11 +474,6 @@ Adaptive path planning; explicit fixed coverage pattern not specified
 
 \addlinespace[3pt]
 
-
-% ------------------------------------------------------------
-% THIS WORK
-% ------------------------------------------------------------
-
 \textbf{This work}
 &
 Simulated symbolic observations; no physical sensor model
@@ -601,11 +497,6 @@ coverage pattern
 \bottomrule
 
 \end{tabularx}
-
-
-% ============================================================
-% TABLE 2 SYMBOLS AND ABBREVIATIONS
-% ============================================================
 
 \vspace{4pt}
 
@@ -636,15 +527,10 @@ SLAM, simultaneous localization and mapping.
 \par
 }
 
-\end{table*}
+\end{widetable}
 
-% Table 2 must appear before its interpretation.
+% Keep the commercial comparison table with its discussion.
 \FloatBarrier
-
-
-% ============================================================
-% COMMERCIAL COMPARISON INTERPRETATION
-% ============================================================
 
 Compared with the reviewed commercial systems, the proposed work does
 not model physical sensing, learned perception, or SLAM. Instead, it
@@ -655,8 +541,6 @@ reproducible MDP. While several commercial systems provide individual
 adaptive or AI-assisted capabilities, their underlying decision models
 are generally not publicly specified.
 
-
-% ============================================================
 \subsection{Research Gap and Positioning}
 \label{subsec:related_work_gap}
 
@@ -670,7 +554,7 @@ cleaning, battery management, and docking, but the decision mechanisms
 that coordinate these capabilities are largely proprietary and are not
 described as reproducible sequential decision models.
 
-Our work targets this gap through a Gym-compatible MDP that
+Our work targets this gap through a Gymnasium environment that
 explicitly integrates movement, heterogeneous and dynamic dirt, cleaning,
 stochastic motion, battery depletion, charging, and return-to-dock
 behavior within the same decision process. The standard Gymnasium

@@ -1,11 +1,34 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Household cleaning robots are becoming more common in everyday use. During operation, the robot needs to decide where to move and when to clean. The robot also needs to manage its battery and return to the charging dock before running out of power. \citet[p.~461]{sutton2018reinforcement} illustrate this challenge with a vacuum-cleaning robot that learns to anticipate battery depletion and returns to its charger based on that prediction. This example highlights the close connection between learned predictions, battery management, and return-to-dock control. The task is further complicated by several sources of uncertainty and complexity: dirt levels vary across the environment and change over time, movement outcomes are not always deterministic due to navigation uncertainty, and battery depletion away from the dock can leave the robot unable to continue operating without external intervention. Consequently, a policy that performs well under one set of conditions may not generalize to different dirt distributions, obstacle layouts, or battery constraints.
+An autonomous robot vacuum cleaner must decide where to move, when to
+clean, and when to recharge. \citet[p.~461]{sutton2018reinforcement}
+illustrate how a robot can learn to anticipate battery depletion and
+return to its charger. Dirt can vary across the grid and over time, and
+movement outcomes can be uncertain. A policy trained under one set of
+conditions may perform differently when the dirt distribution, obstacle
+layout, or battery constraints change.
 
-This problem fits reinforcement learning well because the robot makes decisions step by step through interaction with its environment. The growth of deep reinforcement learning is considered a major milestone in the development of autonomous decision-making agents \citep{Nisa2025}, and recent studies have started to explore how such agents can be extended toward higher-level planning and reasoning, for instance through large language models integrated into robotic task planning \citep{Wang2025}. To model the environment, we use a Markov Decision Process (MDP), defined by its states, actions, time steps, transition probabilities, rewards, and initial state distribution.
+The robot makes these decisions sequentially through interaction with
+its environment. We model that environment as a Markov decision process
+(MDP) with states, actions, time steps, transition probabilities,
+rewards, and an initial state distribution.
 
-Reinforcement learning studies on robotic cleaning have increasingly framed the task as a sequential decision-making problem. However, these studies commonly focus on a single component of the cleaning task, such as localization under uncertainty, coverage-path planning, dirt exploration, or visual dirt perception, rather than an integrated formulation. In addition, many of these environments are not implemented using a standard, reusable interface, which limits direct comparison across different reinforcement learning algorithms. This paper addresses this gap by formulating robotic cleaning as a single Markov Decision Process that jointly captures movement, battery management, cleaning, and charging decisions, and by implementing it as a reusable, Gymnasium-compatible environment.
+Prior reinforcement learning studies on robot vacuum cleaning have
+focused on tasks such as localization, coverage-path planning, dirt
+exploration, and visual dirt perception. We combine movement, battery
+management, cleaning, and charging in a single model and implement the
+task using Gymnasium so that algorithms can be compared under a common
+protocol.
+
+Our objective is to assess the scalability and robustness of the modeling
+framework in dynamic cleaning tasks. We test scalability by retaining the
+same state formulation, action set, and local observation encoding while
+training independently for each grid size and algorithm. The evaluated
+policies have their own weights for each training configuration. We
+assess robustness under the combined effects of recurring dirt, movement
+slip, and variable energy use. We evaluate cleaning and battery management
+on each configured grid across training and evaluation seeds.
 
 The work closest to ours is \citet{Pathmakumar2021}, who formulate dirt
 exploration for a cleaning-auditing robot as a finite MDP and train the policy
@@ -14,19 +37,19 @@ by requiring the agent to clean dirty cells, manage its battery, and decide
 when to return to the dock and charge. The simulator maintains the dirt map
 while the agent receives a local view and a quantized dock offset.
 
-This paper makes the following contributions:
+This paper makes three contributions.
 \begin{enumerate}
     \item \textbf{Task formulation.} The simulator models movement,
     cleaning, charging, and battery-depletion relocation in a common MDP.
     A separate observation rule defines the local information available to
     the policy.
-    
-    \item \textbf{Reusable Gymnasium implementation.} We implement 
-    the task as \texttt{\seqsplit{CleaningRobots-v0}}, a Gymnasium environment
+
+    \item \textbf{Reusable Gymnasium implementation.} We implement
+    the task as \texttt{CleaningRobots-v1}
     with configurable obstacle locations, dock placement, and dirt dynamics.
-    
-    \item \textbf{Cross-scale benchmark.} We compare five learned policies
-    and two baselines on fixed grids, measuring dirt remaining and
-    battery-depletion events alongside cumulative reward. A dynamic pilot
-    examines policies when dirt can reappear after cleaning.
+
+    \item \textbf{Dynamic benchmark across grid sizes and algorithms.}
+    We train five reinforcement learning methods from scratch at each
+    size and compare them with two baselines using final dirt,
+    battery depletion, and cumulative reward.
 \end{enumerate}
