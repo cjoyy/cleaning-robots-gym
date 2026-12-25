@@ -1,23 +1,20 @@
 \section{Results and Analysis}
 \label{sec:results}
 
-\subsection{Dynamic benchmark}
+\subsection{Exploratory dynamic comparison}
 
-Table~\ref{tab:dynamic_benchmark} summarizes the dynamic benchmark.
-Dirt continued to accumulate during the episodes, so we examine
-cleaning and battery-depletion events together. The map-aware sweep
-heuristic recorded zero depletions at every size and finished with
-2.8--3.9\% of dirt capacity. TRPO left the least final dirt on the
-\(14\times14\) and \(20\times20\) grids, PPO on \(25\times25\), and
-sweep on \(40\times40\) and \(50\times50\).
-
-These differences depend on the metric. On \(40\times40\),
-sweep left less final dirt than TRPO (3.0\% versus 3.2\%) and
-avoided depletion (0.00 versus 1.09 events per episode).
-TRPO had lower time-averaged dirt (9.0\% versus 10.0\%) and a
-higher mean cumulative return (\(-45{,}869\) versus \(-47{,}611\)).
-The two dirt metrics distinguish dirt measured at the horizon from dirt
-maintained throughout a rollout.
+The archived dynamic summary (Table~\ref{tab:dynamic_benchmark}) reports
+persistent dirt accumulation across all methods. The sweep heuristic
+left 2.8--3.9\% of dirt capacity and recorded no depletion. The summary
+reports lower final dirt for TRPO on \(14\times14\) and
+\(20\times20\), and for PPO on \(25\times25\). Sweep had the lowest
+final dirt at \(40\times40\) and \(50\times50\). These comparisons
+use unequal training budgets and summary-level learned-policy data.
+A clean final state and low dirt throughout the rollout are distinct
+outcomes. For example, at \(40\times40\), the dynamic summary reports
+lower final dirt for Sweep than TRPO (3.0\% versus 3.2\%), whereas
+TRPO has lower time-averaged dirt (9.0\% versus 10.0\%). These are
+descriptive comparisons within the archived setup.
 
 \begin{widetable}
 \centering\scriptsize
@@ -42,15 +39,7 @@ Random & --  & 40.7 / 33.80 / \(-58{,}954\) & 40.6 / 27.70 / \(-78{,}801\) & 40.
 \end{tabular}
 \end{widetable}
 
-\subsection{Framework scalability and robustness}
-
-The same MDP formulation and policy interface supported independent training
-across all five grid sizes and five algorithms. Final dirt, battery
-depletion, and return varied with the method and grid, even though
-the action set and observation size stayed fixed. These results
-document the reuse of the framework and describe policy behavior under
-the combined dynamic perturbations. Differences in checkpoint budgets
-and the absence of learned-policy episode records limit conclusions
-about comparative robustness and seed-to-seed variation. The static
-controls in the repository appendix provide a reference for cleaning
-when recurring dirt, slips, and energy variability are disabled.
+These results describe the behavior of independently trained policies
+under the combined dynamics. They show that the same framework can be
+used across the tested grid sizes and algorithms. The repository appendix
+reports the static controls and the preliminary cleaning check.

@@ -28,18 +28,13 @@ access to map information and memory that the learned policies do
 not receive.
 
 \subsection{Training and checkpoint evaluation}
-\label{subsec:checkpoint_evaluation}
 
-We train a separate policy from random initialization for every
-algorithm, scenario, grid size, and training seed. The environment
-retains the same action and observation spaces across conditions.
-We vary the grid, layout, horizon, and energy settings according to
-Table~\ref{tab:benchmark_grids}. The archived benchmark protocol uses
-ten training seeds (0--9) per grid and algorithm. All methods use eight
+We train each algorithm from scratch for each grid size and training
+seed, using the same action and observation spaces. The benchmark
+uses ten training seeds (0--9) per algorithm and grid size. All methods use eight
 parallel environments, two hidden layers of 128 units with Tanh
-activation, and a discount factor of 0.995, which gives more weight to
-near-term rewards. Table~\ref{tab:training_settings} lists the main
-update settings. DQN uses epsilon-greedy exploration,
+activation, and a discount factor of 0.995. Table~\ref{tab:benchmark_ppo}
+lists the main update settings. DQN uses epsilon-greedy exploration,
 and PPO, TRPO, A2C and discrete SAC collect training actions by
 sampling their policies once policy collection begins. DQN and SAC
 use replay buffers. They perform one gradient update per 32 and
@@ -47,64 +42,43 @@ use replay buffers. They perform one gradient update per 32 and
 
 \begin{widetable}
 \centering\small
-\caption{Main training settings. Rollout lengths refer to transitions per
-parallel environment. GAE denotes generalized advantage estimation
-and KL denotes Kullback--Leibler divergence.}
-\label{tab:training_settings}
+\caption{Main training settings. Rollout lengths refer to transitions per parallel environment.}
+\label{tab:benchmark_ppo}
 \begin{tabularx}{\textwidth}{@{}l l X@{}}
 \toprule
 Method & Learning rate & Updates and exploration \\
 \midrule
-PPO & \(10^{-4}\) to \(10^{-6}\)
-    & Rollout 256, batch 256, 4 epochs, clip 0.1, GAE 0.995, target KL 0.01,
-      entropy 0.03 to 0.003. \\
-TRPO & \(10^{-3}\)
-    & Rollout 1,024, critic batch 256, 10 critic updates, GAE 0.995, target KL
-      0.01. \\
-A2C & \(3\times10^{-4}\)
-    & Rollout 256, GAE 0.995, entropy 0.01, RMSProp optimizer. \\
-DQN & \(10^{-4}\)
-    & Replay capacity 100,000, batch 128, exploration probability 1.0 to 0.05
-      over the first tenth of training. \\
-SAC & \(3\times10^{-4}\)
-    & Replay capacity 100,000, batch 256, initial entropy temperature 0.03,
-      target entropy \(0.7\ln 7\). \\
+PPO & \(10^{-4}\) to \(10^{-6}\) & Rollout 256, batch 256, 4 epochs, clip 0.1, GAE 0.995, target KL 0.01, entropy 0.03 to 0.003. \\
+TRPO & \(10^{-3}\) & Rollout 1,024, critic batch 256, 10 critic updates, GAE 0.995, target KL 0.01. \\
+A2C & \(3\times10^{-4}\) & Rollout 256, GAE 0.995, entropy 0.01, RMSProp optimizer. \\
+DQN & \(10^{-4}\) & Replay capacity 100,000, batch 128, exploration probability 1.0 to 0.05 over the first tenth of training. \\
+SAC & \(3\times10^{-4}\) & Replay capacity 100,000, batch 256, initial entropy temperature 0.03, target entropy \(0.7\ln 7\). \\
 \bottomrule
 \end{tabularx}
 \end{widetable}
 
-The reporting protocol evaluates each run at the end of its assigned
-training budget, using the last model for every seed without selecting
-models by validation score. The available dynamic evidence is an
-archived summary at specified checkpoints: 20M transitions for PPO,
-TRPO, and SAC, and 40M for A2C and DQN. The summary is exploratory
-because the budgets differ and the per-episode records needed to verify
-the evaluated checkpoints against the saved final models are unavailable.
-The repository supplement reports the static control, for which the
-40M checkpoint is the fixed-budget endpoint.
+The final reporting protocol uses the last model for each seed at its
+declared training budget, without selecting a checkpoint by evaluation
+performance. The available dynamic summary reports checkpoints at 20M
+transitions for PPO, TRPO, and SAC, and at 40M for A2C and DQN. It
+remains exploratory pending per-episode records and verification that
+the evaluated checkpoints correspond to the final models. The static
+control in the repository appendix uses the fixed 40M endpoint.
 
-The checkpoint evaluator reads each run's resolved task configuration
-and uses ten episodes per training seed. The documented random-battery
-protocol draws the initial battery from \([0,100]\) using matched reset
-seeds 2026--2035. The archived CSV
-records the condition as \texttt{random}. The corresponding run
-artifacts are needed to recover individual initial battery values and
-training reset bounds.
-
-PPO, TRPO, A2C, and SAC sample from their frozen action distributions.
-DQN acts greedily using its highest-valued action. The training runner
-saves a separate argmax diagnostic in \nolinkurl{final_argmax_eval.csv}.
-Each baseline contributes ten episodes per scenario and grid, using the
-same environment reset seed schedule.
+The checkpoint evaluator uses ten episodes per training seed. Under the
+documented random-battery protocol, reset seeds 2026--2035 give matched
+initial battery draws. PPO, TRPO, A2C, and SAC sample from their frozen
+action distributions. DQN acts greedily using its highest-valued action.
+The argmax validation recorded by the training runner is a separate
+evaluation. Each baseline contributes ten episodes per scenario and
+grid, using the same reset seed schedule.
 
 \subsection{Metrics}
 
 We measure final dirt as \(100D_T/(D_{\max}N_{\mathrm{clean}})\), where
 \(D_T\) is the total dirt at the rollout horizon. We also report the
-number of battery-depletion events per episode and cumulative return,
-the undiscounted sum of unscaled rewards. These metrics capture cleaning
-at the horizon, interruptions due to battery depletion, and the total
-reward under the scenario's cost structure. For learned policies, we average episodes
+number of battery-depletion events per episode and the undiscounted
+sum of unscaled rewards. For learned policies, we average episodes
 within each training seed and then average across seeds. For
 baselines, we average across episodes. Return comparisons are
 within a grid and scenario because horizons and penalties vary.

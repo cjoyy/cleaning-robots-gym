@@ -1,24 +1,21 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-The proposed MDP modeling framework supports training from scratch
-across five algorithms and five grid sizes with a common action set,
-local observation encoding, and transition structure. In the dynamic
-benchmark, separately trained policies faced recurring dirt, stochastic
-movement, and variable energy use. The exploratory results show that
-PPO and TRPO can achieve low final dirt on several grids and that
-the sweep heuristic avoids battery depletion across the tested sizes.
-Final dirt, battery depletion, and cumulative reward provide different
-views of performance.
+We developed a configurable Gymnasium simulator for robotic cleaning,
+with local observations, energy use, charging, and dirt dynamics.
+The same framework supports independent training across five grid sizes
+and five reinforcement learning algorithms.
+The dynamic pilot shows that the ranking can differ between
+dirt at the horizon and dirt averaged over time.
 
 \subsection{Limitations}
 
-The benchmark measures scalability through reuse of the model across
-the tested problem sizes. It leaves computational scaling, transfer to
-unseen layouts, and deployment on physical robots for future evaluation.
-The fixed layouts and combined dynamic perturbations limit what we can
-infer about robustness to each individual perturbation. Sweep uses map
-access and route memory, and the learned-policy comparison depends on
-the selected optimizer settings and update frequencies. A comparison
-of final models at matched budgets, with episode-level results from all
-seeds, would enable a stronger assessment of robustness.
+The comparison uses fixed training layouts and varies policy seeds,
+initial battery, and applicable transition randomness. It does not
+establish generalization to unseen layouts or physical deployment.
+Sweep has privileged map access and memory. The learned comparisons
+also depend on the selected optimizer settings and update frequency,
+particularly for DQN and SAC. The dynamic pilot has mixed checkpoint
+budgets and lacks shared per-episode learned-policy records.
+Future evaluations can test matched budgets and unseen layouts with
+a common sampling and greedy-policy protocol.

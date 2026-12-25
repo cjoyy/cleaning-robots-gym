@@ -28,7 +28,12 @@
 \usetikzlibrary{arrows.meta,patterns}
 \usepackage{xurl}
 \usepackage{indentfirst}
+\usepackage{needspace}
 \usepackage{seqsplit}
+
+% Formatting shared by the two related-work comparison tables.
+\definecolor{thiswork}{gray}{0.93}
+\newcommand{\tabitem}{\par\hangindent=0.7em\hangafter=1\noindent\textbullet\hspace{0.25em}}
 
 % CAS expects key-value float options. Use the full text width in both layouts.
 \ifdefined\SingleColumnDraft
@@ -69,12 +74,12 @@
 \providecommand{\printorcid}{}
 \providecommand{\printresearchgate}{}
 
-\shorttitle{An MDP Framework for Dynamic Robot Cleaning}
+\shorttitle{Cleaning Robots as an MDP}
 \shortauthors{S.J.F. Harefa, F.A. Muljawan, C.J. Tarigan et al.}
 
 \begin{document}
 
-\title[mode=title]{Evaluating a Scalable MDP Modeling Framework for Cleaning Robots in Dynamic Environments}
+\title[mode=title]{Benchmarking Deep Reinforcement Learning for Cleaning Robots Using Highly Customized MDPs}
 
 % Confirm the corresponding-author designation before submission.
 \author[1]{Simforianus Jonathan Flonas Harefa}
@@ -143,22 +148,21 @@ Resources}
 }
 
 \begin{abstract}
-We evaluate the scalability and robustness of a Markov decision process
-(MDP) modeling framework for robot vacuum cleaning under recurring dirt,
-movement uncertainty, and variable energy use. The framework represents
-navigation, cleaning, charging, and battery-depletion recovery in a common
-Gymnasium environment. It retains the same action and local observation
-spaces across grid sizes. We train policies from scratch for each
-combination of grid size and reinforcement learning algorithm, and compare
-them with uniform random and map-aware sweep-and-recharge baselines.
-Scalability refers to applying the framework across five grid sizes from
-\(14\times14\) to \(50\times50\) and five learning algorithms.
-We assess performance under the combined dynamics using final dirt,
-battery-depletion events, and cumulative reward. In the exploratory
-dynamic results, the sweep heuristic recorded no depletion, and PPO or
-TRPO left less final dirt than sweep on three sizes. The learned-policy
-summary uses 20M or 40M checkpoints depending on the algorithm.
-The repository documents static controls and the observation encoding.
+Autonomous cleaning robots must decide where to move, when to clean,
+and when to recharge as dirt and battery levels change. We formulate these
+decisions in a grid-based Markov decision process with stochastic movement,
+action-dependent energy use, dirt accumulation, and relocation after battery
+depletion. The simulator tracks the complete dirt map. The policy acts on
+local cell statuses, position, battery level, and relative dock offsets.
+The Gymnasium implementation supports configurable layouts, docks, and
+dirt dynamics. We evaluate the same framework across five deep reinforcement-learning
+algorithms and fixed grids from \(14\times14\) to \(50\times50\), training
+a separate policy from scratch for each algorithm and grid size.
+We examine performance under recurring dirt, stochastic movement, and
+variable energy use using final dirt, battery depletion, and cumulative
+reward. In the exploratory dynamic benchmark, the sweep-and-recharge
+heuristic recorded zero battery depletion, while PPO or TRPO left less
+final dirt than the heuristic on three grid sizes.
 \end{abstract}
 
 \begin{keywords}
