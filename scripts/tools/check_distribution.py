@@ -34,6 +34,7 @@ def check_distribution(dist: Path) -> None:
         assert f"{root}/LICENSE" in names
         assert f"{root}/examples/custom_layout.py" in names
         assert f"{root}/scripts/tools/check_installation.py" in names
+        assert f"{root}/docs/benchmark-appendix.md" in names
         assert f"{root}/docs/configuration.md" in names
         assert f"{root}/docs/media/cleaning-robots-v0.png" in names
         assert not any("/logs/" in name or "/__pycache__/" in name for name in names)

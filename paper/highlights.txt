@@ -1,5 +1,0 @@
-- A grid-based MDP models navigation, cleaning, charging, and battery use.
-- The policy observes nearby cells while the simulator tracks the dirt map.
-- The Gymnasium package supports custom obstacles, docks, and dirt dynamics.
-- Five RL algorithms train from scratch per grid size on grids up to 50 by 50.
-- Dynamic results report final dirt, battery depletion, and cumulative reward.

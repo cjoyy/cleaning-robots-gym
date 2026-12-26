@@ -1,18 +1,12 @@
-"""Headless benchmark dynamics based on the standalone experiment environment.
+"""Headless benchmark presets from the archived experiment simulator.
 
-The benchmark presets follow experiments/joy_benchmark/configurable_env.py, the environment of the single
-notebook. With default values they reproduce the trained notebooks step by step.
-
-The deterministic (static) task is the special case spawn_events_per_step=0, movement_success_probability=1,
-consumption_noise=0, discharge_rise=0 and charge_taper_floor=1.
-
-Cells are (row, column), 1-based; row 1 is the northern edge. Episodes are truncated at max_steps; they
-terminate earlier only with end_when_clean.
+Cells use 1-based (row, column) coordinates. Row 1 is the northern edge.
 """
 from collections import deque
 from collections.abc import Mapping
 from copy import deepcopy
 from dataclasses import dataclass
+from numbers import Integral
 import random
 
 import gymnasium as gym
@@ -210,6 +204,9 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
         self.render_mode = render_mode
         if scenario not in ("static", "dynamic"):
             raise ValueError("scenario must be 'static' or 'dynamic'")
+        if not isinstance(grid_size, Integral) or isinstance(grid_size, bool) or grid_size < 2:
+            raise ValueError("grid_size must be an integer of at least 2")
+        grid_size = int(grid_size)
         if config is not None and not isinstance(config, Mapping):
             raise TypeError("config must be a mapping of task overrides")
         overrides = deepcopy(dict(config or {}))
@@ -243,8 +240,10 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
 
     @staticmethod
     def _validate(c):
-        if c.grid_size < 2 or c.max_steps < 1 or c.capacity <= 0:
-            raise ValueError('Invalid grid, horizon or battery capacity')
+        if not isinstance(c.max_steps, Integral) or isinstance(c.max_steps, bool) or c.max_steps < 1:
+            raise ValueError('max_steps must be a positive integer')
+        if not np.isfinite(c.capacity) or c.capacity <= 0:
+            raise ValueError('capacity must be finite and positive')
         if c.dmax < 1 or c.dmax != int(c.dmax):
             raise ValueError('dmax must be a whole number of at least 1')
         if c.clean_power <= 0:
@@ -328,23 +327,29 @@ class CleaningRobotsBenchmarkEnv(gym.Env):
         if not connected(n, fixed):
             raise ValueError('Some free cells cannot be reached; move or remove obstacles')
 
-        self.obstacles, self.docks = fixed, list(docks)
-        self._dock_set = set(docks)
-        self.dock = self.docks[0]
-        self.start = self.dock if start is None else start  # not used when the start is random
-        self.cleanable_cells = [p for p in self.cells if p not in self.obstacles and p not in self.docks]
-        if not self.cleanable_cells:
+        dock_set = set(docks)
+        cleanable_cells = [cell for cell in self.cells if cell not in fixed and cell not in dock_set]
+        if not cleanable_cells:
             raise ValueError('No cell left to clean')
-        self._spawn_probability = c.spawn_events_per_step / len(self.cleanable_cells)
+        spawn_probability = c.spawn_events_per_step / len(cleanable_cells)
         if c.dirt_hotspots:
-            weight = np.ones(len(self.cleanable_cells))
+            weight = np.ones(len(cleanable_cells))
             for row1, col1, row2, col2, factor in c.dirt_hotspots:
-                for i, (row, col) in enumerate(self.cleanable_cells):
+                for i, (row, col) in enumerate(cleanable_cells):
                     if row1 <= row <= row2 and col1 <= col <= col2:
                         weight[i] *= factor
             if not weight.sum():
                 raise ValueError('The hotspots leave no cell where new dirt can appear')
-            self._spawn_probability = c.spawn_events_per_step * weight / weight.sum()
+            spawn_probability = c.spawn_events_per_step * weight / weight.sum()
+        if not np.all(np.isfinite(spawn_probability) & (spawn_probability <= 1)):
+            raise ValueError('spawn_events_per_step and dirt_hotspots must yield per-cell probabilities in [0, 1]')
+
+        self.obstacles, self.docks = fixed, list(docks)
+        self._dock_set = dock_set
+        self.dock = self.docks[0]
+        self.start = self.dock if start is None else start
+        self.cleanable_cells = cleanable_cells
+        self._spawn_probability = spawn_probability
 
     def _valid(self, p):
         return 1 <= p[0] <= self.rows and 1 <= p[1] <= self.cols and p not in self.obstacles

@@ -1,5 +1,36 @@
 # Benchmark appendix
 
+[Install and customize the environment](../README.md) ·
+[Configuration reference](configuration.md)
+
+This appendix describes the evaluation protocol and summarizes the static
+controls. The training notebooks, run logs, checkpoints, and episode records
+are kept in the research archive.
+
+## Static and dynamic scenarios
+
+Each algorithm is trained from scratch for each grid size. The same MDP
+interface is used throughout. The static control checks whether the robot can
+remove a fixed amount of dirt while managing its battery level. The dynamic
+scenario evaluates policies under recurring dirt, movement slips, and variable
+energy consumption.
+
+| Setting | Static preset | Dynamic preset |
+| --- | --- | --- |
+| Movement | Valid moves always succeed | Valid moves succeed with probability 0.8 |
+| Dirt | Fixed initial dirt map, no new dirt | Same initial map, with 0.18 expected dirt events per step across cleanable cells |
+| Energy use | Fixed per action | Battery-level-dependent consumption with uniform multiplicative noise |
+| Charging | Up to 5 units per action at the dock | Nominal gain of 5 units, tapering above 80% capacity |
+| Depletion penalty | 300 | 1,000 |
+
+Both packaged presets use the same layout and action order for a given grid.
+The standard presets start the robot at the dock with a battery level sampled
+uniformly from 0 to 100. Training applies a reward multiplier of 0.01. The
+environment and evaluation summaries use raw rewards. See the [preset
+reference](configuration.md#paper-benchmark) for exact options and horizon
+settings. The scenarios change several dynamics together, so the comparison
+does not isolate the effect of an individual mechanism.
+
 ## Preliminary static check
 
 We first disabled dirt growth, movement slip, and energy variability to check
@@ -20,16 +51,13 @@ row of `policy_eval.csv` in each archived run. Full-battery or greedy
 results from separate benchmark diagnostics should be interpreted under
 their own evaluation conditions.
 
-[Archived 4 × 4 runs](../experiments/logs/final_runs/latest/static_4x4/) ·
-[Archived 7 × 7 runs](../experiments/logs/final_runs/latest/static_7x7/)
-
 ## Static control across grid sizes
 
 The larger control uses the five benchmark grids and reports every training
 seed at the 40M checkpoint, the fixed budget endpoint. It uses that checkpoint
 rather than selecting a model by validation reward or final dirt. The runner
 writes the terminal artifact as `last_model.zip` or `last_model.pt`.
-The released episode data identify their evaluated model as `checkpoint_40m`.
+The archived episode records identify their evaluated model as `checkpoint_40m`.
 The archived records do not establish byte-for-byte identity between those
 artifacts.
 
@@ -79,20 +107,29 @@ same grid and scenario.
 | 50 × 50 | Sweep | 0.00 | 0.00 | -28,497 |
 | 50 × 50 | Random | 25.73 | 13.10 | -176,013 |
 
-[Static episode records](../experiments/logs/benchmark_results_v3/eval/eval_primary.csv) ·
-[Baseline episode records](../experiments/baselines/baselines.csv) ·
-[Comparison summary](../experiments/baselines/comparison.md) ·
-[Static checkpoint figure](../paper/figs/benchmark_static_checkpoints.pdf)
-
 ## Dynamic reporting protocol
 
-The paper focuses on dynamic cleaning. The available learned-policy summary
-uses 20M checkpoints for PPO, TRPO, and SAC, and 40M for A2C and DQN.
-The per-episode CSVs `eval_dyn_20m.csv` and `eval_dyn_a2c_dqn_sac.csv`
-are needed to verify the aggregation. For the final endpoint comparison,
-evaluate the terminal model for every seed at the declared budget and keep the
-episode records, resolved run configurations, and checkpoint identifiers.
-This keeps model selection independent of the measured outcomes.
+The dynamic comparison evaluates five learned algorithms and a move-only
+random walk. All five algorithms use the same checkpoint at each grid size. The schedule is
+10M for 7 × 7, 20M for 14 × 14 and 20 × 20, 30M for 25 × 25 and
+40 × 40, and 40M for 50 × 50. The manuscript reports the aggregate results.
+
+The aggregate results require the corresponding per-episode records,
+resolved run configurations, and checkpoint identifiers to verify seed
+counts, evaluation modes, the standard deviation calculation, and
+whether each checkpoint is the saved terminal model.
+
+Final dirt is `100 × total dirt / (maximum dirt per cell × cleanable cells)`
+at the end of the episode. Battery depletion counts relocation events, and
+episode return is the undiscounted sum of raw rewards. Compare return within
+the same grid and scenario because the episode horizons differ. The random
+walk selects movement actions only. The web viewer shows an individual recorded
+episode for each controller and grid.
+
+To replay a reported evaluation from scratch, retain the resolved configuration,
+training seed, checkpoint path and timestep, evaluation seeds and action
+selection mode, and per-episode metrics. Keep the plotting script with the
+underlying records so the aggregation and error bars can be reproduced.
 
 ## Dock offset and observation encoding
 

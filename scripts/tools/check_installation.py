@@ -84,6 +84,18 @@ def check_benchmark_installation() -> None:
                 assert info["battery_depleted"] and info["reward_parts"]["relocation"] == -1000.
                 assert env.unwrapped.battery == 5.
 
+    for config in (
+        {"spawn_events_per_step": 100.0},
+        {"spawn_events_per_step": 3.0, "dirt_hotspots": [(1, 2, 1, 2, 10_000)]},
+    ):
+        try:
+            with gym.make(cleaning_robots_gym.BENCHMARK_ENV_ID, config=config):
+                pass
+        except ValueError as error:
+            assert "per-cell probabilities" in str(error)
+        else:
+            raise AssertionError("Expected an invalid dirt-event probability to be rejected")
+
 
 def check_installation(video: bool = False) -> None:
     env = cleaning_robots_gym.CleaningRobotEnv()

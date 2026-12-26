@@ -10,6 +10,7 @@ def export_review(root: Path, output: Path) -> None:
         root / "README.md",
         root / "LICENSE",
         root / "pyproject.toml",
+        root / "docs/benchmark-appendix.md",
         root / "docs/configuration.md",
         root / "docs/media/cleaning-robots-v0.png",
         root / "examples/custom_layout.py",

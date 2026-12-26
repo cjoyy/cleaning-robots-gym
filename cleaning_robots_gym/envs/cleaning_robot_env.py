@@ -799,5 +799,3 @@ class CleaningRobotEnv(gym.Env):
         if self._renderer is not None:
             self._renderer.close()
             self._renderer = None
-
-

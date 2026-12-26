@@ -1,9 +1,31 @@
 # Panduan Lisensi dan Rilis PyPI
 
 Proyek `cleaning-robots-gym`.
-Versi berikutnya yang disiapkan: `0.1.0a2`. Environment: `CleaningRobots-v0`.
+Versi berikutnya yang disiapkan: `0.1.0a2`. Environment: `CleaningRobots-v0`
+dan `CleaningRobots-v1`.
 Versi `0.1.0a1` sudah digunakan untuk instalasi awal; jangan menimpa rilis itu.
 Menyiapkan file di repo tidak otomatis mengunggah package ke PyPI.
+
+## Audit sebelum memindahkan repo
+
+- Untuk repo Gym publik, salin kode package, metadata build, lisensi,
+  contoh, README, dokumentasi konfigurasi, appendix Markdown, dan alat
+  uji instalasi. Simpan seluruh `experiments/` di repo riset. Paket publik
+  bisa diuji lewat instalasi wheel. Uji paritas dengan notebook berjalan
+  di checkout riset yang menyimpan `experiments/kaggle/joy_benchmark/ppo.ipynb`.
+- Simpan `paper/` di checkout lokal. Untuk repo publik baru, salin snapshot
+  file yang akan dirilis dan buat commit awal yang baru. Riwayat lama masih
+  menyimpan revisi naskah dan metadata kontributor.
+- Untuk web, salin sumber frontend, lockfile, workflow Pages, dan replay JSON.
+  Simpan report lama, build `backend/static`, backend, dan checkpoint latihan
+  di arsip riset bila repo baru khusus untuk viewer. Periksa notebook, output
+  eksperimen, dan aset untuk identitas lama sebelum ikut dipublikasikan.
+- Lengkapi bukti evaluasi dynamic per episode, identitas checkpoint,
+  konfigurasi aktual, serta skrip untuk mengulang plot dan error bar. CSV
+  agregat dan rekaman web sudah mencakup enam ukuran grid.
+- Isi tautan final Gym dan viewer di naskah setelah repo dan deployment siap.
+  Pastikan lisensi kode viewer dan izin distribusi aset serta replay telah
+  disepakati tim sebelum pemindahan publik.
 
 ## Arsip untuk reviewer
 
@@ -15,7 +37,7 @@ python scripts/tools/export_review.py dist/review/environment-review.zip
 
 Ekstrak ZIP di luar checkout, lalu jalankan `python -m pip install .` dan
 `python examples/custom_layout.py` dari direktori hasil ekstraksi. Arsip
-memuat simulator dan contoh pemakaian. Naskah, foto, riwayat Git, log, dan
+memuat simulator, contoh pemakaian, dan appendix. Naskah, foto, riwayat Git, log, dan
 checkpoint eksperimen berada di bagian riset. Jika reviewer perlu mereplikasi
 tabel hasil, siapkan snapshot, konfigurasi, dan output evaluasi untuk run yang
 dirujuk di naskah.

@@ -51,6 +51,7 @@ include = [
     "/scripts/tools/check_installation.py",
     "/scripts/tools/record_video.py",
     "/examples/**",
+    "/docs/benchmark-appendix.md",
     "/docs/configuration.md",
     "/docs/media/cleaning-robots-v0.png",
     "/README.md",

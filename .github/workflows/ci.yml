@@ -34,4 +34,5 @@ jobs:
           python -c "import subprocess, sys; from pathlib import Path; wheel = next(Path('dist').glob('*.whl')); subprocess.check_call([sys.executable, '-m', 'pip', 'install', str(wheel)])"
           python -I scripts/tools/check_installation.py
       - name: Check benchmark parity against the experiment snapshot
+        if: ${{ hashFiles('experiments/kaggle/joy_benchmark/ppo.ipynb') != '' && hashFiles('scripts/tools/check_benchmark_parity.py') != '' }}
         run: python -I scripts/tools/check_benchmark_parity.py

@@ -1064,7 +1064,7 @@ class AverageRewardPolicyIteration:
 
 def generate_learning_curves(results: Dict, output_dir: Path, prefix: str, title: str):
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
-    fig.suptitle(f"Cleaning Robot Environment - Learning Curves ({title})", 
+    fig.suptitle(f"Cleaning Robot Environment - Learning Curves ({title})",
                  fontsize=16, fontweight="bold")
     
     # Q-Learning training

@@ -72,7 +72,7 @@ For custom scenarios, common entries in `config` include:
 | `obstacle_placement` | `"spread"` or `"uniform"` for random obstacle placement. |
 | `resample_obstacles`, `resample_docks` | Regenerate the corresponding random layout at reset. |
 | `movement_success_probability` | Probability that an attempted move to a free cell succeeds. |
-| `spawn_events_per_step` | Expected number of dirt events per step across cleanable cells. |
+| `spawn_events_per_step` | Expected number of dirt events per step across cleanable cells. The rate and hotspot weights must give each cell an event probability of at most 1. |
 | `initial_battery` | A pair of bounds for the initial battery level. |
 | `resample_dirt` | Draw a new initial dirt map in every episode. |
 | `dmax`, `initial_dirt_probs`, `clean_power` | Highest dirt level, one probability per level from 0 to `dmax`, and levels removed by one Clean. |
