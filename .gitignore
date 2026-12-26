@@ -22,3 +22,6 @@ docs/meeting_followup*.md
 penjelasan_hasil.md
 tmp/
 experiments/reports/*preview*.png
+
+# Research archive kept outside the publication checkout
+/experiments/

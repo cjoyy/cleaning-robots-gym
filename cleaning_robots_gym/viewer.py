@@ -6,6 +6,7 @@ import argparse
 import sys
 from copy import deepcopy
 import json
+from math import isfinite
 from numbers import Integral
 from pathlib import Path
 import tkinter as tk
@@ -207,20 +208,92 @@ class LayoutEditor:
         self.window.destroy()
 
 
+class DynamicsEditor:
+    """Edit the active environment's movement and dirt settings."""
+
+    def __init__(self, parent, config, on_apply):
+        self.on_apply = on_apply
+        self.window = tk.Toplevel(parent)
+        self.window.title("Dynamics")
+        self.window.transient(parent)
+        self.window.grab_set()
+        panel = ttk.Frame(self.window, padding=14)
+        panel.pack(fill="both", expand=True)
+        panel.columnconfigure(1, weight=1)
+
+        move_probability = config["p_move"] if config.get("stochastic_transition", True) else 1.0
+        self.move_probability = tk.DoubleVar(self.window, value=move_probability)
+        self.dirt_enabled = tk.BooleanVar(self.window, value=config.get("dirt_dynamic", True))
+        self.add_field(panel, 0, "Move success probability (0–1)", self.move_probability)
+        ttk.Checkbutton(panel, text="Allow new dirt", variable=self.dirt_enabled).grid(
+            row=1, column=0, columnspan=2, sticky="w", pady=5,
+        )
+
+        self.rates = {}
+        self.increment = None
+        if config.get("dirt_mode") == "continuous":
+            self.increment = tk.DoubleVar(self.window, value=config.get("dirt_increment_mean", 0.0))
+            self.add_field(panel, 2, "Mean dirt increase per step", self.increment)
+        else:
+            ttk.Label(panel, text="Dirt chances per cell and step (0–1)").grid(
+                row=2, column=0, columnspan=2, sticky="w", pady=(7, 3),
+            )
+            defaults = JOURNAL_CONFIG["dirt_dynamics"]
+            stored = config.get("dirt_dynamics", {})
+            for level, label in enumerate(("Clean cell", "Dirt level 1", "Dirt level 2")):
+                name = f"rho{level}"
+                variable = tk.DoubleVar(self.window, value=stored.get(name, config.get(name, defaults[name])))
+                self.rates[name] = variable
+                self.add_field(panel, level + 3, label, variable)
+
+        controls = ttk.Frame(panel)
+        controls.grid(row=7, column=0, columnspan=2, sticky="e", pady=(12, 0))
+        ttk.Button(controls, text="Cancel", command=self.window.destroy).pack(side="right", padx=(6, 0))
+        ttk.Button(controls, text="Apply & reset", command=self.apply).pack(side="right")
+
+    @staticmethod
+    def add_field(panel, row, label, variable):
+        ttk.Label(panel, text=label).grid(row=row, column=0, sticky="w", pady=3)
+        ttk.Entry(panel, textvariable=variable, width=9).grid(row=row, column=1, sticky="e", padx=(16, 0))
+
+    def apply(self):
+        try:
+            movement = self.move_probability.get()
+            rates = {name: variable.get() for name, variable in self.rates.items()}
+            if any(not 0 <= probability <= 1 for probability in (movement, *rates.values())):
+                raise ValueError("Probabilities must be between 0 and 1.")
+            config = {
+                "p_move": movement,
+                "stochastic_transition": movement < 1,
+                "dirt_dynamic": self.dirt_enabled.get(),
+            }
+            if self.increment is None:
+                config["dirt_dynamics"] = rates
+            else:
+                increment = self.increment.get()
+                if not isfinite(increment) or increment < 0:
+                    raise ValueError("The mean dirt increase must be finite and nonnegative.")
+                config["dirt_increment_mean"] = increment
+            self.on_apply(config)
+        except (ValueError, tk.TclError) as exc:
+            message = "Enter a number in each field." if isinstance(exc, tk.TclError) else str(exc)
+            messagebox.showerror("Invalid dynamics", message, parent=self.window)
+            return
+        self.window.destroy()
+
+
 class PolicyViewer:
     def __init__(self, root, seed=12345, algorithm=None, model_path=None, initial_config=None, standalone_model=False, memory_model=False):
         self.root = root
         self.seed = seed
         self.algorithm = algorithm
-        # Preserve the checkpoint's experiment configuration when the user
-        # changes only the seed or reapplies the journal layout.
-        self.policy_config = deepcopy(initial_config) if initial_config is not None else None
         self.standalone_model = standalone_model
         self.memory_model = memory_model
         self.env = gym.make(
             "CleaningRobots-v0",
             render_mode="rgb_array",
             config=deepcopy(initial_config) if initial_config is not None else None,
+            max_episode_steps=int((initial_config or {}).get("max_steps", JOURNAL_CONFIG["max_steps"])),
         )
         self.model = None
         self.policy_label = f"{algorithm.upper()} policy" if model_path is not None else "Random policy"
@@ -255,15 +328,16 @@ class PolicyViewer:
         self.source = tk.StringVar(value=self.policy_label)
         self.speed = tk.DoubleVar(value=2.0)
         self.speed_label = tk.StringVar(value="2 steps/s")
-        self.layout_mode = tk.StringVar(value="Journal benchmark")
-        self.rows = tk.IntVar(value=7)
-        self.cols = tk.IntVar(value=7)
-        self.obstacle_count = tk.IntVar(value=5)
+        active_config = self.env.unwrapped.config
+        self.applied_mode = self.mode_for_config(active_config)
+        self.layout_mode = tk.StringVar(value=self.applied_mode)
+        self.rows = tk.IntVar(value=active_config["grid_rows"])
+        self.cols = tk.IntVar(value=active_config["grid_cols"])
+        self.obstacle_count = tk.IntVar(value=active_config["obstacle"].get("count", 0))
         self.seed_value = tk.IntVar(value=seed)
-        self.custom_dock = (1, 1)
-        self.custom_obstacles = deepcopy(JOURNAL_CONFIG["obstacle"]["positions"])
-        self.applied_mode = "Journal benchmark"
-        self.config_override = None
+        self.custom_dock = tuple(active_config["dock_position"])
+        self.custom_obstacles = deepcopy(active_config["obstacle"].get("positions", []))
+        self.env.unwrapped.render_layout = self.applied_mode
         root.title("CleaningRobots-v0 | Policy viewer")
         width = min(1040, root.winfo_screenwidth() - 60)
         height = min(860, root.winfo_screenheight() - 100)
@@ -280,16 +354,17 @@ class PolicyViewer:
         setup.pack(fill="x")
         ttk.Label(setup, text="Layout").pack(side="left", padx=(0, 8))
         self.mode_selector = ttk.Combobox(setup, textvariable=self.layout_mode, state="readonly", width=20,
-                                         values=["Journal benchmark", "Random layout", "Custom layout"])
+                                         values=["Default layout", "Random layout", "Custom layout"])
         self.mode_selector.pack(side="left", padx=(0, 8))
         self.mode_selector.bind("<<ComboboxSelected>>", self.update_layout_controls)
         self.edit_button = ttk.Button(setup, text="Edit layout", command=self.edit_layout)
         self.edit_button.pack(side="left", padx=4)
         ttk.Button(setup, text="Apply & reset", command=self.apply_layout).pack(side="left", padx=4)
-        ttk.Button(setup, text="Save config", command=self.save_config).pack(side="right", padx=4)
-        ttk.Button(setup, text="Load config", command=self.load_config).pack(side="right", padx=4)
+        ttk.Button(setup, text="Dynamics", command=self.edit_dynamics).pack(side="left", padx=4)
         settings = ttk.Frame(root, padding=(18, 0))
         settings.pack(fill="x")
+        ttk.Button(settings, text="Save config", command=self.save_config).pack(side="right", padx=4)
+        ttk.Button(settings, text="Load config", command=self.load_config).pack(side="right", padx=4)
         self.size_inputs = []
         for label, variable, upper in (("Rows", self.rows, 20), ("Columns", self.cols, 20),
                                         ("Obstacles", self.obstacle_count, 399), ("Seed", self.seed_value, 2**32 - 1)):
@@ -303,8 +378,6 @@ class PolicyViewer:
         bar = ttk.Frame(root, padding=(18, 12))
         bar.pack(fill="x")
         ttk.Label(bar, textvariable=self.source, width=14).pack(side="left", padx=(0, 12))
-        # The legacy environment retains Stay for backward-compatible old
-        # checkpoints, but it is not part of the current six-action policy.
         self.action_choices = {label: name for name, label in self.env.unwrapped.ACTION_LABELS.items()}
         self.selector = ttk.Combobox(bar, textvariable=self.action, state="readonly", width=10,
                                      values=["Policy", *self.action_choices])
@@ -334,7 +407,7 @@ class PolicyViewer:
     def update_layout_controls(self, _=None):
         mode = self.layout_mode.get()
         for control in self.size_inputs[:2]:
-            control.configure(state="disabled" if mode == "Journal benchmark" else "normal")
+            control.configure(state="disabled" if mode == "Default layout" else "normal")
         self.size_inputs[2].configure(state="normal" if mode == "Random layout" else "disabled")
         self.edit_button.state(["!disabled"] if mode == "Custom layout" else ["disabled"])
 
@@ -353,8 +426,15 @@ class PolicyViewer:
         except (ValueError, tk.TclError) as exc:
             messagebox.showerror("Invalid grid", str(exc), parent=self.root)
 
+    def edit_dynamics(self):
+        self.pause()
+        DynamicsEditor(self.root, self.env.unwrapped.config, self.apply_dynamics)
+
+    def apply_dynamics(self, config):
+        self.replace_environment(config, self.applied_mode, self.seed_value.get())
+
     def apply_custom(self, rows, cols, dock, obstacles):
-        config = {"grid_rows": rows, "grid_cols": cols, "dock_position": list(dock),
+        config = {"grid_rows": rows, "grid_cols": cols, "dock_position": list(dock), "dock": {"mode": "fixed"},
                   "obstacle": {"mode": "fixed", "count": len(obstacles), "positions": [list(cell) for cell in obstacles]}}
         self.replace_environment(config, "Custom layout", self.seed_value.get())
         self.custom_dock, self.custom_obstacles = dock, list(obstacles)
@@ -365,21 +445,33 @@ class PolicyViewer:
         try:
             mode = self.layout_mode.get()
             seed = self.seed_value.get()
-            if mode == "Journal benchmark":
-                self.replace_environment(deepcopy(self.policy_config), mode, seed)
-                self.rows.set(7)
-                self.cols.set(7)
-                self.obstacle_count.set(5)
+            if mode == "Default layout":
+                layout_keys = ("grid_rows", "grid_cols", "dock_position", "obstacle")
+                layout = {key: JOURNAL_CONFIG[key] for key in layout_keys}
+                layout["dock"] = {"mode": "fixed"}
+                self.replace_environment(layout, mode, seed)
+                self.rows.set(layout["grid_rows"])
+                self.cols.set(layout["grid_cols"])
+                self.obstacle_count.set(layout["obstacle"]["count"])
             else:
                 rows, cols = self.dimensions()
                 if mode == "Custom layout":
                     self.apply_custom(rows, cols, self.custom_dock, self.custom_obstacles)
                 else:
-                    config = {"grid_rows": rows, "grid_cols": cols, "dock_position": [1, 1],
+                    config = {"grid_rows": rows, "grid_cols": cols, "dock_position": [1, 1], "dock": {"mode": "fixed"},
                               "obstacle": {"mode": "random", "count": self.obstacle_count.get()}}
                     self.replace_environment(config, mode, seed)
         except (ValueError, tk.TclError) as exc:
             messagebox.showerror("Invalid configuration", str(exc), parent=self.root)
+
+    @staticmethod
+    def mode_for_config(config):
+        if config.get("obstacle", {}).get("mode") == "random":
+            return "Random layout"
+        layout_keys = ("grid_rows", "grid_cols", "dock_position", "obstacle")
+        if all(config.get(key) == JOURNAL_CONFIG[key] for key in layout_keys):
+            return "Default layout"
+        return "Custom layout"
 
     def replace_environment(self, config, mode, seed):
         if isinstance(seed, bool) or not isinstance(seed, Integral) or seed < 0:
@@ -388,10 +480,11 @@ class PolicyViewer:
         # Otherwise gym.make() would fill omitted fields from the default
         # benchmark, which could silently re-enable stochastic dirt.
         current_config = deepcopy(self.env.unwrapped.config)
-        effective_config = current_config if config is None else deepcopy(current_config)
-        if config is not None:
-            effective_config.update(deepcopy(config))
-        candidate = gym.make("CleaningRobots-v0", render_mode="rgb_array", config=effective_config)
+        current_config.update(deepcopy(config or {}))
+        candidate = gym.make(
+            "CleaningRobots-v0", render_mode="rgb_array", config=current_config,
+            max_episode_steps=int(current_config["max_steps"]),
+        )
         try:
             if self.model is not None:
                 from cleaning_robots_gym.wrappers import NormalizedBoxObservation
@@ -413,7 +506,6 @@ class PolicyViewer:
             from cleaning_robots_gym.wrappers import ContinuousToDiscreteAction
 
             self.sac_adapter = ContinuousToDiscreteAction(self.env)
-        self.config_override = deepcopy(effective_config)
         self.applied_mode = mode
         self.env.unwrapped.render_layout = mode
         self.finished = False
@@ -446,7 +538,7 @@ class PolicyViewer:
             rows, cols = config.get("grid_rows"), config.get("grid_cols")
             if not (isinstance(rows, int) and isinstance(cols, int) and 2 <= rows <= 20 and 2 <= cols <= 20):
                 raise ValueError("The viewer supports grids from 2x2 to 20x20.")
-            mode = "Journal benchmark" if config == JOURNAL_CONFIG else "Random layout" if config.get("obstacle", {}).get("mode") == "random" else "Custom layout"
+            mode = self.mode_for_config(config)
             self.replace_environment(config, mode, data["seed"])
             self.layout_mode.set(mode)
             self.rows.set(rows)
@@ -629,31 +721,46 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=1000000)
     parser.add_argument("--algorithm", choices=["a2c", "dqn", "ppo", "sac", "trpo"])
-    parser.add_argument("--model_path", "--model", "--model-path", type=Path)
+    checkpoint = parser.add_mutually_exclusive_group()
+    checkpoint.add_argument("--model_path", "--model", "--model-path", type=Path)
+    checkpoint.add_argument("--choose-model", action="store_true", help="Open a file picker for a saved checkpoint")
     parser.add_argument("--policy-mode", choices=['sampled','argmax'], default='sampled')
     parser.add_argument("--policy-seed", type=int, default=4242)
     args = parser.parse_args(argv)
-    if args.model_path is None and args.algorithm is None:
-        chooser = tk.Tk(); chooser.withdraw()
-        selected = filedialog.askopenfilename(parent=chooser,title='Choose best_model.zip or another checkpoint',
-            initialdir=str(Path(__file__).resolve().parents[1]/'experiments/logs'),filetypes=[('Model checkpoint','*.zip')])
-        chooser.destroy()
-        if not selected: return 0
-        args.model_path = Path(selected)
-    if args.model_path and (args.model_path.parent/'source_snapshot.py').exists():
-        root = tk.Tk()
-        try: CheckpointViewer(root,args.model_path,args.seed,args.policy_seed,args.policy_mode)
-        except Exception:
-            root.destroy(); raise
-        root.mainloop()
-        return 0
-    if args.model_path and args.algorithm is None: args.algorithm = 'ppo'
-    if bool(args.algorithm) != bool(args.model_path):
-        parser.error("--algorithm and --model_path must be provided together")
-    if args.model_path is not None and not args.model_path.is_file():
-        parser.error(f"Model not found: {args.model_path}")
     if args.seed < 0:
         parser.error("--seed must be nonnegative")
+    if args.choose_model:
+        chooser = tk.Tk()
+        chooser.withdraw()
+        try:
+            selected = filedialog.askopenfilename(
+                parent=chooser, title="Choose a saved checkpoint", filetypes=[("Model checkpoint", "*.zip")],
+            )
+        finally:
+            chooser.destroy()
+        if not selected:
+            return 0
+        args.model_path = Path(selected)
+    if args.model_path is not None and not args.model_path.is_file():
+        parser.error(f"Model not found: {args.model_path}")
+    if args.model_path and (args.model_path.parent/'source_snapshot.py').exists():
+        root = tk.Tk()
+        try:
+            CheckpointViewer(root, args.model_path, args.seed, args.policy_seed, args.policy_mode)
+        except ModuleNotFoundError as exc:
+            root.destroy()
+            if exc.name in ("experiments", "experiments.stage1_debug"):
+                parser.error("This checkpoint uses the archived experiment simulator. Open it from the research checkout.")
+            raise
+        except Exception:
+            root.destroy()
+            raise
+        root.mainloop()
+        return 0
+    if args.model_path and args.algorithm is None:
+        args.algorithm = "ppo"
+    if bool(args.algorithm) != bool(args.model_path):
+        parser.error("--algorithm and --model_path must be provided together")
     initial_config = None
     standalone_model = False
     memory_model = False

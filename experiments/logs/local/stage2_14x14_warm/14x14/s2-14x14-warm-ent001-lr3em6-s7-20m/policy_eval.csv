@@ -1,2 +1,0 @@
-timesteps,ent_coef,total_reward,success_rate,remaining_dirt,mean_normalized_dirt,mean_near_clean_cell_fraction,depletions,depletion_free_success_rate
-0,0.001,-2161.9490748010203,0.0,49.03023368966501,0.07347137601338849,0.485755535714286,0.0,0.0

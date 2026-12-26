@@ -1,5 +1,11 @@
 # Environment configuration
 
+Use the [desktop viewer guide](../README.md#try-the-desktop-viewer) to try
+a layout and save its settings as JSON. The **Dynamics** dialog edits the
+move success probability and dirt growth for the current mode. **Save config**
+stores the full setup and seed so you can reload it or pass it to the
+[rollout example](../examples/custom_layout.py) with `--config scenario.json`.
+
 For `CleaningRobots-v0`, pass a configuration dictionary to `CleaningRobotEnv(config=config)` or
 `gym.make(ENV_ID, config=config)`. The
 [custom layout example](../examples/custom_layout.py) shows a complete rollout.
@@ -32,6 +38,43 @@ for a fixed action sequence. Set `env.action_space.seed(...)` separately when
 sampling actions. For a custom horizon with `gym.make`, pass the same value as
 both `config["max_steps"]` and `max_episode_steps` so Gymnasium's time limit
 agrees with the environment.
+
+| Environment | Actions at indices 0 through 6 |
+| --- | --- |
+| `CleaningRobots-v0` | North, South, East, West, Stay, Clean, Charge |
+| `CleaningRobots-v1` | North, South, East, West, Clean, Charge, Stay |
+
+## Train on a saved viewer configuration
+
+Install the research extra with `python -m pip install ".[research]"`. Save a
+layout as `scenario.json` in the viewer. The script below trains a small PPO
+model using the same environment and seed. The observation wrapper matches
+the desktop viewer's Stable-Baselines3 checkpoint format.
+
+```python
+import json
+from pathlib import Path
+
+import gymnasium as gym
+from stable_baselines3 import PPO
+
+from cleaning_robots_gym import ENV_ID
+from cleaning_robots_gym.wrappers import NormalizedBoxObservation
+
+saved = json.loads(Path("scenario.json").read_text(encoding="utf-8"))
+config = saved["config"]
+
+with gym.make(ENV_ID, config=config, max_episode_steps=config["max_steps"]) as env:
+    model = PPO("MlpPolicy", NormalizedBoxObservation(env), seed=saved["seed"], device="cpu")
+    model.learn(total_timesteps=10_000)
+    model.save("ppo-scenario")
+```
+
+To inspect the learned policy, run
+`cleaning-robots-viewer --algorithm ppo --model ppo-scenario.zip`, then use
+**Load config** to open `scenario.json` before pressing **Play**. To compare
+two training settings, train each configuration separately and evaluate them
+with the same set of evaluation seeds.
 
 ## Paper benchmark
 
